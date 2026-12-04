@@ -1,3 +1,4 @@
+import { useStudio } from '@/components/StudioPreferences'
 import { MoveHorizontal } from 'lucide-react'
 import { useId, useState, type ReactNode } from 'react'
 
@@ -14,6 +15,9 @@ interface BeforeAfterProps {
  * teclado, toque e leitor de tela funcionam sem código extra.
  */
 export function BeforeAfter({ label, before, after, beforeLabel = 'antes', afterLabel = 'depois' }: BeforeAfterProps) {
+  const { en } = useStudio()
+  const beforeText = en && beforeLabel === 'antes' ? 'before' : beforeLabel
+  const afterText = en && afterLabel === 'depois' ? 'after' : afterLabel
   const [position, setPosition] = useState(50)
   const id = useId()
 
@@ -29,15 +33,15 @@ export function BeforeAfter({ label, before, after, beforeLabel = 'antes', after
             <MoveHorizontal size={16} />
           </span>
         </div>
-        <span aria-hidden className="absolute left-3 top-3 rounded-md border-2 border-ink bg-cream px-2 py-1 font-pixel text-[0.5rem] uppercase">
-          {beforeLabel}
+        <span aria-hidden className="absolute left-3 top-3 rounded-md border-2 border-ink bg-cream px-2 py-1 font-label text-xs uppercase">
+          {beforeText}
         </span>
-        <span aria-hidden className="absolute right-3 top-3 rounded-md border-2 border-ink bg-pistachio px-2 py-1 font-pixel text-[0.5rem] uppercase">
-          {afterLabel}
+        <span aria-hidden className="absolute right-3 top-3 rounded-md border-2 border-ink bg-pistachio px-2 py-1 font-label text-xs uppercase">
+          {afterText}
         </span>
       </div>
       <label htmlFor={id} className="mt-4 block text-sm font-bold text-ink">
-        {label}
+        {en ? 'Drag to compare the two versions' : label}
       </label>
       <input
         id={id}
@@ -46,7 +50,7 @@ export function BeforeAfter({ label, before, after, beforeLabel = 'antes', after
         max={100}
         value={position}
         onChange={(event) => setPosition(Number(event.target.value))}
-        aria-valuetext={`${position}% ${beforeLabel}, ${100 - position}% ${afterLabel}`}
+        aria-valuetext={`${position}% ${beforeText}, ${100 - position}% ${afterText}`}
         className="mt-2 w-full accent-ink"
       />
     </figure>
@@ -58,7 +62,7 @@ export function ContrastSample({ variant }: { variant: 'weak' | 'strong' }) {
   const strong = variant === 'strong'
   return (
     <div className={strong ? 'bg-pink p-6 sm:p-8' : 'bg-pink p-6 sm:p-8'}>
-      <p className={strong ? 'font-pixel text-[0.6rem] text-ink' : 'text-xs text-ink/35'}>LANÇAMENTO</p>
+      <p className={strong ? 'font-label text-xs text-ink' : 'text-xs text-ink/35'}>LANÇAMENTO</p>
       <p className={strong ? 'mt-3 font-display text-4xl text-ink' : 'mt-3 text-3xl font-light text-ink/40'}>
         Sabonete de Pitanga
       </p>

@@ -1,43 +1,29 @@
-import { lazy, Suspense, useState } from 'react'
-import { DesignLab } from '@/components/DesignLab'
 import { HeroSection } from '@/components/HeroSection'
-import { InsightsBlog } from '@/components/InsightsBlog'
 import { PortfolioBento } from '@/components/PortfolioBento'
-
-// O jogo só é baixado quando alguém aperta PLAY pela primeira vez.
-const ArcadeMinigame = lazy(() => import('@/components/ArcadeMinigame'))
+import { FooterConnect } from '@/components/FooterConnect'
+import { useStudio } from '@/components/StudioPreferences'
 
 export function Home() {
-  const [gameOpen, setGameOpen] = useState(false)
-  const [gameRequested, setGameRequested] = useState(false)
-
-  const openGame = () => {
-    setGameRequested(true)
-    setGameOpen(true)
-  }
-
-  return (
-    <>
-      <HeroSection onPlay={openGame} />
-      <PortfolioBento />
-      <DesignLab />
-      <InsightsBlog />
-      {gameRequested ? (
-        <Suspense fallback={<GameLoading />}>
-          <ArcadeMinigame open={gameOpen} onExit={() => setGameOpen(false)} />
-        </Suspense>
-      ) : null}
-    </>
-  )
-}
-
-function GameLoading() {
-  return (
-    <div
-      role="status"
-      className="on-dark fixed inset-0 z-50 grid place-items-center bg-ink/90 font-pixel text-xs text-butter"
-    >
-      <span className="animate-blink">INSERT COIN…</span>
-    </div>
-  )
+  const { en } = useStudio()
+  const services = en ? [
+    ['Visual identity','Logos, colour palettes and type systems that make a brand recognisable.'],
+    ['Art direction','A visual direction that connects a concept to the images used in a campaign.'],
+    ['Digital design','Interfaces and digital materials that bring the identity onto the screen.'],
+  ] : [
+    ['Identidade visual','Logotipos, paletas e sistemas tipográficos que tornam uma marca reconhecível.'],
+    ['Direção de arte','Uma direção visual que conecta o conceito às imagens de uma campanha.'],
+    ['Design digital','Interfaces e materiais digitais que levam a identidade para a tela.'],
+  ]
+  return <>
+    <HeroSection />
+    <section id="sobre" className="studio-section about-studio">
+      <div><h2>{en ? 'About the studio' : 'Sobre o estúdio'}</h2>
+      <p>{en ? 'FruFru is Dayhele’s independent design studio. I work with visual identities, art direction and digital design, from choosing the type to putting the pieces together.' : 'O FruFru é o estúdio independente de design de Dayhele. Trabalho com identidade visual, direção de arte e design digital, da escolha da letra à composição das peças.'}</p></div>
+    </section>
+    <PortfolioBento />
+    <section id="servicos" className="studio-section"><div><h2>{en ? 'Services' : 'Serviços'}</h2>
+      <dl className="services-list">{services.map(([name,description]) => <div key={name}><dt>{name}</dt><dd>{description}</dd></div>)}</dl>
+    </div></section>
+    <FooterConnect />
+  </>
 }

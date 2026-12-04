@@ -1,3 +1,4 @@
+import { useStudio } from '@/components/StudioPreferences'
 import { Check, Copy } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { contrastRatio, wcagLevel } from '@/lib/contrast'
@@ -15,6 +16,7 @@ interface ColorPaletteProps {
 
 /** Paleta clicável para artigos: copia o hex e mostra o contraste com o texto espresso. */
 export function ColorPalette({ title = 'Paleta', colors }: ColorPaletteProps) {
+  const { en } = useStudio()
   const [copied, setCopied] = useState<string | null>(null)
   const [copyError, setCopyError] = useState('')
 
@@ -31,15 +33,15 @@ export function ColorPalette({ title = 'Paleta', colors }: ColorPaletteProps) {
       setCopied(hex)
     } catch {
       setCopied(null)
-      setCopyError(`Não foi possível copiar. Selecione o código ${hex} e copie manualmente.`)
+      setCopyError(en ? `Could not copy. Select ${hex} to copy it manually.` : `Não foi possível copiar. Selecione o código ${hex} e copie manualmente.`)
     }
   }
 
   return (
     <figure className="not-prose my-10 rounded-2xl border-[3px] border-ink bg-cream p-4 shadow-brutal sm:p-5">
       <figcaption className="mb-4 flex items-center justify-between gap-3">
-        <span className="font-pixel text-[0.6rem] text-ink">{title.toUpperCase()}</span>
-        <span className="text-xs font-semibold text-ink/85">clique para copiar</span>
+        <span className="font-label text-xs text-ink">{title.toUpperCase()}</span>
+        <span className="text-xs font-semibold text-ink/85">{en ? 'click to copy' : 'clique para copiar'}</span>
       </figcaption>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {colors.map((color) => {
@@ -49,7 +51,7 @@ export function ColorPalette({ title = 'Paleta', colors }: ColorPaletteProps) {
               <button
                 type="button"
                 onClick={() => copy(color.hex)}
-                aria-label={`Copiar ${color.name}, ${color.hex}`}
+                aria-label={`${en ? "Copy" : "Copiar"} ${color.name}, ${color.hex}`}
                 className="flex w-full flex-col overflow-hidden rounded-xl border-[3px] border-ink bg-cream text-left brutal-press-sm"
               >
                 <span className="flex h-20 items-end p-2" style={{ backgroundColor: color.hex }}>
@@ -63,7 +65,7 @@ export function ColorPalette({ title = 'Paleta', colors }: ColorPaletteProps) {
                   </span>
                   <span className="block font-mono text-xs text-ink">{color.hex}</span>
                   <span className="block text-xs text-ink/85">
-                    {ratio.toFixed(1)}:1 com espresso · {wcagLevel(ratio)}
+                    {ratio.toFixed(1)}:1 {en ? "with espresso" : "com espresso"} · {wcagLevel(ratio)}
                   </span>
                 </span>
               </button>
@@ -72,7 +74,7 @@ export function ColorPalette({ title = 'Paleta', colors }: ColorPaletteProps) {
         })}
       </ul>
       <p aria-live="polite" className={copyError ? 'mt-4 text-sm font-semibold' : 'sr-only'}>
-        {copyError || (copied ? `${copied} copiado` : '')}
+        {copyError || (copied ? `${copied} ${en ? "copied" : "copiado"}` : '')}
       </p>
     </figure>
   )

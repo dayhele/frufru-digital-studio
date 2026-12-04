@@ -5,17 +5,19 @@
    cores oficiais do estúdio, então preto puro não entra por acidente. */
 @theme {
   --color-*: initial;
-  --color-cream: #fff6e9; /* Vanilla Cream — papel */
-  --color-ink: #401708; /* Deep Espresso — texto, bordas, sombras */
-  --color-pink: #fbc4ce; /* Pastel Pink — CTAs */
-  --color-pistachio: #d9d273; /* Retro Pistachio — badges, sucesso */
-  --color-butter: #fff8c7; /* Soft Butter — destaques quentes, estrela */
-  --color-cloud: #e0eaff; /* Cloud Blue — seções alternadas, 3D/tech */
+  --color-cream: #FFFAE8; /* Vanilla Cream — papel */
+  --color-ink: #240C05; /* Deep Espresso — texto, bordas, sombras */
+  --color-pink: #FFA3B5; /* Pastel Pink — CTAs */
+  --color-pistachio: #D9D166; /* Retro Pistachio — badges, sucesso */
+  --color-butter: #FFC06B; /* Soft Butter — destaques quentes, estrela */
+  --color-cloud: #A0C3D9; /* Cloud Blue — seções alternadas, 3D/tech */
 
-  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Tilt Warp', 'Plus Jakarta Sans Variable', ui-sans-serif, sans-serif;
-  --font-pixel: 'Press Start 2P', ui-monospace, monospace;
-  --font-accent: 'Croissant One', Georgia, serif;
+  --color-cocoa: #240C05;
+  --color-slate: #A1A7AC;
+
+  --font-sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-display: 'Caprasimo', Georgia, serif;
+  --font-accent: 'Instrument Serif', Georgia, serif;
 
   --shadow-*: initial;
   --shadow-brutal: 4px 4px 0 0 var(--brutal-shadow-color, var(--color-ink));
@@ -93,7 +95,7 @@
     outline-offset: 3px;
   }
 
-  /* Sobre o espresso, o anel #401708 sumiria: troca para o amarelo-manteiga. */
+  /* Sobre o espresso, o anel #240C05 sumiria: troca para o amarelo-manteiga. */
   .on-dark :focus-visible,
   .on-dark:focus-visible {
     outline-color: var(--color-butter);
@@ -173,6 +175,12 @@
   &:focus-within {
     box-shadow: 2px 2px 0 0 var(--color-ink);
   }
+}
+
+@utility font-label {
+  font-family: var(--font-sans);
+  font-weight: 750;
+  letter-spacing: 0.065em;
 }
 
 @utility pixelated {

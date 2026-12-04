@@ -1,3 +1,4 @@
+import { useStudio } from '@/components/StudioPreferences'
 import { Component, Suspense, lazy, useId, useMemo, useState, type ReactNode } from 'react'
 import { Download } from 'lucide-react'
 import type { BoxDimensions, PackagingTemplate, PaletteToken } from '@/lib/cms/types'
@@ -49,23 +50,24 @@ function formatMm(value: number): string {
 }
 
 function ViewerFallback() {
+  const { en } = useStudio()
   return (
     <div className="flex h-full w-full items-center justify-center p-8 text-center">
       <p className="max-w-xs text-sm font-medium text-ink">
-        <span className="mb-1 block font-display text-xl">Sem 3D por aqui</span>
-        Seu navegador não liberou o WebGL, então a prévia 3D ficou de fora. A faca logo abaixo e o download
-        funcionam normalmente.
+        <span className="mb-1 block font-display text-xl">{(en ? "3D preview unavailable" : "Sem 3D por aqui")}</span>
+        {(en ? "WebGL is unavailable. You can still preview and download the dieline below." : "Seu navegador não liberou o WebGL, então a prévia 3D ficou de fora. A faca logo abaixo e o download funcionam normalmente.")}
       </p>
     </div>
   )
 }
 
 function ViewerSkeleton() {
+  const { en } = useStudio()
   return (
     <div className="flex h-full w-full items-center justify-center p-8" role="status">
       <div className="flex flex-col items-center gap-3">
         <div className="h-28 w-24 rounded-lg border-[3px] border-dashed border-ink/50 motion-safe:animate-pulse" />
-        <p className="text-sm font-bold text-ink">Carregando a prévia 3D…</p>
+        <p className="text-sm font-bold text-ink">{(en ? "Loading the 3D preview…" : "Carregando a prévia 3D…")}</p>
       </div>
     </div>
   )
@@ -85,6 +87,7 @@ class ViewerBoundary extends Component<{ children: ReactNode }, { failed: boolea
 }
 
 function DielinePreview({ dieline, bleed, title }: { dieline: Dieline; bleed: number; title: string }) {
+  const { en } = useStudio()
   const fontSize = Math.min(9, Math.max(4.5, dieline.width * 0.02))
   return (
     <svg
@@ -142,7 +145,7 @@ function DielinePreview({ dieline, bleed, title }: { dieline: Dieline; bleed: nu
         ))}
       </g>
       <text x={dieline.margin} y={dieline.height - 4} fill={palette.ink} fontSize={3.5} fontWeight={600}>
-        {formatMm(dieline.flatWidth)} × {formatMm(dieline.flatHeight)} mm · peça aberta
+        {formatMm(dieline.flatWidth)} × {formatMm(dieline.flatHeight)} mm · {(en ? "unfolded piece" : "peça aberta")}
       </text>
     </svg>
   )
@@ -160,6 +163,7 @@ function clampDims(dims: BoxDimensions, template: PackagingTemplate): BoxDimensi
 }
 
 export default function PackagingStudio({ templates }: { templates: PackagingTemplate[] }) {
+  const { en } = useStudio()
   const uid = useId()
   const reducedMotion = usePrefersReducedMotion()
   const [webgl] = useState(hasWebgl)
@@ -187,7 +191,7 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
   if (!template || !dims || !dieline) {
     return (
       <div className="rounded-2xl border-[3px] border-ink bg-cream p-6 shadow-brutal">
-        <p className="font-medium text-ink">Nenhum modelo de embalagem disponível no momento.</p>
+        <p className="font-medium text-ink">{(en ? "No packaging templates available." : "Nenhum modelo de embalagem disponível no momento.")}</p>
       </div>
     )
   }
@@ -222,7 +226,7 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
         window.setTimeout(() => URL.revokeObjectURL(url), 60_000)
       }
     } catch {
-      setDownloadError('Não foi possível preparar o SVG. Tente baixar novamente neste navegador.')
+      setDownloadError((en ? "Could not prepare the SVG. Please try again." : "Não foi possível preparar o SVG. Tente baixar novamente neste navegador."))
     }
   }
 
@@ -255,8 +259,8 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
             )}
           </div>
           {webgl && (
-            <p className="pointer-events-none absolute inset-x-4 bottom-3 text-center text-xs font-bold text-ink/70">
-              Arraste para girar · role ou pince para aproximar
+            <p className="pointer-events-none absolute inset-x-4 bottom-3 text-center text-xs font-bold text-ink">
+              {en ? "Drag to rotate · scroll or pinch to zoom" : "Arraste para girar · role ou pince para aproximar"}
             </p>
           )}
         </div>
@@ -265,7 +269,7 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
         <div className="flex flex-col gap-6 p-5 sm:p-6">
           <div role="group" aria-labelledby={`${uid}-structure`}>
             <p id={`${uid}-structure`} className={groupTitleClasses}>
-              Estrutura
+                {(en ? "Structure" : "Estrutura")}
             </p>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               {templates.map((item) => {
@@ -281,8 +285,8 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
                       selected ? 'bg-pink' : 'bg-cream',
                     )}
                   >
-                    <span className="block font-display text-lg leading-tight">{item.name}</span>
-                    <span className="mt-1 block text-sm font-medium leading-snug">{item.description}</span>
+                    <span className="block font-display text-lg leading-tight">{en ? (item.structure === 'sleeve' ? 'Sleeve' : 'Tuck-end carton') : item.name}</span>
+                    <span className="mt-1 block text-sm font-medium leading-snug">{en ? (item.structure === 'sleeve' ? 'An open-ended wrap for trays and bars.' : 'A folding carton with tuck closures at both ends.') : item.description}</span>
                   </button>
                 )
               })}
@@ -291,7 +295,7 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
 
           <div role="group" aria-labelledby={`${uid}-dims`}>
             <p id={`${uid}-dims`} className={groupTitleClasses}>
-              Medidas internas nominais
+              {en ? "Nominal internal dimensions" : "Medidas internas nominais"}
             </p>
             <div className="flex flex-col gap-3">
               {DIMENSIONS.map(({ key, label }) => {
@@ -301,7 +305,7 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
                   <div key={key}>
                     <div className="flex items-baseline justify-between gap-3">
                       <label htmlFor={id} className="text-sm font-bold text-ink">
-                        {label}
+                        {en ? { width: "Width", height: "Height", depth: "Depth" }[key] : label}
                       </label>
                       <output htmlFor={id} className="text-sm font-bold tabular-nums text-ink">
                         {formatMm(dims[key])} mm
@@ -314,11 +318,11 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
                       max={range.max}
                       step={range.step}
                       value={dims[key]}
-                      aria-valuetext={`${formatMm(dims[key])} milímetros`}
+                      aria-valuetext={`${formatMm(dims[key])} ${en ? "millimetres" : "milímetros"}`}
                       onChange={(event) => setDimension(key, event.target.valueAsNumber)}
                       className={rangeClasses}
                     />
-                    <div className="flex justify-between text-xs font-medium text-ink/70" aria-hidden="true">
+                    <div className="flex justify-between text-xs font-medium text-ink" aria-hidden="true">
                       <span>{formatMm(range.min)}</span>
                       <span>{formatMm(range.max)}</span>
                     </div>
@@ -331,7 +335,7 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
           <div>
             <div className="flex items-baseline justify-between gap-3">
               <label htmlFor={foldId} className="text-sm font-bold text-ink">
-                Dobra
+                {(en ? "Fold" : "Dobra")}
               </label>
               <output htmlFor={foldId} className="text-sm font-bold tabular-nums text-ink">
                 {fold}%
@@ -344,23 +348,23 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
               max={100}
               step={1}
               value={fold}
-              aria-valuetext={fold === 0 ? 'planificada' : fold === 100 ? 'montada' : `${fold}% montada`}
+              aria-valuetext={en ? `${fold}% folded` : fold === 0 ? 'planificada' : fold === 100 ? 'montada' : `${fold}% montada`}
               onChange={(event) => setFold(event.target.valueAsNumber)}
               className={rangeClasses}
             />
             <div className="mt-2 flex flex-wrap gap-3">
               <Button size="sm" variant="cream" aria-pressed={fold === 0} onClick={() => setFold(0)}>
-                Planificar
+                {(en ? "Unfold" : "Planificar")}
               </Button>
               <Button size="sm" variant="pistachio" aria-pressed={fold === 100} onClick={() => setFold(100)}>
-                Montar
+                {(en ? "Fold up" : "Montar")}
               </Button>
             </div>
           </div>
 
           <div role="group" aria-labelledby={`${uid}-color`}>
             <p id={`${uid}-color`} className={groupTitleClasses}>
-              Cor do papel
+              {en ? "Paper colour" : "Cor do papel"}
             </p>
             <div className="flex flex-wrap gap-3">
               {SWATCHES.map((swatch) => {
@@ -370,8 +374,8 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
                     key={swatch.token}
                     type="button"
                     aria-pressed={selected}
-                    aria-label={swatch.label}
-                    title={swatch.label}
+                    aria-label={en ? swatch.token : swatch.label}
+                    title={en ? swatch.token : swatch.label}
                     onClick={() => setColor(swatch.token)}
                     className={cn(
                       'h-11 w-11 rounded-full border-[3px] border-ink',
@@ -393,54 +397,52 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
             <DielinePreview
               dieline={dieline}
               bleed={template.bleed}
-              title={`Faca planificada de ${template.name}, ${sizeText}`}
+              title={en ? `Unfolded dieline, ${sizeText}` : `Faca planificada de ${template.name}, ${sizeText}`}
             />
           </div>
 
           <div className="flex flex-col gap-4">
             <div>
-              <h3 className="font-display text-2xl leading-tight text-ink">Faca · {template.name}</h3>
-              <p className="mt-1 text-sm font-medium text-ink">{sizeText} (L × A × P)</p>
+              <h3 className="font-display text-2xl leading-tight text-ink">{(en ? "Dieline ·" : "Faca ·")} {template.name}</h3>
+              <p className="mt-1 text-sm font-medium text-ink">{sizeText} {(en ? "(W × H × D)" : "(L × A × P)")}</p>
             </div>
 
             <ul className="flex flex-col gap-2 text-sm font-bold text-ink">
               <li className="flex items-center gap-3">
                 <span className="w-9 border-t-[3px] border-ink" aria-hidden="true" />
-                corte
+                {(en ? "cut" : "corte")}
               </li>
               <li className="flex items-center gap-3">
                 <span className="w-9 border-t-[3px] border-dashed border-ink" aria-hidden="true" />
-                vinco
+                {(en ? "crease" : "vinco")}
               </li>
               <li className="flex items-center gap-3">
                 <span className="h-3 w-9 rounded-sm border-2 border-ink bg-pink" aria-hidden="true" />
-                sangria {formatMm(template.bleed)} mm
+                {(en ? "bleed " : "sangria ")}{formatMm(template.bleed)} mm
               </li>
               <li className="flex items-center gap-3">
                 <span className="w-9 border-t-2 border-dotted border-ink" aria-hidden="true" />
-                segurança por painel {formatMm(dieline.safety)} mm
+                {(en ? "panel safety margin " : "segurança por painel ")}{formatMm(dieline.safety)} mm
               </li>
             </ul>
 
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm text-ink">
-              <dt className="font-bold">Tamanho aberto</dt>
+              <dt className="font-bold">{(en ? "Unfolded size" : "Tamanho aberto")}</dt>
               <dd className="font-medium tabular-nums">
                 {formatMm(dieline.flatWidth)} × {formatMm(dieline.flatHeight)} mm
               </dd>
               <dt className="font-bold">Material</dt>
-              <dd className="font-medium">{template.material}</dd>
+              <dd className="font-medium">{en ? template.material.replace('Papel-cartão', 'Paperboard') : template.material}</dd>
             </dl>
 
             <div>
               <Button onClick={download}>
                 <Download size={20} strokeWidth={2.5} aria-hidden="true" />
-                Baixar dieline (SVG)
+                {en ? "Download dieline (SVG)" : "Baixar dieline (SVG)"}
               </Button>
               {downloadError && <p role="alert" className="mt-3 text-sm font-bold text-ink">{downloadError}</p>}
               <p className="mt-3 text-sm font-medium text-ink/80">
-                SVG vetorial em milímetros, escala 1:1 ao imprimir a 100%, sem ajustar à página.
-                Estudo sem compensação de espessura: valide material, folgas, cola, CMYK e arte-final
-                com a gráfica. Guias de segurança por painel não substituem essa conferência.
+                {en ? "Print the SVG at 100% for actual size. Thickness is not compensated. Confirm stock, clearances, adhesive, CMYK and artwork with your printer." : "SVG vetorial em milímetros, escala 1:1 ao imprimir a 100%, sem ajustar à página. Estudo sem compensação de espessura: valide material, folgas, cola, CMYK e arte-final com a gráfica. Guias de segurança por painel não substituem essa conferência."}
               </p>
             </div>
           </div>

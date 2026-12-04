@@ -1,3 +1,4 @@
+import { useStudio } from './StudioPreferences'
 import { ArrowUpRight, Clock } from 'lucide-react'
 import { Link } from 'react-router'
 import { getInsightPosts } from '@/lib/cms/client'
@@ -11,6 +12,7 @@ import { CoverArt } from './ui/CoverArt'
 import { SectionHeading } from './ui/SectionHeading'
 
 export function InsightsBlog() {
+  const { en } = useStudio()
   const posts = useCms(getInsightPosts)
   const featured = posts.status === 'ready' ? (posts.data.find((p) => p.featured) ?? posts.data[0]) : undefined
   const rest = posts.status === 'ready' ? posts.data.filter((p) => p !== featured) : []
@@ -19,20 +21,20 @@ export function InsightsBlog() {
     <section
       id="insights"
       aria-labelledby="insights-title"
-      className="border-t-[3px] border-ink bg-cream px-4 py-24 sm:px-6 lg:py-32"
+      className="archive-page"
     >
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
+        <SectionHeading as="h1"
           id="insights-title"
-          eyebrow="03 · Insights"
-          tone="butter"
-          title="caderno do estúdio"
-          description="Direção criativa, teoria das cores e fluxos de trabalho, com paletas que você copia e comparações que você arrasta."
+          eyebrow="Blog"
+          tone="pink"
+          title={en ? "Studio notebook" : "Caderno do estúdio."}
+          description={en ? "Design notes, creative processes and visual references. Articles are published in Portuguese." : "Notas sobre design, processos criativos e referências visuais do estúdio."}
         />
 
         {posts.status === 'error' ? (
           <p role="alert" className="mt-10 font-bold">
-            Não deu para carregar os artigos agora.
+            {(en ? "Articles could not be loaded." : "Não deu para carregar os artigos agora.")}
           </p>
         ) : null}
 
@@ -50,6 +52,7 @@ export function InsightsBlog() {
 }
 
 function PostCard({ post, large = false }: { post: InsightPost; large?: boolean }) {
+  const { en } = useStudio()
   return (
     <article
       className={cn(
@@ -70,17 +73,17 @@ function PostCard({ post, large = false }: { post: InsightPost; large?: boolean 
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone={post.accent}>{post.category}</Badge>
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink/85">
-            <Clock aria-hidden size={12} /> {post.readingMinutes} min · <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+            <Clock aria-hidden size={12} /> {post.readingMinutes} min · <time dateTime={post.publishedAt}>{formatDate(post.publishedAt,en)}</time>
           </span>
         </div>
-        <h3 className={cn('font-display leading-tight text-ink', large ? 'text-3xl sm:text-4xl' : 'text-xl')}>
-          <Link to={`/insights/${post.slug}`} className="after:absolute after:inset-0 after:content-['']">
+        <h2 className={cn('font-display leading-tight text-ink', large ? 'text-3xl sm:text-4xl' : 'text-xl')}>
+          <Link lang="pt-BR" to={'/explorar/blog/' + post.slug} className="after:absolute after:inset-0 after:content-['']">
             {post.title}
           </Link>
-        </h3>
-        {large ? <p className="text-lg leading-relaxed text-ink/85">{post.excerpt}</p> : null}
+        </h2>
+        <p lang="pt-BR" className="text-lg leading-relaxed text-ink/85">{post.excerpt}</p>
         <span aria-hidden className="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-ink">
-          Ler artigo <ArrowUpRight size={16} />
+          {en ? "Read article" : "Ler artigo"} <ArrowUpRight size={16} />
         </span>
       </div>
     </article>

@@ -1,15 +1,23 @@
-import { useEffect } from 'react'
+import { useStudio, StudioPreferences } from '@/components/StudioPreferences'
+import './studio-hero.css'
+import './archive.css'
+import { PageMetadata } from './PageMetadata'
+import { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router'
-import { FooterConnect } from '@/components/FooterConnect'
+import { SiteFooter } from '@/components/SiteFooter'
 import { TopNav } from '@/components/TopNav'
 
 /** Rola até a âncora da URL (ou ao topo) a cada navegação. */
 function useHashScroll() {
   const { pathname, hash } = useLocation()
 
+  const previousPath = useRef(pathname)
   useEffect(() => {
+    const changed = previousPath.current !== pathname
+    previousPath.current = pathname
     if (!hash) {
-      window.scrollTo({ top: 0 })
+      if (changed) document.getElementById('conteudo')?.focus({ preventScroll: true })
+      window.scrollTo({ top: 0, behavior: 'instant' })
       return
     }
     let id: string
@@ -57,21 +65,27 @@ function useHashScroll() {
 }
 
 export function RootLayout() {
+  return <StudioPreferences><SiteLayout /></StudioPreferences>
+}
+
+function SiteLayout() {
   useHashScroll()
+  const { en } = useStudio()
 
   return (
     <>
+      <PageMetadata/>
       <a
         href="#conteudo"
         className="fixed left-4 top-4 z-[60] -translate-y-24 rounded-xl border-[3px] border-ink bg-butter px-4 py-2 font-bold text-ink shadow-brutal focus:translate-y-0"
       >
-        Pular para o conteúdo
+        {en ? 'Skip to content' : 'Pular para o conteúdo'}
       </a>
       <TopNav />
       <main id="conteudo" tabIndex={-1} className="outline-none">
         <Outlet />
       </main>
-      <FooterConnect />
+      <SiteFooter />
     </>
   )
 }

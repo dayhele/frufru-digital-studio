@@ -1,3 +1,4 @@
+import { useStudio } from '@/components/StudioPreferences'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
@@ -452,6 +453,7 @@ function BoxScene({ structure, dims, fold, color, reducedMotion, command }: BoxV
 }
 
 export default function BoxViewer(props: BoxViewerProps) {
+  const { en } = useStudio()
   const { structure, dims, fold } = props
   const [command, setCommand] = useState<ViewCommand | null>(null)
   const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null)
@@ -469,14 +471,14 @@ export default function BoxViewer(props: BoxViewerProps) {
   if (contextLost) {
     return (
       <div role="status" className="flex h-full items-center justify-center p-8 text-center text-sm font-medium text-ink">
-        A prévia 3D perdeu a conexão gráfica. A faca e o download continuam disponíveis abaixo.
+        {(en ? "Graphics connection lost. The dieline and download remain available below." : "A prévia 3D perdeu a conexão gráfica. A faca e o download continuam disponíveis abaixo.")}
       </div>
     )
   }
 
   return (
     <div className="relative h-full w-full">
-      <div role="img" aria-label={label} className="h-full w-full cursor-grab touch-none active:cursor-grabbing">
+      <div role="img" aria-label={en ? `3D ${structure}, ${dims.width} × ${dims.height} × ${dims.depth} mm, ${percent}% folded. Drag to rotate.` : label} className="h-full w-full cursor-grab touch-none active:cursor-grabbing">
         <Canvas
           frameloop="demand"
           dpr={[1, 1.75]}
@@ -489,13 +491,13 @@ export default function BoxViewer(props: BoxViewerProps) {
           <BoxScene {...props} command={command} />
         </Canvas>
       </div>
-      <div role="group" aria-label="Controles da vista 3D" className="absolute right-3 top-3 flex max-w-[75%] flex-wrap justify-end gap-1.5">
+      <div role="group" aria-label={(en ? "3D view controls" : "Controles da vista 3D")} className="absolute right-3 top-3 flex max-w-[75%] flex-wrap justify-end gap-1.5">
         {VIEW_CONTROLS.map(({ action, label: controlLabel, icon: Icon }) => (
           <button
             key={action}
             type="button"
-            aria-label={controlLabel}
-            title={controlLabel}
+            aria-label={en ? { left: 'Rotate left', right: 'Rotate right', closer: 'Zoom in', farther: 'Zoom out', reset: 'Reset view' }[action] : controlLabel}
+            title={en ? { left: 'Rotate left', right: 'Rotate right', closer: 'Zoom in', farther: 'Zoom out', reset: 'Reset view' }[action] : controlLabel}
             onClick={() => setCommand((previous) => ({ action, id: (previous?.id ?? 0) + 1 }))}
             className="flex h-11 w-11 items-center justify-center rounded-lg border-2 border-ink bg-cream text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >

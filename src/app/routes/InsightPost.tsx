@@ -1,3 +1,4 @@
+import { useStudio } from '@/components/StudioPreferences'
 import { ArrowLeft, Clock } from 'lucide-react'
 import type { MDXContent } from 'mdx/types'
 import { useCallback, useEffect, useState } from 'react'
@@ -12,6 +13,7 @@ import { formatDate } from '@/lib/format'
 import { NotFound } from './NotFound'
 
 export function InsightPostPage() {
+  const { en } = useStudio()
   const { slug = '' } = useParams()
   const fetchPost = useCallback(() => getInsightBySlug(slug), [slug])
   const post = useCms(fetchPost, slug)
@@ -37,16 +39,10 @@ export function InsightPostPage() {
     }
   }, [slug])
 
-  useEffect(() => {
-    if (post.status === 'ready' && post.data) document.title = `${post.data.title} — Frufru Digital Studio`
-    return () => {
-      document.title = 'Frufru Digital Studio — design fofo, mas entrega'
-    }
-  }, [post])
 
   if (post.status === 'ready' && !post.data) return <NotFound />
   if (post.status === 'error') {
-    return <p role="alert" className="min-h-screen px-6 pt-36 font-bold">Não foi possível carregar o artigo. Recarregue a página ou volte aos Insights.</p>
+    return <p role="alert" className="min-h-screen px-6 pt-36 font-bold">{(en ? "Could not load this article. Reload the page or return to the Blog." : "Não foi possível carregar o artigo. Recarregue a página ou volte aos Insights.")}</p>
   }
   if (post.status !== 'ready' || !post.data) {
     return <div aria-busy="true" className="min-h-screen bg-cream" />
@@ -55,21 +51,21 @@ export function InsightPostPage() {
   const meta = post.data
 
   return (
-    <article className="bg-cream px-4 pb-24 pt-32 sm:px-6">
+    <article className="archive-page">
       <header className="mx-auto max-w-3xl">
-        <Link to="/#insights" className={buttonClasses({ variant: 'cream', size: 'sm' })}>
-          <ArrowLeft aria-hidden size={16} /> Todos os insights
+        <Link to="/explorar/blog" className={buttonClasses({ variant: 'cream', size: 'sm' })}>
+          <ArrowLeft aria-hidden size={16} /> {en ? "Back to Blog" : "Voltar ao Blog"}
         </Link>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Badge tone={meta.accent}>{meta.category}</Badge>
           <span className="inline-flex items-center gap-1 text-sm font-semibold text-ink/85">
-            <Clock aria-hidden size={14} /> {meta.readingMinutes} min de leitura
+            <Clock aria-hidden size={14} /> {meta.readingMinutes} {en ? "min read · Portuguese" : "min de leitura"}
           </span>
         </div>
-        <h1 className="mt-5 font-display text-4xl leading-[1.05] text-ink sm:text-6xl">{meta.title}</h1>
-        <p className="mt-5 font-accent text-xl leading-snug text-ink sm:text-2xl">{meta.excerpt}</p>
+        <h1 lang="pt-BR" className="mt-5 font-display text-4xl leading-[1.05] text-ink sm:text-6xl">{meta.title}</h1>
+        <p lang="pt-BR" className="mt-5 font-accent italic text-2xl leading-snug text-ink sm:text-2xl">{meta.excerpt}</p>
         <p className="mt-6 text-sm font-semibold text-ink/85">
-          {meta.author.name} · {meta.author.role} · <time dateTime={meta.publishedAt}>{formatDate(meta.publishedAt)}</time>
+          {meta.author.name} · {meta.author.role} · <time dateTime={meta.publishedAt}>{formatDate(meta.publishedAt,en)}</time>
         </p>
       </header>
 
@@ -79,12 +75,12 @@ export function InsightPostPage() {
 
       <div className="mx-auto mt-12 max-w-[68ch]">
         {Body ? (
-          <Body.Content components={mdxComponents} />
+          <div lang="pt-BR"><Body.Content components={mdxComponents} /></div>
         ) : bodyFailed ? (
-          <p role="alert" className="font-bold">O conteúdo deste artigo está indisponível. Recarregue a página para tentar novamente.</p>
+          <p role="alert" className="font-bold">{(en ? "Article content unavailable. Reload to try again." : "O conteúdo deste artigo está indisponível. Recarregue a página para tentar novamente.")}</p>
         ) : (
-          <p role="status" className="font-pixel text-[0.6rem]">
-            <span className="animate-blink">CARREGANDO…</span>
+          <p role="status" className="font-label text-xs">
+            <span className="animate-blink">{(en ? "LOADING…" : "CARREGANDO…")}</span>
           </p>
         )}
         <ul aria-label="Tags" className="mt-14 flex flex-wrap gap-2 border-t-[3px] border-ink pt-6">

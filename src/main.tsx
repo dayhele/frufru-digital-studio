@@ -1,7 +1,7 @@
-import '@fontsource-variable/plus-jakarta-sans/wght.css'
-import '@fontsource/tilt-warp/400.css'
-import '@fontsource/press-start-2p/400.css'
-import '@fontsource/croissant-one/400.css'
+import '@fontsource-variable/bricolage-grotesque/standard.css'
+import '@fontsource/caprasimo/400.css'
+import '@fontsource/instrument-serif/400.css'
+import '@fontsource/instrument-serif/400-italic.css'
 import './app/globals.css'
 
 import { LucideProvider } from 'lucide-react'
@@ -13,6 +13,11 @@ import { Home } from './app/routes/Home'
 import { InsightPostPage } from './app/routes/InsightPost'
 import { NotFound } from './app/routes/NotFound'
 
+import { ArchiveLayout, ArchiveHome, LabIndex, ToolPage, NewsletterPage } from './app/routes/Archive'
+import { InsightsBlog } from './components/InsightsBlog'
+import { restoreLegacyUrl } from './lib/areas'
+
+restoreLegacyUrl()
 const root = document.getElementById('root')
 if (!root) throw new Error('Elemento #root ausente em index.html')
 
@@ -24,7 +29,15 @@ createRoot(root).render(
         <Routes>
           <Route element={<RootLayout />}>
             <Route index element={<Home />} />
-            <Route path="insights/:slug" element={<InsightPostPage />} />
+            <Route path="explorar" element={<ArchiveLayout />}>
+              <Route index element={<ArchiveHome />} />
+              <Route path="blog" element={<InsightsBlog />} />
+              <Route path="blog/:slug" element={<InsightPostPage />} />
+              <Route path="newsletter" element={<NewsletterPage />} />
+              <Route path="lab" element={<LabIndex />} />
+              <Route path="lab/:slug" element={<ToolPage />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

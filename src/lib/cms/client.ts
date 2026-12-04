@@ -4,7 +4,7 @@
  * destas funções: os componentes não importam `mockData` diretamente.
  */
 import type { MDXContent } from 'mdx/types'
-import { insightPosts, packagingTemplates, projects, psdMockups, siteSettings } from './mockData'
+import { insightPosts, newsletterEditions, packagingTemplates, projects, psdMockups, siteSettings } from './mockData'
 import type {
   Discipline,
   InsightPost,
@@ -54,4 +54,8 @@ export async function loadInsightBody(slug: string): Promise<MDXContent | null> 
   const loader = insightBodies[`../../content/insights/${slug}.mdx`]
   if (!loader) return null
   return (await loader()).default
+}
+
+export async function getNewsletterEditions() {
+  return [...newsletterEditions].sort((a, b) => b.date.localeCompare(a.date))
 }

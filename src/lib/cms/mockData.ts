@@ -2,7 +2,7 @@
  * Conteúdo de demonstração. Clientes, números e depoimentos são fictícios e
  * existem para exercitar o layout; substitua pelo CMS antes de publicar.
  */
-import type { InsightPost, PackagingTemplate, Project, PsdMockup, SiteSettings } from './types'
+import type { InsightPost, PackagingTemplate, Project, PsdMockup, SiteSettings, NewsletterEdition } from './types.ts'
 
 export const siteSettings: SiteSettings = {
   studioName: 'Frufru Digital Studio',
@@ -15,14 +15,6 @@ export const siteSettings: SiteSettings = {
   ],
   newsletterPitch:
     'Entre na lista e receba acesso antecipado aos packs de texturas e mockups do estúdio, antes de irem para o Lab.',
-  arcadeReward: {
-    headline: 'Você chegou à órbita final!',
-    terms: [
-      'Desconto não cumulativo com outras promoções ou condições comerciais.',
-      'Válido exclusivamente para novos clientes, sem contrato anterior com o estúdio.',
-      'Benefício comercial ainda não definido. Nenhum percentual ou código está disponível nesta demonstração.',
-    ],
-  },
 }
 
 export const projects: Project[] = [
@@ -553,3 +545,5 @@ export const insightPosts: InsightPost[] = [
     featured: false,
   },
 ]
+
+export const newsletterEditions: NewsletterEdition[] = []

@@ -1,94 +1,135 @@
-import { Menu, Send, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
-import { cn } from '@/lib/cn'
-import { buttonClasses } from './ui/Button'
+import { folders as discovery } from '@/lib/areas'
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
+import { useStudio } from './StudioPreferences'
 
-const links = [
-  { to: '/#work', label: 'Trabalhos' },
-  { to: '/#lab', label: 'Lab & Tools' },
-  { to: '/#insights', label: 'Insights' },
-  { to: '/#contact', label: 'Contato' },
-] as const
+const sections = [
+  ['inicio', 'Início', 'Home'], ['sobre', 'Sobre mim', 'About me'],
+  ['projetos', 'Projetos', 'Projects'], ['servicos', 'Serviços', 'Services'],
+]
 
-export function TopNav() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const location = useLocation()
-  const menuButton = useRef<HTMLButtonElement>(null)
 
-  // Fecha o menu móvel ao navegar.
-  useEffect(() => setMenuOpen(false), [location.key])
+function PortfolioNavigation() {
+  const { en } = useStudio()
+  const [active, setActive] = useState('inicio')
+  useEffect(() => {
+    function update() {
+      const ids = ['inicio','sobre','projetos','servicos','contato']
+      const section = ids.filter(id => {
+        const element = document.getElementById(id)
+        return element && element.getBoundingClientRect().top <= Math.min(200, innerHeight * .35)
+      }).pop()
+      setActive(section ?? 'inicio')
+    }
+    update()
+    window.addEventListener('scroll',update,{passive:true})
+    window.addEventListener('resize',update)
+    return () => { window.removeEventListener('scroll',update); window.removeEventListener('resize',update) }
+  },[])
+  const [open, setOpen] = useState<'nav' | 'explore' | null>(null)
+  const [item, setItem] = useState(0)
+  const nav = useRef<HTMLDivElement>(null)
+  const exploreButton = useRef<HTMLButtonElement>(null)
+  const navButton = useRef<HTMLButtonElement>(null)
+  const reduced = usePrefersReducedMotion()
 
   useEffect(() => {
-    if (!menuOpen) return
-    const onKey = (event: KeyboardEvent) => {
+    if (open === 'explore' || reduced) return
+    const interval = setInterval(() => setItem(n => (n + 1) % discovery.length), 2700)
+    return () => clearInterval(interval)
+  }, [open, reduced])
+
+  useEffect(() => {
+    if (!open) return
+    const outside = (event: Event) => {
+      const wrapper = nav.current?.querySelector(open === 'nav' ? '.main-navigation' : '.explore-wrap')
+      if (!wrapper?.contains(event.target as Node)) setOpen(null)
+    }
+    const key = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setMenuOpen(false)
-        menuButton.current?.focus()
+        setOpen(null)
+        ;(open === 'nav' ? navButton : exploreButton).current?.focus()
       }
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [menuOpen])
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('focusin', outside)
+    document.addEventListener('keydown', key)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('focusin', outside)
+      document.removeEventListener('keydown', key)
+    }
+  }, [open])
 
-  return (
-    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
-      <nav
-        aria-label="Principal"
-        className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl border-[3px] border-ink bg-cream py-2 pl-3 pr-2 shadow-brutal sm:pl-4"
-      >
-        <Link to="/" className="flex shrink-0 items-center gap-2 rounded-lg" aria-label="Frufru Digital Studio, início">
-          <img src="/brand/mascot.png" alt="" width={42} height={34} className="h-8 w-auto" />
-          <img src="/brand/wordmark.png" alt="" width={1024} height={196} className="hidden h-6 w-auto sm:block" />
-        </Link>
-
-        <ul className="hidden items-center gap-1 md:flex">
-          {links.map((link) => (
-            <li key={link.to}>
-              <Link
-                to={link.to}
-                className="rounded-lg px-3 py-2 text-sm font-bold text-ink transition-colors hover:bg-pink"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex items-center gap-2">
-          <Link to="/#contact" className={buttonClasses({ variant: 'pink', size: 'sm' })}>
-            <Send aria-hidden size={16} />
-            <span>Orçamento</span>
-          </Link>
-          <button
-            type="button"
-            ref={menuButton}
-            className="grid size-10 place-items-center rounded-lg border-2 border-ink bg-butter brutal-press-sm md:hidden"
-            aria-expanded={menuOpen}
-            aria-controls="menu-movel"
-            aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? <X aria-hidden size={20} /> : <Menu aria-hidden size={20} />}
-          </button>
+  return (<div className="header-center" ref={nav}>
+        <div className="main-navigation">
+          <button type="button" className="compact-nav" ref={navButton} aria-controls="primary-links" aria-expanded={open === 'nav'}
+            aria-label={en ? 'Navigation' : 'Navegação'} onClick={() => setOpen(open === 'nav' ? null : 'nav')}>{open === 'nav' ? <X/> : <Menu/>}</button>
+          <div id="primary-links" className="nav-pill" data-open={open === 'nav'}>
+            {sections.map(([id, pt, english]) => <Link key={id} to={'/#' + id}
+              aria-current={active === id ? 'location' : undefined}
+              onClick={() => setOpen(null)}>{en ? english : pt}</Link>)}
+          </div>
         </div>
-      </nav>
+        <ExploreMenu expanded={open === 'explore'} item={item} buttonRef={exploreButton}
+          onToggle={() => setOpen(open === 'explore' ? null : 'explore')} onClose={() => setOpen(null)} />
+      </div>)
+}
 
-      <ul
-        id="menu-movel"
-        hidden={!menuOpen}
-        className={cn(
-          'mx-auto mt-2 max-w-6xl overflow-hidden rounded-2xl border-[3px] border-ink bg-cream shadow-brutal md:hidden',
-        )}
-      >
-        {links.map((link) => (
-          <li key={link.to} className="border-b-2 border-ink last:border-b-0">
-            <Link to={link.to} className="block px-5 py-3.5 font-display text-xl text-ink hover:bg-pink">
-              {link.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </header>
-  )
+function ExploreMenu({ expanded, item, buttonRef, onToggle, onClose }: {
+  expanded: boolean
+  item: number
+  buttonRef: React.RefObject<HTMLButtonElement | null>
+  onToggle: () => void
+  onClose: () => void
+}) {
+  const { en } = useStudio()
+  return (<div className="explore-wrap">
+          <button ref={buttonRef} type="button" className="explore-toggle" aria-expanded={expanded} aria-controls="explore-panel"
+            aria-label={en ? 'Explore' : 'Explorar'} onClick={() => onToggle()}>
+            <b aria-hidden="true">✦</b><strong>{en ? 'Explore' : 'Explorar'}</strong>
+            <span className="explore-preview" aria-hidden="true">{discovery.map(({label, Icon}, i) =>
+              <span key={label} data-visible={i === item}><Icon size={15}/>{label}</span>)}</span>
+            <ChevronDown className="explore-chevron" size={15}/>
+          </button>
+          <div className="explore-panel" id="explore-panel" inert={!expanded} data-open={expanded}>
+            <div><div className="explore-list">
+              {discovery.map(({ label, Icon, href }) => <Link key={label} to={href} onClick={() => onClose()}>
+                <span><Icon size={16}/></span>{label}<ArrowRight size={15}/>
+              </Link>)}
+              <Link to="/explorar" className="explore-all" onClick={() => onClose()}>{en ? 'Explore all' : 'Explorar tudo'} <ArrowRight size={14}/></Link>
+            </div></div>
+          </div>
+        </div>)
+}
+
+function UtilityControls() {
+  const { en, dark, setEnglish, setDark } = useStudio()
+  return (<div className="header-tools">
+        <div className="segmented" role="group" aria-label={en ? 'Appearance' : 'Aparência'}>
+          <button type="button" aria-label={en ? 'Light mode' : 'Tema claro'} aria-pressed={!dark} onClick={() => setDark(false)}><Sun size={16}/></button>
+          <button type="button" aria-label={en ? 'Dark mode' : 'Tema escuro'} aria-pressed={dark} onClick={() => setDark(true)}><Moon size={16}/></button>
+        </div>
+        <div className="segmented" role="group" aria-label={en ? 'Language' : 'Idioma'}>
+          <button type="button" lang="pt" aria-pressed={!en} onClick={() => setEnglish(false)}>PT</button>
+          <button type="button" lang="en" aria-pressed={en} onClick={() => setEnglish(true)}>EN</button>
+        </div>
+      </div>)
+}
+
+export function TopNav() {
+  const { en } = useStudio()
+  const { pathname } = useLocation()
+  const archive = pathname.startsWith('/explorar')
+  return <header className={'studio-header ' + (archive ? 'archive-header' : 'portfolio-header')}>
+    <nav className="studio-bar" aria-label={en ? 'Main navigation' : 'Navegação principal'}>
+      <Link to="/" className="brand-lockup" aria-label="FruFru Digital Studio">
+        <span><img src="/brand/wordmark.png" alt=""/><small>by @Dayhele</small></span>
+      </Link>
+      {archive ? <Link to="/" className="back-portfolio"><ArrowLeft size={17}/>{en ? 'Back to portfolio' : 'Voltar ao portfólio'}</Link> : <PortfolioNavigation />}
+      <UtilityControls />
+    </nav>
+  </header>
 }

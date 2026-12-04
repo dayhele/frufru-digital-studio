@@ -172,13 +172,6 @@ export interface SocialLink {
   url: string
 }
 
-export interface ArcadeReward {
-  /** Texto do benefício, ex.: "10% OFF no primeiro projeto". */
-  headline: string
-  /** Regras exibidas junto ao formulário; devem citar não cumulatividade e novos clientes. */
-  terms: string[]
-}
-
 export interface SiteSettings {
   studioName: string
   tagline: string
@@ -186,5 +179,11 @@ export interface SiteSettings {
   email: string
   socials: SocialLink[]
   newsletterPitch: string
-  arcadeReward: ArcadeReward
+}
+
+export interface NewsletterEdition {
+  title: string
+  date: ISODateString
+  url: string
+  language: 'pt-BR' | 'en'
 }

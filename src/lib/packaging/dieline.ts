@@ -64,8 +64,8 @@ const SAFE_MARGIN = 5
 const SAFETY = 3
 const LEGEND_HEIGHT = 12
 
-const INK = '#401708'
-const PINK = '#FBC4CE'
+const INK = '#3F1807'
+const PINK = '#E0909B'
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value))

@@ -1,5 +1,11 @@
 # FruFru Digital Studio — plano de ação técnico completo
 
+## Escopo atual — 2026-12-04
+
+O portfólio usa as âncoras #inicio, #sobre, #projetos, #servicos e #contato. Blog, Newsletter e LAB & Tools compartilham o arquivo /explorar no mesmo domínio. As referências de navegação anteriores são históricas.
+
+O arcade e a recompensa por pontuação foram removidos do produto. As referências ao jogo abaixo registram o histórico do projeto. O hero atual usa a patinha interativa.
+
 ## Retomada implementada — 2026-11-16
 
 O diagnóstico de migração abaixo é histórico. Os bloqueios de compilação foram resolvidos: Button aceita ref de React 19, HeroSection/HeroArcade e FooterConnect existem e estão integrados. O restante deste documento preserva o briefing e seus critérios; não é uma declaração de aprovação industrial ou publicação.

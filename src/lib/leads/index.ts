@@ -1,10 +1,4 @@
-/**
- * Captura de leads. O site é estático, então nada sensível mora no bundle:
- * o código de desconto do arcade, por exemplo, é enviado por e-mail pelo
- * serviço que recebe este POST, nunca exibido pelo cliente.
- */
-
-export type LeadKind = 'newsletter' | 'reward-claim' | 'project-inquiry'
+export type LeadKind = 'newsletter' | 'project-inquiry'
 
 export interface Lead {
   kind: LeadKind
@@ -12,7 +6,7 @@ export interface Lead {
   name?: string
   message?: string
   consent: boolean
-  /** Contexto extra (pontuação, origem do formulário…). */
+  /** Contexto extra (origem do formulário). */
   meta?: Record<string, string | number | boolean>
 }
 
