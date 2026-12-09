@@ -143,6 +143,7 @@ html { scroll-padding-top: 6.4rem; }
 .studio[data-theme=dark] :focus-visible { outline: 3px solid var(--sky); box-shadow: 0 0 0 5px var(--chocolate); }
 @media(max-width:47rem) {
   html { scroll-padding-top: 9rem; }
+  html:has(.portfolio-header) { scroll-padding-top: 5.25rem; }
   .archive-header .back-portfolio { order:3; width:100%; }
 
   .about-studio > div,.services-list,.tool-cards,.letter-layout { grid-template-columns: 1fr; }
@@ -159,6 +160,7 @@ html { scroll-padding-top: 6.4rem; }
 
 
   .site-footer nav { width: 100%; }
+  .studio:has(.portfolio-header) .site-footer { padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)); }
   .newsletter-invite > div { grid-template-columns: auto minmax(0,1fr); }
   .newsletter-invite-mark { width: 2.75rem; align-self: start; }
   .newsletter-invite-mark svg { width: 1.3rem; }

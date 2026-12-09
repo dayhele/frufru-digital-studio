@@ -1,7 +1,7 @@
 import { useStudioLinks } from '@/hooks/useStudioLinks'
 import { currentTool } from '@/lib/toolHosts'
 import { ArrowLeft, ArrowRight, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { folders as discovery } from '@/lib/areas'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
@@ -73,6 +73,7 @@ function PortfolioNavigation() {
             {sections.map(([id, pt, english]) => <Link key={id} to={'/#' + id}
               aria-current={active === id ? 'location' : undefined}
               onClick={() => setOpen(null)}>{en ? english : pt}</Link>)}
+            <UtilityControls mobile/>
           </div>
         </div>
         <ExploreMenu expanded={open === 'explore'} item={item} buttonRef={exploreButton}
@@ -88,10 +89,18 @@ function ExploreMenu({ expanded, item, buttonRef, onToggle, onClose }: {
   onClose: () => void
 }) {
   const { en } = useStudio()
+  const orbitId = useId()
+  const label = en ? 'Explore' : 'Explorar'
   return (<div className="explore-wrap">
           <button ref={buttonRef} type="button" className="explore-toggle" aria-expanded={expanded} aria-controls="explore-panel"
-            aria-label={en ? 'Explore' : 'Explorar'} onClick={() => onToggle()}>
-            <b aria-hidden="true">✦</b><strong>{en ? 'Explore' : 'Explorar'}</strong>
+            aria-label={label} onClick={onToggle}>
+            <b aria-hidden="true">✦</b><strong>{label}</strong>
+            <svg className="explore-orbit" viewBox="0 0 72 72" aria-hidden="true">
+              <defs><path id={orbitId} d="M 12 36 a 24 24 0 1 1 48 0 a 24 24 0 1 1 -48 0"/></defs>
+              <text><textPath href={'#' + orbitId} startOffset="50%" textAnchor="middle" textLength={147} lengthAdjust="spacing">
+                {label.toUpperCase() + ' • ' + label.toUpperCase() + ' •'}
+              </textPath></text>
+            </svg>
             <span className="explore-preview" aria-hidden="true">{discovery.map(({label, Icon}, i) =>
               <span key={label} data-visible={i === item}><Icon size={15}/>{label}</span>)}</span>
             <ChevronDown className="explore-chevron" size={15}/>
@@ -107,9 +116,9 @@ function ExploreMenu({ expanded, item, buttonRef, onToggle, onClose }: {
         </div>)
 }
 
-function UtilityControls() {
+function UtilityControls({ mobile = false }: { mobile?: boolean }) {
   const { en, dark, setEnglish, setDark } = useStudio()
-  return (<div className="header-tools">
+  return (<div className={mobile ? 'header-tools mobile-header-tools' : 'header-tools'}>
         <div className="segmented" role="group" aria-label={en ? 'Appearance' : 'Aparência'}>
           <button type="button" aria-label={en ? 'Light mode' : 'Tema claro'} aria-pressed={!dark} onClick={() => setDark(false)}><Sun size={16}/></button>
           <button type="button" aria-label={en ? 'Dark mode' : 'Tema escuro'} aria-pressed={dark} onClick={() => setDark(true)}><Moon size={16}/></button>

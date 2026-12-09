@@ -78,6 +78,7 @@
 .brand-lockup small { font: italic 1rem/1 var(--font-accent); color: var(--cover-text); }
 .header-center, .header-tools { display: flex; align-items: center; gap: clamp(.4rem,1vw,.9rem); }
 .header-tools { gap: .45rem; color: var(--chocolate); }
+.mobile-header-tools { display: none; }
 .nav-pill, .compact-nav, .segmented, .explore-toggle { background: var(--paper); border: 1.5px solid var(--chocolate); border-radius: 999px; }
 .nav-pill { display: flex; align-items: center; padding: .2rem .55rem; }
 .nav-pill a { position: relative; padding: .75rem clamp(.46rem,1vw,1.05rem); font-size: .88rem; font-weight: 650; white-space: nowrap; }
@@ -91,6 +92,7 @@
 }
 .explore-toggle b { font-size: 1.3rem; line-height: 1; }
 .explore-toggle strong { font-weight: 800; font-size: 1.06rem; }
+.explore-orbit { display: none; }
 .explore-preview { position: relative; width: 6.35rem; height: 1.55rem; overflow: hidden; border-left: 1px solid color-mix(in srgb,var(--chocolate) 40%,transparent); }
 .explore-preview > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: .35rem; font-size: .79rem; font-weight: 650; opacity: 0; transform: translateY(-65%); transition: opacity .33s, transform .33s; }
 .explore-preview > [data-visible='true'] { opacity: 1; transform: none; animation: preview-enter .33s both; }
@@ -157,10 +159,45 @@
 }
 @media(max-width: 47rem) {
   .studio-bar { flex-wrap: wrap; gap: .7rem; padding: .9rem 1.15rem; }
-  .portfolio-header[data-scrolled='true'] .studio-bar { padding-block: .9rem; }
-  .portfolio-header .studio-bar::before { inset-block: .3rem; border-radius: 1.2rem; }
-  .header-center { order: 3; width: 100%; }
-  .studio-hero { padding: 9.8rem 1.45rem 4.5rem; }
+  .portfolio-header .studio-bar,
+  .portfolio-header[data-scrolled='true'] .studio-bar { flex-wrap: nowrap; gap: .5rem; padding: .75rem .95rem; }
+  .portfolio-header .studio-bar::before { inset-block: .3rem; border-radius: 1.15rem; }
+  .portfolio-header .brand-lockup img { width: clamp(6.1rem,29vw,8.8rem); }
+  .portfolio-header .brand-lockup small { font-size: .86rem; }
+  .portfolio-header .studio-bar > .header-tools,
+  .explore-toggle :is(strong,.explore-preview,.explore-chevron) { display: none; }
+  .explore-wrap {
+    --explore-inset: max(1rem,calc(env(safe-area-inset-bottom) + .65rem));
+    position: fixed;
+    right: max(1rem,calc(env(safe-area-inset-right) + .65rem));
+    bottom: var(--explore-inset);
+  }
+  .explore-wrap .explore-toggle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    padding: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side,var(--blush) 57%,var(--paper) 58%);
+    color: var(--chocolate);
+    touch-action: manipulation;
+  }
+  .explore-toggle b { font-size: 2rem; }
+  .explore-orbit { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: currentColor; font-size: 11px; font-weight: 850; }
+  .explore-wrap .explore-panel { top: auto; bottom: calc(100% + .65rem); transform: translateY(.4rem); }
+  .explore-wrap .explore-panel[data-open='true'] { transform: none; }
+  .explore-wrap .explore-list { max-height: calc(100dvh - var(--explore-inset) - 5.65rem); overflow-y: auto; }
+  .header-center .nav-pill[data-open='true'],.header-center .explore-panel {
+    inset-inline: auto 0;
+    width: min(15rem,calc(100vw - 2.5rem));
+  }
+  .header-center .nav-pill[data-open='true'] { max-height: calc(100dvh - 5rem); overflow-y: auto; padding: .45rem .75rem .65rem; }
+  .header-center .nav-pill a { display: flex; align-items: center; min-height: 2.75rem; }
+  .mobile-header-tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .35rem; padding: .7rem .3rem 0; border-top: 1px solid color-mix(in srgb,var(--chocolate) 24%,transparent); }
+  .mobile-header-tools .segmented button { width: 2.3rem; height: 2.3rem; }
+  .studio-hero { padding: 6.7rem 1.45rem 4.5rem; }
   .studio-hero-inner { grid-template-columns: 1fr; max-width: 30rem; gap: 1.6rem; }
   .hero-story h1 { font-size: clamp(3.7rem,12.8vw,5.2rem); }
   .hero-story > p { margin: 1.2rem 0; }
@@ -180,8 +217,6 @@
 
 @media(max-width: 23rem) {
   .studio-bar { padding-inline: .8rem; }
-  .explore-toggle { gap: .32rem; padding-inline: .6rem; }
-  .explore-preview { width: 5.45rem; }
   .hero-story h1 { font-size: 3.55rem; }
   .hero-actions a { padding-inline: .65rem; gap: .35rem; font-size: .85rem; }
 }
