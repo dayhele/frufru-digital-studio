@@ -1,3 +1,5 @@
+import { useStudioLinks } from '@/hooks/useStudioLinks'
+import { currentTool } from '@/lib/toolHosts'
 import { ArrowLeft, ArrowRight, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
@@ -120,15 +122,16 @@ function UtilityControls() {
 }
 
 export function TopNav() {
+  const links = useStudioLinks()
   const { en } = useStudio()
   const { pathname } = useLocation()
-  const archive = pathname.startsWith('/explorar')
+  const archive = !!currentTool || pathname.startsWith('/explorar')
   return <header className={'studio-header ' + (archive ? 'archive-header' : 'portfolio-header')}>
     <nav className="studio-bar" aria-label={en ? 'Main navigation' : 'Navegação principal'}>
-      <Link to="/" className="brand-lockup" aria-label="FruFru Digital Studio">
+      <Link to={links.portfolio("/")} className="brand-lockup" aria-label="FruFru Digital Studio">
         <span><img src="/brand/wordmark.png" alt=""/><small>by @Dayhele</small></span>
       </Link>
-      {archive ? <Link to="/" className="back-portfolio"><ArrowLeft size={17}/>{en ? 'Back to portfolio' : 'Voltar ao portfólio'}</Link> : <PortfolioNavigation />}
+      {archive ? <Link to={links.portfolio("/")} className="back-portfolio"><ArrowLeft size={17}/>{en ? 'Back to portfolio' : 'Voltar ao portfólio'}</Link> : <PortfolioNavigation />}
       <UtilityControls />
     </nav>
   </header>

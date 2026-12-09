@@ -1,8 +1,8 @@
 # FruFru Digital Studio — plano de ação técnico completo
 
-## Escopo atual — 2026-12-04
+## Escopo atual — 2026-12-09
 
-O portfólio usa as âncoras #inicio, #sobre, #projetos, #servicos e #contato. Blog, Newsletter e LAB & Tools compartilham o arquivo /explorar no mesmo domínio. As referências de navegação anteriores são históricas.
+O portfólio usa as âncoras #inicio, #sobre, #projetos, #servicos e #contato. Blog, Newsletter e LAB & Tools compartilham o arquivo /explorar no mesmo domínio. O catálogo LAB & Tools abre as ferramentas em subdomínios próprios, com acesso direto na raiz de cada ferramenta. As referências de navegação anteriores são históricas.
 
 O arcade e a recompensa por pontuação foram removidos do produto. As referências ao jogo abaixo registram o histórico do projeto. O hero atual usa a patinha interativa.
 

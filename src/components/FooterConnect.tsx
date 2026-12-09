@@ -3,7 +3,7 @@ import { ArrowUpRight, Mail, Send } from 'lucide-react'
 import { useId, useState, type FormEvent } from 'react'
 import { getSiteSettings } from '@/lib/cms/client'
 import { useCms } from '@/lib/cms/useCms'
-import { isValidEmail, leadsConfigured, submitLead, type LeadKind } from '@/lib/leads'
+import { isValidEmail, leadsConfigured, submitLead } from '@/lib/leads'
 import { Button } from './ui/Button'
 import { inputClasses, labelClasses } from './ui/field'
 
@@ -54,7 +54,10 @@ export function FooterConnect() {
   )
 }
 
-export function LeadForm({ kind, contactEmail }: { kind: Extract<LeadKind, 'newsletter' | 'project-inquiry'>; contactEmail: string }) {
+type LeadFormProps = { kind: 'newsletter' } | { kind: 'project-inquiry'; contactEmail: string }
+
+export function LeadForm(props: LeadFormProps) {
+  const { kind } = props
   const { en } = useStudio()
   const id = useId()
   const project = kind === 'project-inquiry'
@@ -83,11 +86,15 @@ export function LeadForm({ kind, contactEmail }: { kind: Extract<LeadKind, 'news
       setSent(true)
       form.reset()
     } else {
-      setError(result.reason === 'not-configured'
-        ? (en ? "Sending is unavailable. Use the email address below." : "O serviço de envio ainda não está configurado. Use o e-mail direto abaixo.")
+      const message = project
+        ? (en ? "You can also reach the studio by email below." : "Você também pode falar com o estúdio pelo e-mail abaixo.")
+        : ''
+      const reason = result.reason === 'not-configured'
+        ? (en ? "Sending is currently unavailable." : "O envio está indisponível no momento.")
         : result.reason === 'network'
-          ? (en ? "Connection failed. Your entries are still here. Try again or email the studio." : "Não foi possível conectar ao serviço. Seus dados continuam aqui; tente novamente ou use o e-mail direto.")
-          : (en ? "The service declined your submission. Check your entries or email the studio." : "O serviço não aceitou o envio. Confira os dados e tente novamente ou use o e-mail direto."))
+          ? (en ? "Connection failed. Your entries are still here. Try again." : "Não foi possível conectar ao serviço. Seus dados continuam aqui. Tente novamente.")
+          : (en ? "The service declined your submission. Check your entries and try again." : "O serviço não aceitou o envio. Confira os dados e tente novamente.")
+      setError(message ? reason + ' ' + message : reason)
     }
   }
 
@@ -119,14 +126,18 @@ export function LeadForm({ kind, contactEmail }: { kind: Extract<LeadKind, 'news
             <input name="consent" type="checkbox" required className="mt-1 size-5 shrink-0 accent-ink" />
             <span>{project ? (en ? "I agree to the use of these details to respond to my project inquiry." : "Autorizo o uso destes dados para responder ao meu pedido de projeto.") : (en ? "I agree to receive updates and packs by email. I can ask to unsubscribe at any time." : "Quero receber novidades e packs por e-mail. Posso solicitar a saída da lista a qualquer momento.")}</span>
           </label>
-          {!leadsConfigured ? <p className="mt-4 text-sm font-semibold">{(en ? "Online submissions are currently unavailable. You can reach the studio by email below." : "Envio indisponível: serviço ainda não configurado. Nenhum dado será enviado; fale pelo e-mail abaixo.")}</p> : null}
+          {!leadsConfigured ? <p className="mt-4 text-sm font-semibold">{project
+            ? (en ? "Online submissions are currently unavailable. You can reach the studio by email below." : "O envio está indisponível. Você pode falar com o estúdio pelo e-mail abaixo.")
+            : (en ? "Subscriptions are currently unavailable." : "As inscrições estão indisponíveis no momento.")}</p> : null}
           {error ? <p role="alert" className="mt-4 text-sm font-bold">{error}</p> : null}
           <Button type="submit" disabled={sending || !leadsConfigured} className="mt-5 w-full" variant={project ? 'pink' : 'pistachio'}>
             <Send aria-hidden size={18} /> {sending ? (en ? "Sending…" : "Enviando…") : project ? (en ? "Send project inquiry" : "Enviar meu projeto") : (en ? "Subscribe" : "Entrar na lista")}
           </Button>
         </>
       )}
-      <a href={`mailto:${contactEmail}`} className="mt-5 block break-all text-sm font-bold underline underline-offset-4">{(en ? "Prefer email?" : "Prefere e-mail?")} {contactEmail}</a>
+      {props.kind === 'project-inquiry' && (
+        <a href={`mailto:${props.contactEmail}`} className="mt-5 block break-all text-sm font-bold underline underline-offset-4">{(en ? "Prefer email?" : "Prefere e-mail?")} {props.contactEmail}</a>
+      )}
     </form>
   )
 }

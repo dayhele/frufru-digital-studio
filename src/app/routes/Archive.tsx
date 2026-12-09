@@ -1,10 +1,15 @@
-import { ArrowLeft, ArrowRight, Box, Layers } from 'lucide-react'
+import { useStudioLinks } from '@/hooks/useStudioLinks'
+import { toolSlugs, type ToolSlug } from '@/lib/toolHosts'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link, NavLink, Outlet, useLocation, useParams } from 'react-router'
-import { lazy, Suspense, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import { useStudio } from '@/components/StudioPreferences'
+export { ArchiveFolders as ArchiveHome } from '@/components/ArchiveFolders'
+export { ArchiveLab as LabIndex } from '@/components/ArchiveLab'
+import { labTools } from '@/lib/labTools'
 import { LeadForm } from '@/components/FooterConnect'
 import { folders } from '@/lib/areas'
-import { getInsightPosts, getNewsletterEditions, getSiteSettings } from '@/lib/cms/client'
+import { getNewsletterEditions } from '@/lib/cms/client'
 import { useCms } from '@/lib/cms/useCms'
 import type { NewsletterEdition } from '@/lib/cms/types'
 import { formatDate } from '@/lib/format'
@@ -28,29 +33,19 @@ export function ArchiveLayout() {
   const landing = pathname.replace(/\/$/,'') === '/explorar'
   return <div className="archive-desk">
     <div className="archive-wrap">
-      {landing ? <Intro title={en ? 'The FruFru universe.' : 'O universo FruFru.'}>
-        {en ? 'Ideas, references, discoveries and experiments from the studio.' : 'Um espaço para compartilhar ideias, referências, descobertas e experimentações criativas.'}
+      {landing ? <Intro title={en ? 'FruFru archive.' : 'Arquivo FruFru.'}>
+        {en ? 'Design notes, letters from the studio and tools for making things.' : 'Escritos sobre design, cartas do estúdio e ferramentas para criar.'}
       </Intro> : <Link className="archive-index" to="/explorar"><ArrowLeft size={15}/>{en ? 'Archive index' : 'Índice do arquivo'}</Link>}
+      {landing ? <Outlet/> : <>
       <FolderNavigation />
       <div className={'folder-surface surface-' + (pathname.split('/')[2] || 'index')}><div key={pathname} className="folder-sheet"><Outlet/></div></div>
+      </>}
     </div>
   </div>
 }
 
 function Intro({ title, children }: { title: string; children: ReactNode }) {
   return <header className="archive-intro"><h1>{title}</h1><p>{children}</p></header>
-}
-
-export function ArchiveHome() {
-  const { en } = useStudio()
-  const posts = useCms(getInsightPosts)
-  const article = posts.data?.[0]
-  return <div className="archive-page collection">
-    <h2>{en ? 'From the archive' : 'Do arquivo'}</h2>
-    {article && <Link to={'/explorar/blog/' + article.slug}><small>Blog</small><strong lang="pt-BR">{article.title}</strong><ArrowRight/></Link>}
-    <Link to="/explorar/lab/packaging-studio"><small>LAB & Tools</small><strong>Packaging Studio</strong><ArrowRight/></Link>
-    <Link to="/explorar/newsletter"><small>Newsletter</small><strong>{en ? 'Letters from the studio' : 'Cartas do estúdio'}</strong><ArrowRight/></Link>
-  </div>
 }
 
 function EditionCard({ edition }: { edition: NewsletterEdition }) {
@@ -61,13 +56,17 @@ function EditionCard({ edition }: { edition: NewsletterEdition }) {
 
 export function NewsletterPage() {
   const { en } = useStudio()
-  const settings = useCms(getSiteSettings)
   const editions = useCms(getNewsletterEditions)
   return <div className="archive-page">
     <div className="letter-layout"><div><Intro title={en ? 'Letters from the studio.' : 'Cartas do estúdio.'}>
       {en ? 'Studio updates and early access to texture and mockup packs, delivered by email.' : 'Novidades do estúdio e acesso antecipado aos packs de texturas e mockups, por e-mail.'}
-    </Intro><a className="text-link" href="#edicoes">{en ? 'Browse past editions' : 'Consultar edições anteriores'} ↓</a></div>
-    {settings.data ? <LeadForm kind="newsletter" contactEmail={settings.data.email}/> : <p role="status">{settings.status === 'error' ? (en ? 'Subscription form unavailable.' : 'Formulário indisponível.') : (en ? 'Loading…' : 'Carregando…')}</p>}</div>
+    </Intro></div>
+    <div className="newsletter-actions">
+      <LeadForm kind="newsletter"/>
+      <Link className="file-action editions-action" to="#edicoes">
+        {en ? 'Browse past editions' : 'Confira as edições anteriores'} <ArrowRight size={16} aria-hidden="true"/>
+      </Link>
+    </div></div>
     <section id="edicoes" className="edition-archive"><h2>{en ? 'Previous editions' : 'Edições anteriores'}</h2>
     {editions.status === 'loading' ? <p role="status">{en ? 'Loading editions…' : 'Carregando edições…'}</p>
       : editions.status === 'error' ? <p role="alert">{en ? 'Could not load the archive.' : 'Não foi possível carregar o arquivo.'}</p>
@@ -76,26 +75,31 @@ export function NewsletterPage() {
   </div>
 }
 
-const tools = [
-  { slug: 'packaging-studio', name: 'Packaging Studio', Icon: Box, pt: 'Monte uma embalagem em 3D e exporte a faca em SVG.', en: 'Fold a box in 3D and export its dieline as SVG.' },
-  { slug: 'mockups-psd', name: 'Mockups PSD', Icon: Layers, pt: 'Conheça os packs de mockups em preparação. Prévias disponíveis.', en: 'Preview the mockup packs in development. Downloads are forthcoming.' },
-]
-
-export function LabIndex() {
-  const { en } = useStudio()
-  return <div className="archive-page"><Intro title="LAB & Tools">{en ? 'Design tools and creative resources from the studio workbench.' : 'Ferramentas de design e recursos criativos da bancada do estúdio.'}</Intro>
-    <div className="tool-cards">{tools.map(({slug,name,Icon,pt,en:english}) => <Link to={'/explorar/lab/' + slug} key={slug}>
-      <div className="tool-art"><Icon size={58} strokeWidth={1.4}/></div><h2>{name}</h2><p>{en ? english : pt}</p><span>{en ? 'Open' : 'Abrir'} <ArrowRight size={16}/></span>
-    </Link>)}</div></div>
+export function LegacyToolLink() {
+  const { slug } = useParams()
+  const { search, hash } = useLocation()
+  const links = useStudioLinks()
+  const known = toolSlugs.find(item => item === slug)
+  const href = known ? links.tool(known) : undefined
+  useEffect(() => {
+    if (!href) return
+    const target = new URL(href)
+    new URLSearchParams(search).forEach((value,key) => {
+      if (!target.searchParams.has(key)) target.searchParams.append(key,value)
+    })
+    target.hash = hash
+    location.replace(target.href)
+  }, [href, search, hash])
+  return known ? null : <NotFound/>
 }
 
-export function ToolPage() {
-  const { slug } = useParams()
+export function ToolPage({ slug }: { slug: ToolSlug }) {
+  const links = useStudioLinks()
   const { en } = useStudio()
-  const tool = tools.find(item => item.slug === slug)
+  const tool = labTools.find(item => item.slug === slug)
   if (!tool) return <NotFound/>
-  return <div className="archive-page tool-page"><Link to="/explorar/lab" className="archive-index"><ArrowLeft size={15}/> LAB & Tools</Link>
+  return <div className="archive-desk"><div className="archive-wrap folder-surface surface-lab"><div className="folder-sheet archive-page tool-page"><a href={links.portfolio("/explorar/lab")} className="archive-index"><ArrowLeft size={15}/> LAB & Tools</a>
     <Intro title={tool.name}>{en ? tool.en : tool.pt}</Intro>
     <Suspense fallback={<p role="status">{en ? 'Loading tool…' : 'Carregando ferramenta…'}</p>}>{slug === 'packaging-studio' ? <Packaging/> : <Mockups/>}</Suspense>
-  </div>
+  </div></div></div>
 }

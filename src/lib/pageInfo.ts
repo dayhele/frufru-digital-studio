@@ -2,7 +2,7 @@ import type { InsightPost } from './cms/types.ts'
 
 const pages = [
   ['/', 'Portfólio', 'Portfolio', 'Identidade visual, direção de arte e design digital de Dayhele.', 'Visual identity, art direction and digital design by Dayhele.'],
-  ['/explorar', 'O universo FruFru', 'The FruFru universe', 'Ideias, referências e experimentos do estúdio.', 'Ideas, references and experiments from the studio.'],
+  ['/explorar', 'Arquivo FruFru', 'FruFru archive', 'Ideias, referências e experimentos do estúdio.', 'Ideas, references and experiments from the studio.'],
   ['/explorar/blog', 'Caderno do estúdio', 'Studio notebook', 'Artigos sobre processos criativos, design e referências visuais.', 'Articles on creative processes, design and visual references.'],
   ['/explorar/newsletter', 'Cartas do estúdio', 'Letters from the studio', 'Novidades, recursos e correspondência criativa por e-mail.', 'Studio news, resources and creative correspondence by email.'],
   ['/explorar/lab', 'LAB & Tools', 'LAB & Tools', 'Ferramentas e experimentos de design do FruFru.', 'Design tools and experiments from FruFru.'],

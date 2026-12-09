@@ -1,3 +1,4 @@
+import { currentTool } from '@/lib/toolHosts'
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 import { useStudio } from '@/components/StudioPreferences'
@@ -10,7 +11,8 @@ export function PageMetadata() {
   const { en } = useStudio()
   const posts = useCms(getInsightPosts)
   useEffect(() => {
-    const info = pageInfo(pathname,en,posts.data || [])
+    const route = currentTool && pathname === '/' ? '/explorar/lab/' + currentTool : pathname
+    const info = pageInfo(route,en,posts.data || [])
     document.title = info.title
     for (const [name,content] of Object.entries({ description: info.description, 'og:title': info.title, 'og:description': info.description, 'og:type': info.type, 'og:url': location.origin + pathname })) {
       const attribute = name.startsWith('og:') ? 'property' : 'name'

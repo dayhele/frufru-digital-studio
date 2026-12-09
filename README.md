@@ -45,6 +45,12 @@ Os cases, números, depoimentos e recursos em `src/lib/cms/mockData.ts` são dem
 
 O portfólio fica em /. Blog, Newsletter e LAB & Tools compartilham /explorar no mesmo domínio. O build gera entradas HTML com metadados para artigos e ferramentas.
 
+### Subdomínios das ferramentas
+
+O catálogo fica em `/explorar/lab`. Cada card abre a ferramenta na mesma aba, na raiz do seu subdomínio. Em desenvolvimento, use `packaging-studio.localhost:5173` e `mockups-psd.localhost:5173`. Os links antigos em `/explorar/lab/:slug` encaminham para o novo endereço.
+
+Em produção, cadastre `packaging-studio.frufrudigital.com` e `mockups-psd.frufrudigital.com` na hospedagem, configure os registros DNS indicados pelo provedor e habilite HTTPS. Ambos servem o mesmo build em `dist/`. Para entregar os metadados específicos de cada ferramenta a leitores de compartilhamento, configure uma reescrita interna da raiz de cada *host* para `/explorar/lab/<slug>/index.html`, mantendo a URL pública em `/`. Sirva os assets pelos caminhos originais. Para outro domínio principal, defina `VITE_SITE_DOMAIN` antes do build.
+
 ## Hospedagem estática
 
 Publique `dist/` após `npm run build`. Configure fallback de rotas de aplicação para `/index.html`, preservando assets existentes: `/explorar/blog/:slug` precisa abrir diretamente. O preview do Vite comprovou esse caminho local; o provedor final ainda não foi configurado.

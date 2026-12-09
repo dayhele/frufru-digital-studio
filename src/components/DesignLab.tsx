@@ -1,3 +1,4 @@
+import { useStudioLinks } from '@/hooks/useStudioLinks'
 import { useStudio } from '@/components/StudioPreferences'
 import { Link } from 'react-router'
 import { Bell, Download, FileArchive, Layers, Printer, Ruler, Sparkles } from 'lucide-react'
@@ -85,6 +86,7 @@ export function MockupGallery() {
 }
 
 function MockupCard({ mockup }: { mockup: PsdMockup }) {
+  const links = useStudioLinks()
   const { en } = useStudio()
   const titleId = `mockup-${mockup.slug}`
   const { width, height } = mockup.dimensions
@@ -152,7 +154,7 @@ function MockupCard({ mockup }: { mockup: PsdMockup }) {
             </a>
           ) : (
             <Link
-              to="/explorar/newsletter"
+              to={links.portfolio("/explorar/newsletter")}
               className={buttonClasses({ variant: 'butter', className: 'w-full' })}
               aria-label={en ? `Notify me about ${mockup.title}` : `Avise-me quando o mockup ${mockup.title} for publicado`}
             >
