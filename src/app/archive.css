@@ -18,6 +18,39 @@ html { scroll-padding-top: 6.4rem; }
 .site-footer > div,.site-footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .site-footer nav { margin-inline: auto; }
 .site-footer a { font-weight: 650; padding-block: .35rem; }
+.newsletter-invite { padding-block: clamp(1.65rem,3.6vw,3rem); background-color: color-mix(in srgb,var(--paper) 62%,var(--lime)); }
+.newsletter-invite > div { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 1rem clamp(1rem,3vw,2rem); }
+.newsletter-invite h2 { font-size: clamp(1.8rem,3.9vw,3.2rem); }
+.newsletter-invite p { max-width: 54ch; margin-top: .55rem; }
+.newsletter-invite-mark { display: grid; place-items: center; width: 3.75rem; aspect-ratio: 1; rotate: -7deg; border: 2px solid var(--chocolate); border-radius: .85rem; background: var(--paper); color: var(--chocolate); box-shadow: 2px 3px var(--chocolate); }
+.newsletter-invite .file-action { justify-content: space-between; background: var(--paper); color: var(--chocolate); }
+.newsletter-invite .file-action svg { flex-shrink: 0; }
+.studio-socials { padding-block: clamp(2.7rem,5.5vw,4.75rem); background-color: color-mix(in srgb,var(--paper) 75%,var(--blush)); }
+.studio-socials h2 { max-width: 22ch; text-wrap: balance; }
+.social-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin-top: 1.65rem; }
+.social-cards a {
+  --social-accent: var(--blush);
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
+  height: 100%;
+  padding: 1.15rem;
+  border: 2px solid var(--chocolate);
+  border-radius: .9rem;
+  background: var(--paper);
+  color: var(--chocolate);
+  box-shadow: 3px 4px var(--chocolate);
+}
+.social-cards a[data-network='behance'] { --social-accent: var(--lime); }
+.social-cards a[data-network='linkedin'] { --social-accent: var(--sky); }
+.social-cards a:is(:hover,:focus-visible) { background: color-mix(in srgb,var(--paper) 76%,var(--social-accent)); }
+.social-cards a:active { translate: 2px 2px; box-shadow: 1px 2px var(--chocolate); }
+.social-mark { display: grid; place-items: center; width: 4.35rem; aspect-ratio: 1; border: 1.5px solid var(--chocolate); border-radius: 1rem; background: var(--social-accent); }
+.social-profile { display: grid; gap: .22rem; min-width: 0; overflow-wrap: anywhere; }
+.social-profile strong { font: 400 clamp(1.2rem,2.2vw,1.7rem)/1.1 var(--font-display); }
+.social-profile > span { font-size: .9rem; font-weight: 600; }
+.social-arrow { position: absolute; top: 1.15rem; right: 1.15rem; }
 .archive-desk { min-height: 70svh; padding: clamp(2rem,5vw,4.8rem) max(4vw,1rem); background-color: color-mix(in srgb,var(--paper) 91%,var(--sky)); background-image: linear-gradient(to right,#240c050c 1px,transparent 1px),linear-gradient(to bottom,#240c050c 1px,transparent 1px); background-size: 28px 28px; }
 .archive-wrap { max-width: 72rem; margin: auto; }
 .archive-intro :is(h1,h2) { font: 400 clamp(2.6rem,5.6vw,5.1rem)/1 var(--font-display); letter-spacing: -.045em; }
@@ -90,6 +123,8 @@ html { scroll-padding-top: 6.4rem; }
 .studio[data-theme=dark] :is(.archive-page,.studio-section,#projetos,#contato) :is(.text-ink,.text-ink\/85) { color: inherit; }
 .studio[data-theme=dark] :is(.studio-header .header-center,.header-tools,.archive-page form,#contato form,dialog,.bg-cream,.bg-cloud,.bg-pink,.bg-butter,.bg-pistachio) { color: var(--chocolate); }
 .studio[data-theme=dark] .site-footer img { background: var(--paper); border-radius: 5px; }
+.studio[data-theme=dark] .newsletter-invite { background-color: color-mix(in srgb,var(--chocolate) 83%,var(--lime)); }
+.studio[data-theme=dark] .studio-socials { background-color: color-mix(in srgb,var(--chocolate) 89%,var(--blush)); }
 .studio[data-theme=dark] :focus-visible { outline: 3px solid var(--sky); box-shadow: 0 0 0 5px var(--chocolate); }
 @media(max-width:47rem) {
   html { scroll-padding-top: 9rem; }
@@ -109,6 +144,15 @@ html { scroll-padding-top: 6.4rem; }
 
 
   .site-footer nav { width: 100%; }
+  .newsletter-invite > div { grid-template-columns: auto minmax(0,1fr); }
+  .newsletter-invite-mark { width: 2.75rem; align-self: start; }
+  .newsletter-invite-mark svg { width: 1.3rem; }
+  .newsletter-invite .file-action { grid-column: 1 / -1; justify-self: start; }
+  .social-cards { grid-template-columns: 1fr; gap: .75rem; }
+  .social-cards a { grid-template-columns: auto minmax(0,1fr) auto; align-items: center; padding: .85rem; }
+  .social-mark { width: 3.5rem; }
+  .social-mark svg { width: 1.8rem; height: 1.8rem; }
+  .social-arrow { position: static; }
 }
 @media(prefers-reduced-motion:reduce) { .archive-page { animation:none; } .folder-tab:hover { translate:none; } }
 

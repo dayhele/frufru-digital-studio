@@ -1,17 +1,20 @@
 import { useStudio } from '@/components/StudioPreferences'
-import { ArrowUpRight, Mail, Send } from 'lucide-react'
+import { ArrowRight, Mail, Send } from 'lucide-react'
 import { useId, useState, type FormEvent } from 'react'
+import { Link } from 'react-router'
+import { folders } from '@/lib/areas'
 import { getSiteSettings } from '@/lib/cms/client'
 import { useCms } from '@/lib/cms/useCms'
 import { isValidEmail, leadsConfigured, submitLead } from '@/lib/leads'
 import { Button } from './ui/Button'
 import { inputClasses, labelClasses } from './ui/field'
+import { StudioSocials } from './StudioSocials'
 
 export function FooterConnect() {
   const { en } = useStudio()
   const settings = useCms(getSiteSettings)
 
-  return (
+  return (<>
     <section id="contato" className="border-t-[3px] border-ink bg-cream px-4 pb-8 pt-20 sm:px-6 lg:pt-28">
       <div className="mx-auto max-w-6xl">
         {settings.status === 'loading' ? <p role="status">{(en ? "Loading contact details…" : "Carregando contato…")}</p> : null}
@@ -32,16 +35,6 @@ export function FooterConnect() {
                   <a href={`mailto:${settings.data.email}`} className="mt-6 inline-flex max-w-full items-center gap-2 break-all text-lg font-bold underline underline-offset-4">
                     <Mail aria-hidden size={20} className="shrink-0" /> {settings.data.email}
                   </a>
-                  <ul className="mt-5 flex flex-wrap gap-4">
-                    {settings.data.socials.map((social) => (
-                      <li key={social.url}>
-                        <a href={social.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded font-bold underline underline-offset-4">
-                          {social.label} {social.handle} <ArrowUpRight aria-hidden size={18} />
-                          <span className="sr-only">{(en ? " (new tab)" : " (nova aba)")}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
                 <LeadForm kind="project-inquiry" contactEmail={settings.data.email} />
               </div>
@@ -51,7 +44,22 @@ export function FooterConnect() {
         ) : null}
       </div>
     </section>
-  )
+    <section id="newsletter-estudio" className="studio-section newsletter-invite" aria-labelledby="newsletter-title">
+      <div>
+        <span className="newsletter-invite-mark" aria-hidden="true"><Mail size={30}/></span>
+        <div>
+          <h2 id="newsletter-title">{en ? 'Letters from FruFru' : 'Cartas do FruFru'}</h2>
+          <p>{en
+            ? 'Notes from the studio and early access to texture and mockup packs, straight to your inbox.'
+            : 'Novidades do estúdio e acesso antecipado aos packs de texturas e mockups, direto na sua caixa de entrada.'}</p>
+        </div>
+        <Link className="file-action" to={folders[1].href + '#assinar'}>
+          {en ? 'Subscribe to the newsletter' : 'Assinar a newsletter'} <ArrowRight size={17} aria-hidden="true"/>
+        </Link>
+      </div>
+    </section>
+    {settings.data && <StudioSocials socials={settings.data.socials}/>}
+  </>)
 }
 
 type LeadFormProps = { kind: 'newsletter' } | { kind: 'project-inquiry'; contactEmail: string }

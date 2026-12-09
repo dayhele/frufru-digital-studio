@@ -61,7 +61,7 @@ export function NewsletterPage() {
     <div className="letter-layout"><div><Intro title={en ? 'Letters from the studio.' : 'Cartas do estúdio.'}>
       {en ? 'Studio updates and early access to texture and mockup packs, delivered by email.' : 'Novidades do estúdio e acesso antecipado aos packs de texturas e mockups, por e-mail.'}
     </Intro></div>
-    <div className="newsletter-actions">
+    <div id="assinar" className="newsletter-actions">
       <LeadForm kind="newsletter"/>
       <Link className="file-action editions-action" to="#edicoes">
         {en ? 'Browse past editions' : 'Confira as edições anteriores'} <ArrowRight size={16} aria-hidden="true"/>

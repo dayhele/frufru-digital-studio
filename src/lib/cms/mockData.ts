@@ -12,6 +12,8 @@ export const siteSettings: SiteSettings = {
   email: 'oi@frufrudigital.com',
   socials: [
     { label: 'Instagram', handle: '@frufrudigital', url: 'https://instagram.com/frufrudigital' },
+    { label: 'Behance', handle: '@frufrudigital', url: 'https://www.behance.net/frufrudigital' },
+    { label: 'LinkedIn', handle: '@dayhele', url: 'https://www.linkedin.com/in/dayhele/' },
   ],
   newsletterPitch:
     'Entre na lista e receba acesso antecipado aos packs de texturas e mockups do estúdio, antes de irem para o Lab.',
