@@ -126,7 +126,18 @@ export function TopNav() {
   const { en } = useStudio()
   const { pathname } = useLocation()
   const archive = !!currentTool || pathname.startsWith('/explorar')
-  return <header className={'studio-header ' + (archive ? 'archive-header' : 'portfolio-header')}>
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    if (archive) return
+    const update = () => setScrolled(window.scrollY > 24)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [archive])
+
+  return <header className={'studio-header ' + (archive ? 'archive-header' : 'portfolio-header')}
+    data-scrolled={!archive && scrolled}>
     <nav className="studio-bar" aria-label={en ? 'Main navigation' : 'Navegação principal'}>
       <Link to={links.portfolio("/")} className="brand-lockup" aria-label="FruFru Digital Studio">
         <span><img src="/brand/wordmark.png" alt=""/><small>by @Dayhele</small></span>
