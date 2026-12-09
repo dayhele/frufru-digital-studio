@@ -107,7 +107,7 @@ export function LeadForm(props: LeadFormProps) {
   }
 
   return (
-    <form onSubmit={submit} aria-label={project ? (en ? "Project inquiry" : "Contar meu projeto") : (en ? "Subscribe to the newsletter" : "Assinar newsletter")} className="rounded-2xl border-[3px] border-ink bg-cream p-5 shadow-brutal sm:p-6">
+    <form onSubmit={submit} aria-label={project ? (en ? "Project inquiry" : "Contar meu projeto") : (en ? "Subscribe to the newsletter" : "Assinar newsletter")} className="rounded-2xl border-[3px] border-ink bg-cream p-5 text-ink shadow-brutal sm:p-6">
       {sent ? (
         <div role="status">
           <h3 className="font-display text-2xl">{project ? (en ? "Your message was received." : "Mensagem recebida pelo serviço.") : (en ? "Subscription request received." : "Inscrição recebida pelo serviço.")}</h3>

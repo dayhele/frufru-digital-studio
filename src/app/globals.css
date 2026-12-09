@@ -160,7 +160,7 @@
 
 /* Cartão clicável: mesmo gesto, partindo da sombra de 4px. */
 @utility brutal-card-press {
-  box-shadow: 4px 4px 0 0 var(--color-ink);
+  box-shadow: 4px 4px 0 0 var(--card-shadow-color, var(--color-ink));
   transition:
     transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
     box-shadow 140ms cubic-bezier(0.23, 1, 0.32, 1);
@@ -168,12 +168,12 @@
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 0 var(--color-ink);
+      box-shadow: 2px 2px 0 0 var(--card-shadow-color, var(--color-ink));
     }
   }
 
   &:focus-within {
-    box-shadow: 2px 2px 0 0 var(--color-ink);
+    box-shadow: 2px 2px 0 0 var(--card-shadow-color, var(--color-ink));
   }
 }
 
@@ -190,7 +190,7 @@
 /* Papel pontilhado, bem discreto. */
 @utility paper-dots {
   background-image: radial-gradient(
-    color-mix(in srgb, var(--color-ink) 14%, transparent) 1px,
+    color-mix(in srgb, var(--paper-dot-color, var(--color-ink)) 14%, transparent) 1px,
     transparent 1.5px
   );
   background-size: 22px 22px;

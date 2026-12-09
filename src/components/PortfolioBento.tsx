@@ -59,6 +59,7 @@ export function PortfolioBento() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
             id="work-title"
+            className="projects-intro"
             eyebrow={(en ? "Selected projects" : "01 · Trabalhos")}
             tone="pink"
             title={(en ? "Brands with a voice" : "marcas que não pedem licença")}
@@ -133,7 +134,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
   return (
     <article
       className={cn(
-        'group relative flex h-full flex-col overflow-hidden rounded-2xl border-[3px] border-ink brutal-card-press',
+        'group relative flex h-full flex-col overflow-hidden rounded-2xl border-[3px] border-ink text-ink brutal-card-press',
         surfaceClass[project.accent],
       )}
     >
