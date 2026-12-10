@@ -1,7 +1,7 @@
 import { useStudioLinks } from '@/hooks/useStudioLinks'
 import { currentTool } from '@/lib/toolHosts'
 import { ArrowLeft, ArrowRight, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, useLocation } from 'react-router'
 import { folders as discovery } from '@/lib/areas'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
@@ -12,6 +12,14 @@ const sections = [
   ['projetos', 'Projetos', 'Projects'], ['servicos', 'Serviços', 'Services'],
 ]
 
+const mobileHeaderQuery = window.matchMedia('(max-width: 47rem)')
+
+function subscribeToMobileHeader(update: () => void) {
+  mobileHeaderQuery.addEventListener('change', update)
+  return () => mobileHeaderQuery.removeEventListener('change', update)
+}
+
+const isMobileHeader = () => mobileHeaderQuery.matches
 
 function PortfolioNavigation() {
   const { en } = useStudio()
@@ -73,7 +81,6 @@ function PortfolioNavigation() {
             {sections.map(([id, pt, english]) => <Link key={id} to={'/#' + id}
               aria-current={active === id ? 'location' : undefined}
               onClick={() => setOpen(null)}>{en ? english : pt}</Link>)}
-            <UtilityControls mobile/>
           </div>
         </div>
         <ExploreMenu expanded={open === 'explore'} item={item} buttonRef={exploreButton}
@@ -116,18 +123,22 @@ function ExploreMenu({ expanded, item, buttonRef, onToggle, onClose }: {
         </div>)
 }
 
-function UtilityControls({ mobile = false }: { mobile?: boolean }) {
+function UtilityControls() {
   const { en, dark, setEnglish, setDark } = useStudio()
-  return (<div className={mobile ? 'header-tools mobile-header-tools' : 'header-tools'}>
-        <div className="segmented" role="group" aria-label={en ? 'Appearance' : 'Aparência'}>
-          <button type="button" aria-label={en ? 'Light mode' : 'Tema claro'} aria-pressed={!dark} onClick={() => setDark(false)}><Sun size={16}/></button>
-          <button type="button" aria-label={en ? 'Dark mode' : 'Tema escuro'} aria-pressed={dark} onClick={() => setDark(true)}><Moon size={16}/></button>
-        </div>
-        <div className="segmented" role="group" aria-label={en ? 'Language' : 'Idioma'}>
-          <button type="button" lang="pt" aria-pressed={!en} onClick={() => setEnglish(false)}>PT</button>
-          <button type="button" lang="en" aria-pressed={en} onClick={() => setEnglish(true)}>EN</button>
-        </div>
-      </div>)
+  return (
+    <div className="header-tools">
+      <button type="button" className="segmented" role="switch" aria-checked={dark}
+        aria-label={en ? 'Dark mode' : 'Tema escuro'} onClick={() => setDark(!dark)}>
+        <span aria-hidden="true" data-selected={!dark}><Sun size={16}/></span>
+        <span aria-hidden="true" data-selected={dark}><Moon size={16}/></span>
+      </button>
+      <button type="button" className="segmented" role="switch" aria-checked={en}
+        aria-label={en ? 'Use English' : 'Usar inglês'} onClick={() => setEnglish(!en)}>
+        <span aria-hidden="true" data-selected={!en}>PT</span>
+        <span aria-hidden="true" data-selected={en}>EN</span>
+      </button>
+    </div>
+  )
 }
 
 export function TopNav() {
@@ -135,6 +146,8 @@ export function TopNav() {
   const { en } = useStudio()
   const { pathname } = useLocation()
   const archive = !!currentTool || pathname.startsWith('/explorar')
+  const mobile = useSyncExternalStore(subscribeToMobileHeader, isMobileHeader)
+  const controlsBeforeMenu = mobile && !archive
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -145,14 +158,18 @@ export function TopNav() {
     return () => window.removeEventListener('scroll', update)
   }, [archive])
 
+  const controls = <UtilityControls key="header-tools"/>
+  const navigation = archive
+    ? <Link key="back" to={links.portfolio("/")} className="back-portfolio"><ArrowLeft size={17}/>{en ? 'Back to portfolio' : 'Voltar ao portfólio'}</Link>
+    : <PortfolioNavigation key="portfolio-nav"/>
+
   return <header className={'studio-header ' + (archive ? 'archive-header' : 'portfolio-header')}
     data-scrolled={!archive && scrolled}>
     <nav className="studio-bar" aria-label={en ? 'Main navigation' : 'Navegação principal'}>
       <Link to={links.portfolio("/")} className="brand-lockup" aria-label="FruFru Digital Studio">
         <span><img src="/brand/wordmark.png" alt=""/><small>by @Dayhele</small></span>
       </Link>
-      {archive ? <Link to={links.portfolio("/")} className="back-portfolio"><ArrowLeft size={17}/>{en ? 'Back to portfolio' : 'Voltar ao portfólio'}</Link> : <PortfolioNavigation />}
-      <UtilityControls />
+      {controlsBeforeMenu ? [controls, navigation] : [navigation, controls]}
     </nav>
   </header>
 }
