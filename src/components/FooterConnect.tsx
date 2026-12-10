@@ -11,10 +11,13 @@ import { inputClasses, labelClasses } from './ui/field'
 import { StudioSocials } from './StudioSocials'
 
 const projectTypes = [
+  { value: 'branding', pt: 'Branding', en: 'Branding' },
   { value: 'visual-identity', pt: 'Identidade visual', en: 'Visual identity' },
   { value: 'art-direction', pt: 'Direção de arte', en: 'Art direction' },
   { value: 'illustration', pt: 'Ilustração', en: 'Illustration' },
-  { value: 'digital-design', pt: 'Design digital', en: 'Digital design' },
+  { value: 'digital-design', pt: 'Web ou design de produto', en: 'Web or product design' },
+  { value: 'social-media', pt: 'Pacote para redes sociais', en: 'Social media package' },
+  { value: 'design-materials', pt: 'Materiais digitais, impressos ou embalagens', en: 'Digital, print or packaging materials' },
   { value: 'other', pt: 'Outro tipo de projeto', en: 'Another type of project' },
   { value: 'undecided', pt: 'Ainda estou definindo', en: 'I’m still deciding' },
 ] as const
@@ -35,12 +38,16 @@ export function FooterConnect() {
             <section aria-labelledby="contact-title" className="scroll-mt-28">
               <div className="grid gap-[var(--column-gap)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
                 <div>
-                  <h2 id="contact-title" className="max-w-lg font-display text-5xl leading-[1.05] sm:text-6xl">
-                    {en ? 'Let’s make something amazing' : 'Vamos criar algo incrível'}{' '}
-                    <em className="contact-sticker">
-                      {en ? 'together?' : 'juntos?'}
-                      <span aria-hidden="true">✦</span>
-                    </em>
+                  <h2 id="contact-title" className={`max-w-lg font-display leading-[1.05] sm:text-6xl ${en ? 'text-[clamp(2.25rem,13.2vw,3rem)]' : 'text-[clamp(1.8rem,10.5vw,3rem)]'}`}>
+                    {en ? 'Let’s make' : 'Vamos'}<br/>
+                    {en ? 'something' : 'criar algo'}<br/>
+                    <span className="contact-title-ending" data-inline={!en}>
+                      {en ? 'amazing' : 'incrível'}{' '}
+                      <em className="contact-sticker">
+                        {en ? 'together?' : 'juntos?'}
+                        <span aria-hidden="true">✦</span>
+                      </em>
+                    </span>
                   </h2>
                   <p className="mt-[var(--text-gap)] max-w-lg text-lg leading-relaxed">
                     {en ? 'Tell me what you want to create and what you hope to achieve. Share whatever you know at this stage.' : 'Me conte o que você quer criar e qual resultado espera. Pode começar com o que já tem em mente.'}
