@@ -77,6 +77,6 @@ export function HeroSection() {
       </div>
       <StudioPaw en={en}/>
     </div>
-    <a className="hero-scroll" href="#projetos">{en ? 'Scroll to discover' : 'Role para descobrir'} <ArrowDown size={14}/></a>
+    <a className="section-scroll-cue hero-scroll" href="#projetos">{en ? 'Scroll to discover' : 'Role para descobrir'} <ArrowDown size={14} aria-hidden="true"/></a>
   </section>
 }

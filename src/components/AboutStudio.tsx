@@ -87,9 +87,9 @@ export function AboutStudio() {
               )
             })}
           </ol>
-          <p className="about-next">
+          <p className="section-scroll-cue about-next">
             {en ? 'Explore the projects' : 'Conheça os projetos'}
-            <ArrowDown size={20} aria-hidden="true"/>
+            <ArrowDown size={14} aria-hidden="true"/>
           </p>
         </div>
       </div>

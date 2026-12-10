@@ -53,7 +53,7 @@ export function PortfolioBento() {
     <section
       id="projetos"
       aria-labelledby="work-title"
-      className="paper-dots relative bg-cream px-4 pb-24 sm:px-6 lg:pb-32"
+      className="paper-dots relative px-4 sm:px-6"
     >
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-6">

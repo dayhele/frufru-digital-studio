@@ -15,7 +15,7 @@ export function FooterConnect() {
   const settings = useCms(getSiteSettings)
 
   return (<>
-    <section id="contato" className="border-t-[3px] border-ink bg-cream px-4 pb-8 pt-20 sm:px-6 lg:pt-28">
+    <section id="contato" className="px-4 sm:px-6">
       <div className="mx-auto max-w-6xl">
         {settings.status === 'loading' ? <p role="status">{(en ? "Loading contact details…" : "Carregando contato…")}</p> : null}
         {settings.status === 'error' ? (
