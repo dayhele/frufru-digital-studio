@@ -165,7 +165,7 @@ export function TopNav() {
 
   return <header className={'studio-header ' + (archive ? 'archive-header' : 'portfolio-header')}
     data-scrolled={!archive && scrolled}>
-    <nav className="studio-bar" aria-label={en ? 'Main navigation' : 'Navegação principal'}>
+    <nav className="site-shell studio-bar" aria-label={en ? 'Main navigation' : 'Navegação principal'}>
       <Link to={links.portfolio("/")} className="brand-lockup" aria-label="FruFru Digital Studio">
         <span><img src="/brand/wordmark.png" alt=""/><small>by @Dayhele</small></span>
       </Link>

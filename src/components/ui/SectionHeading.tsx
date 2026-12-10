@@ -19,10 +19,10 @@ export function SectionHeading({ as: Heading = 'h2', id, eyebrow, title, descrip
       <Badge tone={tone} pixel>
         {eyebrow}
       </Badge>
-      <Heading id={id} className="mt-4 font-display text-4xl leading-[1.05] text-ink sm:text-5xl lg:text-6xl">
+      <Heading id={id} className="mt-[var(--text-gap)] font-display text-4xl leading-[1.05] text-ink sm:text-5xl lg:text-6xl">
         {title}
       </Heading>
-      {description ? <p className="mt-4 text-lg leading-relaxed text-ink">{description}</p> : null}
+      {description ? <p className="mt-[var(--text-gap)] text-lg leading-relaxed text-ink">{description}</p> : null}
     </header>
   )
 }

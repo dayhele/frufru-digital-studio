@@ -266,7 +266,7 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
         </div>
 
         {/* Controles */}
-        <div className="flex flex-col gap-6 p-5 sm:p-6">
+        <div className="flex flex-col gap-[var(--section-gap)] p-[var(--card-space)]">
           <div role="group" aria-labelledby={`${uid}-structure`}>
             <p id={`${uid}-structure`} className={groupTitleClasses}>
                 {(en ? "Structure" : "Estrutura")}
@@ -391,8 +391,8 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
       </div>
 
       {/* Faca */}
-      <div className="border-t-[3px] border-ink p-5 sm:p-6">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-start">
+      <div className="border-t-[3px] border-ink p-[var(--card-space)]">
+        <div className="grid gap-[var(--grid-gap)] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-start">
           <div className="rounded-xl border-[3px] border-ink bg-butter p-3 sm:p-4">
             <DielinePreview
               dieline={dieline}

@@ -34,7 +34,7 @@ export function AboutStudio() {
 
   return (
     <section id="sobre" className="studio-section about-studio" aria-labelledby="about-title">
-      <div>
+      <div className="site-shell">
         <div className="about-intro">
           <div className="about-story">
             <h2 id="about-title">{en ? 'Hi, I’m' : 'Oi, eu sou a'} <em>Dayhele.</em></h2>
@@ -64,12 +64,10 @@ export function AboutStudio() {
         </div>
 
         <div id="processo-criativo" className="about-principles">
-          <div className="about-process-heading">
-            <h3>{en ? 'What guides my work' : 'O que guia meu trabalho'}</h3>
-            <p className="about-process-intro">{en
-              ? <>Every conversation helps us build <strong>something great together.</strong></>
-              : <>Cada troca ajuda a gente a <strong>construir algo incrível juntos.</strong></>}</p>
-          </div>
+          <h3>{en ? 'What guides my work' : 'O que guia meu trabalho'}</h3>
+          <p className="about-process-intro">{en
+            ? <>Every conversation helps us build <strong>something great together.</strong></>
+            : <>Cada troca ajuda a gente a <strong>construir algo incrível juntos.</strong></>}</p>
           <ol className="about-steps" role="list">
             {steps.map(({ Icon, tone, pt, en: english }, index) => {
               const [title, description] = en ? english : pt

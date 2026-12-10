@@ -32,7 +32,7 @@ export function ArchiveLayout() {
   const { en } = useStudio()
   const landing = pathname.replace(/\/$/,'') === '/explorar'
   return <div className="archive-desk">
-    <div className="archive-wrap">
+    <div className="site-shell">
       {landing ? <Intro title={en ? 'FruFru archive.' : 'Arquivo FruFru.'}>
         {en ? 'Design notes, letters from the studio and tools for making things.' : 'Escritos sobre design, cartas do estúdio e ferramentas para criar.'}
       </Intro> : <Link className="archive-index" to="/explorar"><ArrowLeft size={15}/>{en ? 'Archive index' : 'Índice do arquivo'}</Link>}
@@ -98,7 +98,7 @@ export function ToolPage({ slug }: { slug: ToolSlug }) {
   const { en } = useStudio()
   const tool = labTools.find(item => item.slug === slug)
   if (!tool) return <NotFound/>
-  return <div className="archive-desk"><div className="archive-wrap folder-surface surface-lab"><div className="folder-sheet archive-page tool-page"><a href={links.portfolio("/explorar/lab")} className="archive-index"><ArrowLeft size={15}/> LAB & Tools</a>
+  return <div className="archive-desk"><div className="site-shell folder-surface surface-lab"><div className="folder-sheet archive-page tool-page"><a href={links.portfolio("/explorar/lab")} className="archive-index"><ArrowLeft size={15}/> LAB & Tools</a>
     <Intro title={tool.name}>{en ? tool.en : tool.pt}</Intro>
     <Suspense fallback={<p role="status">{en ? 'Loading tool…' : 'Carregando ferramenta…'}</p>}>{slug === 'packaging-studio' ? <Packaging/> : <Mockups/>}</Suspense>
   </div></div></div>

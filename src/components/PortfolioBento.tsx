@@ -53,10 +53,10 @@ export function PortfolioBento() {
     <section
       id="projetos"
       aria-labelledby="work-title"
-      className="paper-dots relative px-4 sm:px-6"
+      className="paper-dots relative"
     >
-      <div className="mx-auto max-w-6xl">
-        <div className="flex flex-wrap items-end justify-between gap-6">
+      <div className="site-shell">
+        <div className="flex flex-wrap items-end justify-between gap-[var(--text-gap)]">
           <SectionHeading
             id="work-title"
             className="projects-intro"
@@ -84,7 +84,7 @@ export function PortfolioBento() {
         </div>
 
         {projects.status === 'loading' ? (
-          <div aria-busy="true" className="mt-12 grid auto-rows-[15rem] gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div aria-busy="true" className="mt-[var(--section-gap)] grid auto-rows-[15rem] gap-[var(--grid-gap)] sm:grid-cols-2 lg:grid-cols-4">
             {Array.from({ length: 4 }, (_, i) => (
               <div key={i} className="rounded-2xl border-[3px] border-ink/30 bg-cloud/50" />
             ))}
@@ -92,13 +92,13 @@ export function PortfolioBento() {
         ) : null}
 
         {projects.status === 'error' ? (
-          <p role="alert" className="mt-12 font-bold">
+          <p role="alert" className="mt-[var(--section-gap)] font-bold">
             {(en ? "Projects could not load. Please reload the page." : "Não deu para carregar os trabalhos agora. Tente recarregar a página.")}
           </p>
         ) : null}
 
         {projects.status === 'ready' ? (
-          <ul className="mt-12 grid grid-flow-row-dense auto-rows-[15rem] gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-[var(--section-gap)] grid grid-flow-row-dense auto-rows-[15rem] gap-[var(--grid-gap)] sm:grid-cols-2 lg:grid-cols-4">
             {visible.map((project) => (
               <li key={project.id} className={bentoCell[filter === 'todos' ? project.bentoSize : 'standard']}>
                 <ProjectCard project={project} onOpen={() => setActive(project)} />

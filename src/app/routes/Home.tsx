@@ -19,7 +19,7 @@ export function Home() {
     <HeroSection />
     <AboutStudio />
     <PortfolioBento />
-    <section id="servicos" className="studio-section"><div><h2>{en ? 'Services' : 'Serviços'}</h2>
+    <section id="servicos" className="studio-section"><div className="site-shell"><h2>{en ? 'Services' : 'Serviços'}</h2>
       <dl className="services-list">{services.map(([name,description]) => <div key={name}><dt>{name}</dt><dd>{description}</dd></div>)}</dl>
     </div></section>
     <FooterConnect />

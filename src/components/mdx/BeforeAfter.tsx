@@ -22,7 +22,7 @@ export function BeforeAfter({ label, before, after, beforeLabel = 'antes', after
   const id = useId()
 
   return (
-    <figure className="not-prose my-10">
+    <figure className="not-prose my-[var(--section-gap)]">
       <div className="relative overflow-hidden rounded-2xl border-[3px] border-ink shadow-brutal">
         <div aria-hidden>{after}</div>
         <div aria-hidden className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>

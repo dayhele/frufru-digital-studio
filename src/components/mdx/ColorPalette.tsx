@@ -38,8 +38,8 @@ export function ColorPalette({ title = 'Paleta', colors }: ColorPaletteProps) {
   }
 
   return (
-    <figure className="not-prose my-10 rounded-2xl border-[3px] border-ink bg-cream p-4 shadow-brutal sm:p-5">
-      <figcaption className="mb-4 flex items-center justify-between gap-3">
+    <figure className="not-prose my-[var(--section-gap)] rounded-2xl border-[3px] border-ink bg-cream p-[var(--card-space)] shadow-brutal">
+      <figcaption className="mb-[var(--text-gap)] flex items-center justify-between gap-3">
         <span className="font-label text-xs text-ink">{title.toUpperCase()}</span>
         <span className="text-xs font-semibold text-ink/85">{en ? 'click to copy' : 'clique para copiar'}</span>
       </figcaption>

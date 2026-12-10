@@ -41,12 +41,12 @@ export function MockupGallery() {
 
   return (
     <div id="lab-mockups" aria-labelledby="lab-mockups-title" role="region" className="scroll-mt-28">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b-[3px] border-ink pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-[var(--text-gap)] border-b-[3px] border-ink pb-[var(--text-gap)]">
         <div>
-          <h2 id="lab-mockups-title" className="mt-2 font-display text-3xl text-ink sm:text-4xl">
+          <h2 id="lab-mockups-title" className="font-display text-3xl text-ink sm:text-4xl">
             {(en ? "PSD gallery" : "Galeria de mockups PSD")}
           </h2>
-          <p className="mt-2 max-w-xl text-ink/85">
+          <p className="mt-[var(--text-gap)] max-w-xl text-ink/85">
             {(en ? "Preview catalogue in Portuguese. Covers and specifications are illustrative. PSD and ZIP files have not been released." : "Prévia demonstrativa de packs em preparação. Capas e especificações são ilustrativas; os arquivos PSD/ZIP ainda não foram publicados.")}
           </p>
         </div>
@@ -69,12 +69,12 @@ export function MockupGallery() {
       </div>
 
       {mockups.status === 'error' ? (
-        <p role="alert" className="mt-8 font-bold">
+        <p role="alert" className="mt-[var(--section-gap)] font-bold">
           {(en ? "Could not load the mockup catalogue." : "Não deu para carregar os mockups agora.")}
         </p>
       ) : null}
 
-      <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-busy={mockups.status === 'loading'}>
+      <ul className="mt-[var(--section-gap)] grid gap-[var(--grid-gap)] sm:grid-cols-2 lg:grid-cols-3" aria-busy={mockups.status === 'loading'}>
         {visible.map((mockup) => (
           <li key={mockup.id}>
             <MockupCard mockup={mockup} />
@@ -111,7 +111,7 @@ function MockupCard({ mockup }: { mockup: PsdMockup }) {
         </Badge>
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-[var(--card-space)]">
         <h3 id={titleId} className="font-display text-xl leading-tight text-ink">
           {mockup.title}
         </h3>

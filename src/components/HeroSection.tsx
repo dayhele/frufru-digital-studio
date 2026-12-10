@@ -65,7 +65,7 @@ function StudioPaw({ en }: { en: boolean }) {
 export function HeroSection() {
   const { en } = useStudio()
   return <section id="inicio" aria-labelledby="hero-title" className="studio-hero" lang={en ? 'en' : 'pt-BR'}>
-    <div className="studio-hero-inner">
+    <div className="site-shell studio-hero-inner">
       <div className="hero-story">
         <h1 id="hero-title">{en ? 'Make your' : 'Deixe sua'}<br/>{en ? 'mark:' : 'marca:'}<br/><WordSticker en={en}/></h1>
         <p>{en ? <>Visual identities with personality.<br/>Creative direction with strategy, sensitivity<br className="wide-break"/> and intention in every detail.</> : <>Identidades visuais com personalidade.<br/>Direção criativa com estratégia, sensibilidade<br className="wide-break"/> e intenção em cada detalhe.</>}</p>

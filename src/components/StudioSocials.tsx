@@ -22,7 +22,7 @@ export function StudioSocials({ socials }: { socials: SocialLink[] }) {
 
   return (
     <section id="redes" className="studio-section studio-socials" aria-labelledby="studio-socials-title">
-      <div>
+      <div className="site-shell">
         <h2 id="studio-socials-title">
           {en ? 'Follow FruFru Digital Studio on social media' : 'Siga a FruFru Digital Studio nas redes'}
         </h2>
