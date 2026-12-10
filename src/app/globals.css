@@ -189,11 +189,13 @@
 
 /* Papel pontilhado, bem discreto. */
 @utility paper-dots {
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--paper-dot-color, var(--color-ink)) 14%, transparent) 1px,
-    transparent 1.5px
-  );
-  background-size: 22px 22px;
+  background-image:
+    var(--paper-dots-overlay, none),
+    radial-gradient(
+      color-mix(in srgb, var(--paper-dot-color, var(--color-ink)) 14%, transparent) 1px,
+      transparent 1.5px
+    );
+  background-size: auto, 22px 22px;
 }
 
 /* Campo estrelado em CSS para o esqueleto do hero (antes do WebGL chegar). */

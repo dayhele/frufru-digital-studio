@@ -1,4 +1,5 @@
 import { HeroSection } from '@/components/HeroSection'
+import { AboutStudio } from '@/components/AboutStudio'
 import { PortfolioBento } from '@/components/PortfolioBento'
 import { FooterConnect } from '@/components/FooterConnect'
 import { useStudio } from '@/components/StudioPreferences'
@@ -16,10 +17,7 @@ export function Home() {
   ]
   return <>
     <HeroSection />
-    <section id="sobre" className="studio-section about-studio">
-      <div><h2>{en ? 'About the studio' : 'Sobre o estúdio'}</h2>
-      <p>{en ? 'FruFru is Dayhele’s independent design studio. I work with visual identities, art direction and digital design, from choosing the type to putting the pieces together.' : 'O FruFru é o estúdio independente de design de Dayhele. Trabalho com identidade visual, direção de arte e design digital, da escolha da letra à composição das peças.'}</p></div>
-    </section>
+    <AboutStudio />
     <PortfolioBento />
     <section id="servicos" className="studio-section"><div><h2>{en ? 'Services' : 'Serviços'}</h2>
       <dl className="services-list">{services.map(([name,description]) => <div key={name}><dt>{name}</dt><dd>{description}</dd></div>)}</dl>

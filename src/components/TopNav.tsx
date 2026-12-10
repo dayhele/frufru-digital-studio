@@ -8,7 +8,7 @@ import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 import { useStudio } from './StudioPreferences'
 
 const sections = [
-  ['inicio', 'Início', 'Home'], ['sobre', 'Sobre mim', 'About me'],
+  ['inicio', 'Início', 'Home'], ['sobre', 'Sobre', 'About'],
   ['projetos', 'Projetos', 'Projects'], ['servicos', 'Serviços', 'Services'],
 ]
 
