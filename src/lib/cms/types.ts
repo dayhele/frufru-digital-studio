@@ -47,6 +47,7 @@ export type Discipline = 'identidade' | 'embalagem' | 'editorial' | 'digital'
 
 /** Espaço ocupado pelo case no bento assimétrico. */
 export type BentoSize = 'hero' | 'wide' | 'tall' | 'standard'
+export type ProjectOrigin = 'client' | 'study'
 
 export interface ProjectMetric {
   label: string
@@ -67,6 +68,8 @@ export interface Testimonial {
 export interface Project extends CmsDocument {
   title: string
   client: string
+  /** Apenas trabalhos identificados explicitamente como client são exibidos como comerciais. */
+  origin?: ProjectOrigin
   year: number
   disciplines: Discipline[]
   /** Uma frase, usada no cartão. */

@@ -1,8 +1,8 @@
 import { useStudio } from '@/components/StudioPreferences'
 import { ArrowUpRight, Quote, X } from 'lucide-react'
-import { useState } from 'react'
-import { getProjects } from '@/lib/cms/client'
-import type { BentoSize, Discipline, Project } from '@/lib/cms/types'
+import { useRef, useState } from 'react'
+import { getProjects, getSiteSettings } from '@/lib/cms/client'
+import type { BentoSize, Discipline, Project, ProjectOrigin } from '@/lib/cms/types'
 import { useCms } from '@/lib/cms/useCms'
 import { cn } from '@/lib/cn'
 import { surfaceClass } from '@/lib/palette'
@@ -12,6 +12,7 @@ import { Button, buttonClasses } from './ui/Button'
 import { CoverArt } from './ui/CoverArt'
 import { Modal } from './ui/Modal'
 import { SectionHeading } from './ui/SectionHeading'
+import { ArchivePagination } from './ui/ArchivePagination'
 
 /** Células do bento: a grade tem 4 colunas no desktop e 2 no tablet. */
 const bentoCell: Record<BentoSize, string> = {
@@ -38,16 +39,37 @@ const filters: Array<{ value: Discipline | 'todos'; label: string }> = [
   { value: 'digital', label: 'Digital' },
 ]
 
+const projectGroups = [
+  { origin: 'client', pt: 'Projetos para clientes', en: 'Client work' },
+  { origin: 'study', pt: 'Estudos e experimentos', en: 'Studies and experiments' },
+] as const
+const casesPerPage = 4
+
 export function PortfolioBento() {
   const { en } = useStudio()
   const projects = useCms(getProjects)
+  const settings = useCms(getSiteSettings)
+  const behance = settings.data?.socials.find((social) => social.label.toLowerCase() === 'behance')
   const [filter, setFilter] = useState<Discipline | 'todos'>('todos')
+  const [selectedGroup, setSelectedGroup] = useState<ProjectOrigin | null>(null)
   const [active, setActive] = useState<Project | null>(null)
+  const [page, setPage] = useState(1)
+  const caseList = useRef<HTMLUListElement>(null)
 
-  const visible =
-    projects.status === 'ready'
-      ? projects.data.filter((p) => filter === 'todos' || p.disciplines.includes(filter))
-      : []
+  const records = projects.status === 'ready' ? projects.data : []
+  const group = selectedGroup ?? (records.some((project) => project.origin === 'client') ? 'client' : 'study')
+  const groupProjects = records.filter((project) => (project.origin ?? 'study') === group)
+  const visible = groupProjects.filter((project) => filter === 'todos' || project.disciplines.includes(filter))
+  const pageCount = Math.ceil(visible.length / casesPerPage)
+  const currentPage = Math.min(page, Math.max(1, pageCount))
+  const start = (currentPage - 1) * casesPerPage
+  const cases = visible.slice(start, start + casesPerPage)
+
+  function navigateToPage(next: number) {
+    setPage(next)
+    caseList.current?.focus({ preventScroll: true })
+    caseList.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
+  }
 
   return (
     <section
@@ -63,15 +85,40 @@ export function PortfolioBento() {
             eyebrow={(en ? "Selected projects" : "01 · Trabalhos")}
             tone="pink"
             title={(en ? "Brands with a voice" : "marcas que não pedem licença")}
-            description={(en ? "Concept projects exploring identity, packaging and editorial design. Case narratives are in Portuguese. Clients, metrics and testimonials are illustrative." : "Cases conceituais para explorar identidades, embalagens e editoriais. Clientes, métricas e depoimentos abaixo são fictícios; não representam trabalhos comerciais comprovados.")}
+            description={en ? 'Design projects from FruFru, from client work to independent experiments. Case studies are in Portuguese.' : 'Projetos de design do FruFru, dos trabalhos para clientes aos experimentos autorais.'}
           />
-          <div role="group" aria-label={(en ? "Filter by discipline" : "Filtrar por disciplina")} className="flex flex-wrap gap-2">
+        </div>
+
+        <div role="group" aria-label={en ? 'Project type' : 'Tipo de projeto'} className="projects-groups">
+          {projectGroups.map(({ origin, pt, en: english }) => (
+            <button key={origin} type="button" className="file-action" aria-pressed={group === origin}
+              onClick={() => {
+                if (group === origin) return
+                setSelectedGroup(origin)
+                setFilter('todos')
+                setPage(1)
+              }}>
+              {en ? english : pt}
+            </button>
+          ))}
+        </div>
+        {group === 'study' && (
+          <p className="mt-[var(--text-gap)] max-w-prose">
+            {en ? 'Independent studies and fictional briefs for exploring design ideas. Any clients, metrics and testimonials in these cases are illustrative.' : 'Estudos autorais e briefings fictícios para experimentar ideias de design. Quando presentes, clientes, métricas e depoimentos são ilustrativos.'}
+          </p>
+        )}
+        {groupProjects.length > 0 && (
+          <div role="group" aria-label={(en ? "Filter by discipline" : "Filtrar por disciplina")} className="mt-[var(--text-gap)] flex flex-wrap gap-2">
             {filters.map((f) => (
               <button
                 key={f.value}
                 type="button"
                 aria-pressed={filter === f.value}
-                onClick={() => setFilter(f.value)}
+                onClick={() => {
+                  if (filter === f.value) return
+                  setFilter(f.value)
+                  setPage(1)
+                }}
                 className={cn(
                   'rounded-lg border-2 border-ink px-3 py-1.5 text-sm font-bold brutal-press-sm',
                   filter === f.value ? 'on-dark bg-ink text-cream' : 'bg-cream text-ink',
@@ -81,7 +128,7 @@ export function PortfolioBento() {
               </button>
             ))}
           </div>
-        </div>
+        )}
 
         {projects.status === 'loading' ? (
           <div aria-busy="true" className="mt-[var(--section-gap)] grid auto-rows-[15rem] gap-[var(--grid-gap)] sm:grid-cols-2 lg:grid-cols-4">
@@ -97,27 +144,47 @@ export function PortfolioBento() {
           </p>
         ) : null}
 
-        {projects.status === 'ready' ? (
-          <ul className="mt-[var(--section-gap)] grid grid-flow-row-dense auto-rows-[15rem] gap-[var(--grid-gap)] sm:grid-cols-2 lg:grid-cols-4">
-            {visible.map((project) => (
+        {projects.status === 'ready' && visible.length === 0 && (
+          <p role="status" className="mt-[var(--section-gap)]">
+            {group === 'client' && groupProjects.length === 0
+              ? (en ? 'No client projects have been published here yet.' : 'Ainda não há projetos para clientes publicados aqui.')
+              : (en ? 'No projects match this selection.' : 'Nenhum projeto encontrado para esta seleção.')}
+          </p>
+        )}
+        {projects.status === 'ready' && visible.length > 0 ? (
+          <ul ref={caseList} id="project-cases" tabIndex={-1} aria-label={en ? 'Project cases' : 'Cases de projetos'}
+            className="mt-[var(--section-gap)] grid grid-flow-row-dense auto-rows-[15rem] gap-[var(--grid-gap)] sm:grid-cols-2 lg:grid-cols-4">
+            {cases.map((project) => (
               <li key={project.id} className={bentoCell[filter === 'todos' ? project.bentoSize : 'standard']}>
                 <ProjectCard project={project} onOpen={() => setActive(project)} />
               </li>
             ))}
-            <li className={filter === 'todos' ? 'sm:col-span-2' : ''}>
-              <a
-                href="#contato"
-                className="on-dark flex h-full flex-col justify-between rounded-2xl border-[3px] border-ink bg-ink p-6 text-cream brutal-card-press"
-              >
-                <span className="font-label text-xs text-butter">{(en ? "NEXT PROJECT" : "PRÓXIMA FASE")}</span>
-                <span className="font-display text-3xl leading-tight">{(en ? "Your brand could be next." : "a sua marca pode ser o próximo case.")}</span>
-                <span className="inline-flex items-center gap-2 font-bold text-pink">
-                  {(en ? "Discuss my project" : "Contar meu projeto")} <ArrowUpRight aria-hidden size={18} />
-                </span>
-              </a>
-            </li>
           </ul>
         ) : null}
+        <ArchivePagination page={currentPage} count={pageCount} controls="project-cases"
+          label={en ? 'Project pages' : 'Páginas de projetos'} onChange={navigateToPage}/>
+        {behance && (
+          <div className="projects-behance">
+            <p>{en
+              ? 'Explore more FruFru projects on Behance, from earlier work to recent creations.'
+              : 'Confira mais projetos do FruFru no Behance, dos trabalhos antigos às criações mais recentes.'}</p>
+            <a className="file-action" href={behance.url} target="_blank" rel="noreferrer">
+              {en ? 'View on Behance' : 'Ver no Behance'} <ArrowUpRight size={17} aria-hidden="true"/>
+              <span className="sr-only">{en ? ' (opens in a new tab)' : ' (abre em nova aba)'}</span>
+            </a>
+          </div>
+        )}
+        {visible.length > 0 && (
+          <div className="projects-next-card">
+            <h3 className="projects-next-title">
+              <span>{en ? 'Your brand could be' : 'A sua marca pode ser'}</span>{' '}
+              <em>{en ? 'our next case.' : 'o próximo case.'}</em>
+            </h3>
+            <a href="#contato" className="file-action">
+              {en ? 'Discuss my project' : 'Contar meu projeto'} <ArrowUpRight size={17} aria-hidden="true"/>
+            </a>
+          </div>
+        )}
       </div>
 
       <Modal open={active !== null} onClose={() => setActive(null)} labelledBy="case-title">
@@ -183,7 +250,11 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
   const { en } = useStudio()
   return (
     <article className="flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden rounded-2xl border-[3px] border-ink bg-cream shadow-brutal-lg">
-      <p className="border-b-2 border-ink bg-butter px-5 py-3 text-sm font-bold">{(en ? "Concept project in Portuguese · illustrative client, metrics and testimonial." : "Case demonstrativo · cliente, métricas e depoimento fictícios.")}</p>
+      <p className="border-b-2 border-ink bg-butter px-5 py-3 text-sm font-bold">
+        {project.origin === 'client'
+          ? (en ? 'Client project' : 'Projeto para cliente')
+          : (en ? 'Concept project in Portuguese · illustrative client, metrics and testimonial.' : 'Case demonstrativo · cliente, métricas e depoimento fictícios.')}
+      </p>
       <header
         className={cn(
           'flex items-center justify-between gap-4 border-b-[3px] border-ink px-5 py-3',

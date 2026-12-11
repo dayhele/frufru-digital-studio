@@ -1,5 +1,5 @@
 import { useStudio } from './StudioPreferences'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Clock, Search, X } from 'lucide-react'
+import { ArrowUpRight, Clock, Search, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { getInsightPosts } from '@/lib/cms/client'
@@ -11,6 +11,7 @@ import { surfaceClass } from '@/lib/palette'
 import { Badge } from './ui/Badge'
 import { CoverArt } from './ui/CoverArt'
 import { SectionHeading } from './ui/SectionHeading'
+import { ArchivePagination } from './ui/ArchivePagination'
 
 const postsPerPage = 3
 
@@ -111,19 +112,8 @@ export function InsightsBlog() {
         </div>}
       </div>
 
-      {pageCount > 1 && (
-        <nav className="blog-pagination" aria-label={en ? 'Blog pages' : 'Páginas do blog'}>
-          <button type="button" className="file-action" aria-controls="blog-results" disabled={currentPage === 1}
-            onClick={() => navigateToPage(currentPage - 1)}>
-            <ArrowLeft size={16} aria-hidden="true"/> {en ? 'Previous' : 'Anterior'}
-          </button>
-          <span role="status">{en ? `Page ${currentPage} of ${pageCount}` : `Página ${currentPage} de ${pageCount}`}</span>
-          <button type="button" className="file-action" aria-controls="blog-results" disabled={currentPage === pageCount}
-            onClick={() => navigateToPage(currentPage + 1)}>
-            {en ? 'Next' : 'Próxima'} <ArrowRight size={16} aria-hidden="true"/>
-          </button>
-        </nav>
-      )}
+      <ArchivePagination page={currentPage} count={pageCount} controls="blog-results"
+        label={en ? 'Blog pages' : 'Páginas do blog'} onChange={navigateToPage}/>
     </section>
   )
 }
