@@ -4,8 +4,8 @@ import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 import { useStudio } from './StudioPreferences'
 
 const words = {
-  pt: ['autêntica', 'memorável', 'criativa', 'única', 'marcante'],
-  en: ['authentic', 'memorable', 'creative', 'unique', 'distinctive'],
+  pt: ['autêntica', 'memorável', 'criativa', 'única'],
+  en: ['authentic', 'memorable', 'creative', 'unique'],
 }
 
 function WordSticker({ en }: { en: boolean }) {
