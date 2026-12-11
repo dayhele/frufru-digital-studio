@@ -10,6 +10,7 @@ import { useStudio } from './StudioPreferences'
 const sections = [
   ['inicio', 'Início', 'Home'], ['sobre', 'Sobre', 'About'],
   ['projetos', 'Projetos', 'Projects'], ['servicos', 'Serviços', 'Services'],
+  ['contato', 'Contato', 'Contact'],
 ]
 
 const mobileHeaderQuery = window.matchMedia('(max-width: 47rem)')
@@ -26,12 +27,11 @@ function PortfolioNavigation() {
   const [active, setActive] = useState('inicio')
   useEffect(() => {
     function update() {
-      const ids = ['inicio','sobre','projetos','servicos','contato']
-      const section = ids.filter(id => {
+      const section = sections.filter(([id]) => {
         const element = document.getElementById(id)
         return element && element.getBoundingClientRect().top <= Math.min(200, innerHeight * .35)
       }).pop()
-      setActive(section ?? 'inicio')
+      setActive(section?.[0] ?? 'inicio')
     }
     update()
     window.addEventListener('scroll',update,{passive:true})
