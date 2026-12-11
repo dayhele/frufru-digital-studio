@@ -33,7 +33,7 @@ export function ArchiveLayout() {
   const landing = pathname.replace(/\/$/,'') === '/explorar'
   return <div className="archive-desk">
     <div className="site-shell">
-      {landing ? <Intro title={en ? 'FruFru archive.' : 'Arquivo FruFru.'}>
+      {landing ? <Intro title={en ? 'Frufru archive.' : 'Arquivo Frufru.'}>
         {en ? 'Design notes, letters from the studio and tools for making things.' : 'Escritos sobre design, cartas do estúdio e ferramentas para criar.'}
       </Intro> : <Link className="archive-index" to="/explorar"><ArrowLeft size={15}/>{en ? 'Archive index' : 'Índice do arquivo'}</Link>}
       {landing ? <Outlet/> : <>

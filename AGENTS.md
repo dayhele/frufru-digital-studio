@@ -1,4 +1,4 @@
-# FruFru Digital Studio
+# Frufru Digital Studio
 
 - Este é o repositório de `dayhele/frufru-digital-studio`.
 - Trabalhar em `/home/lucca/orca/frufru-digital-studio`, nunca no repositório `portfolio`.

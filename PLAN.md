@@ -1,4 +1,4 @@
-# FruFru Digital Studio — plano de ação técnico completo
+# Frufru Digital Studio — plano de ação técnico completo
 
 ## Escopo atual — 2026-12-09
 
@@ -44,7 +44,7 @@ Antes de publicar: fornecer cases/assets e licença reais, serviço de leads com
 
 - Repositório correto: `https://github.com/dayhele/frufru-digital-studio`.
 - Checkout de trabalho: `/home/lucca/orca/frufru-digital-studio`.
-- Não trabalhar em `/home/lucca/orca/portfolio` nem no worktree de `portfolio` que recebeu o nome da URL do FruFru por engano.
+- Não trabalhar em `/home/lucca/orca/portfolio` nem no worktree de `portfolio` que recebeu o nome da URL do Frufru por engano.
 - Objetivo: estúdio comercial e ecossistema de recursos para designers, com hero espacial 3D, arcade opcional, portfólio, mockups PSD, Packaging Studio, Insights e captação de leads.
 - Stack aprovada pelo usuário: **React + Vite + TypeScript estrito + Tailwind CSS v4 + React Three Fiber**. Não usar Next.js.
 - Idioma: pt-BR; PLAY, START, GAME OVER e STAGE podem permanecer em inglês no arcade.
@@ -56,7 +56,7 @@ O trabalho havia sido gerado em:
 
 `/home/lucca/orca/workspaces/portfolio/https-github.com-dayhele-frufru-digital-studio`
 
-Os fontes, assets e configurações foram transferidos para o checkout correto. As configurações Next.js e ESLint dependente de Next foram removidas, e `AGENTS.md`, `.gitignore` e README foram ajustados ao Vite. O lockfile foi sincronizado com o nome e versão do pacote FruFru.
+Os fontes, assets e configurações foram transferidos para o checkout correto. As configurações Next.js e ESLint dependente de Next foram removidas, e `AGENTS.md`, `.gitignore` e README foram ajustados ao Vite. O lockfile foi sincronizado com o nome e versão do pacote Frufru.
 
 Backup anterior à migração:
 
@@ -66,11 +66,11 @@ Conteúdo do backup:
 
 - `frufru-partial/`: implementação gerada antes da transferência, incluindo o harness descartável de packaging.
 - `frufru-original/`: scaffold Next.js original do repositório de destino.
-- `frufru-source-before-migration/`: árvore `src` original do FruFru.
+- `frufru-source-before-migration/`: árvore `src` original do Frufru.
 - `portfolio-camera/`: snapshot do portfólio principal, incluindo os ajustes de perspectiva ainda sem commit.
 - `portfolio-restore-paths.nul`: lista de paths do worktree incorreto restaurados a partir de HEAD.
 
-Nenhum commit ou push foi feito nesta correção. Não transferir histórico Git, `.git`, código ASCII ou configuração do portfólio para o FruFru.
+Nenhum commit ou push foi feito nesta correção. Não transferir histórico Git, `.git`, código ASCII ou configuração do portfólio para o Frufru.
 
 ### Touchpoint preservado no portfólio
 
@@ -105,7 +105,7 @@ A restauração manteve o checkout principal intacto e copiou seus arquivos de p
 - 35 arquivos do checkout principal do portfólio iguais ao snapshot anterior à migração.
 - 34 arquivos do worktree restaurado iguais ao touchpoint do portfólio; o arquivo não relacionado `untitled.md` não foi copiado.
 - `npm run build` no portfólio restaurado: **aprovado** (`tsc` + Vite).
-- `npm run build` no FruFru: **reprovado no TypeScript**, com os problemas abaixo. O bundle Vite não chegou a ser gerado.
+- `npm run build` no Frufru: **reprovado no TypeScript**, com os problemas abaixo. O bundle Vite não chegou a ser gerado.
 
 Problemas observados:
 
@@ -363,7 +363,7 @@ public/
 
 ### Fase 0 — Fundação e integração inicial
 
-1. Trabalhar exclusivamente no checkout FruFru indicado no início deste documento.
+1. Trabalhar exclusivamente no checkout Frufru indicado no início deste documento.
 2. Corrigir Button para aceitar ref de HTMLButtonElement em React 19, sem casts para esconder erro; preservar os três callsites de foco do jogo.
 3. Implementar HeroSection/HeroArcade e FooterConnect completos, sem stubs.
 4. Manter React.lazy/Suspense nas superfícies pesadas; não importar Three no shell por acidente.
@@ -457,4 +457,4 @@ A integração frontend foi realizada e exercitada nos cenários registrados no 
 4. Conferir embalagem física, material, espessura e tolerâncias com a gráfica.
 5. Configurar hospedagem/rewrite da SPA e medir o resultado em dispositivos reais.
 
-Não continuar o desenvolvimento FruFru no portfólio e não mexer no touchpoint da câmera para realizar entregas deste projeto.
+Não continuar o desenvolvimento Frufru no portfólio e não mexer no touchpoint da câmera para realizar entregas deste projeto.

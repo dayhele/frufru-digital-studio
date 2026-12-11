@@ -85,7 +85,7 @@ export function PortfolioBento() {
             eyebrow={(en ? "Selected projects" : "01 · Trabalhos")}
             tone="pink"
             title={(en ? "Brands with a voice" : "marcas que não pedem licença")}
-            description={en ? 'Design projects from FruFru, from client work to independent experiments. Case studies are in Portuguese.' : 'Projetos de design do FruFru, dos trabalhos para clientes aos experimentos autorais.'}
+            description={en ? 'Design projects from Frufru, from client work to independent experiments. Case studies are in Portuguese.' : 'Projetos de design do Frufru, dos trabalhos para clientes aos experimentos autorais.'}
           />
         </div>
 
@@ -166,8 +166,8 @@ export function PortfolioBento() {
         {behance && (
           <div className="projects-behance">
             <p>{en
-              ? 'Explore more FruFru projects on Behance, from earlier work to recent creations.'
-              : 'Confira mais projetos do FruFru no Behance, dos trabalhos antigos às criações mais recentes.'}</p>
+              ? 'Explore more Frufru projects on Behance, from earlier work to recent creations.'
+              : 'Confira mais projetos do Frufru no Behance, dos trabalhos antigos às criações mais recentes.'}</p>
             <a className="file-action" href={behance.url} target="_blank" rel="noreferrer">
               {en ? 'View on Behance' : 'Ver no Behance'} <ArrowUpRight size={17} aria-hidden="true"/>
               <span className="sr-only">{en ? ' (opens in a new tab)' : ' (abre em nova aba)'}</span>

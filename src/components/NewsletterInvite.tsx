@@ -11,7 +11,7 @@ export function NewsletterInvite() {
       <div className="site-shell">
         <span className="newsletter-invite-mark" aria-hidden="true"><Mail size={30}/></span>
         <div>
-          <h2 id="newsletter-title">{en ? 'Letters from FruFru' : 'Cartas do FruFru'}</h2>
+          <h2 id="newsletter-title">{en ? 'Letters from Frufru' : 'Cartas do Frufru'}</h2>
           <p>{en
             ? 'Notes from the studio and early access to texture and mockup packs, straight to your inbox.'
             : 'Novidades do estúdio e acesso antecipado aos packs de texturas e mockups, direto na sua caixa de entrada.'}</p>

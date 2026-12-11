@@ -19,8 +19,8 @@ function BlogPreview() {
       <div className="file-entry">
         <h2>{en ? 'Where do our ideas come from?' : 'De onde vêm as nossas ideias?'}</h2>
         <p>{en
-          ? 'Open the FruFru notebook for the references that catch our eye, the questions that turn into experiments, and the design decisions that shape our work. Written in Portuguese.'
-          : 'Abra o caderno do FruFru e descubra as referências que chamam a nossa atenção, as perguntas que viram experimentos e as escolhas que dão forma aos nossos projetos.'}</p>
+          ? 'Open the Frufru notebook for the references that catch our eye, the questions that turn into experiments, and the design decisions that shape our work. Written in Portuguese.'
+          : 'Abra o caderno do Frufru e descubra as referências que chamam a nossa atenção, as perguntas que viram experimentos e as escolhas que dão forma aos nossos projetos.'}</p>
         <Link className="file-action" to={folders[0].href}>
           {en ? 'Explore the blog' : 'Explorar o blog'}<ArrowRight size={17} aria-hidden="true"/>
         </Link>

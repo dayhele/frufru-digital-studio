@@ -39,8 +39,8 @@ export function AboutStudio() {
           <div className="about-story">
             <h2 id="about-title">{en ? 'Hi, I’m' : 'Oi, eu sou a'} <em>Dayhele.</em></h2>
             <p>{en
-              ? 'FruFru is my independent design studio. I work with visual identity, art direction and digital design. I like finding what gives a brand a personality of its own and bringing it to life.'
-              : 'O FruFru é meu estúdio independente. Trabalho com identidade visual, direção de arte e design digital. Gosto de descobrir o que dá personalidade a uma marca e transformar isso em algo que dá para ver, tocar e usar.'}</p>
+              ? 'Frufru is my independent design studio. I work with visual identity, art direction and digital design. I like finding what gives a brand a personality of its own and bringing it to life.'
+              : 'O Frufru é meu estúdio independente. Trabalho com identidade visual, direção de arte e design digital. Gosto de descobrir o que dá personalidade a uma marca e transformar isso em algo que dá para ver, tocar e usar.'}</p>
             <p>{en
               ? 'My favourite part is watching a conversation turn into sketches and seeing the project take shape alongside the person who brought me the idea.'
               : 'Minha parte preferida é ver uma conversa virar rascunho e acompanhar o projeto ganhando forma junto com quem me trouxe a ideia.'}</p>
