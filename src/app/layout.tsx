@@ -6,6 +6,7 @@ import { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { SiteFooter } from '@/components/SiteFooter'
 import { TopNav } from '@/components/TopNav'
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 
 /** Rola até a âncora da URL (ou ao topo) a cada navegação. */
 function useHashScroll() {
@@ -68,6 +69,73 @@ export function RootLayout() {
   return <StudioPreferences><SiteLayout /></StudioPreferences>
 }
 
+function PageGradient() {
+  const layer = useRef<HTMLDivElement>(null)
+  const reduced = usePrefersReducedMotion()
+
+  useEffect(() => {
+    const element = layer.current
+    if (!element || reduced) return
+
+    let pointer: { x: number; y: number } | null = null
+    let frame = 0
+    const paint = () => {
+      frame = 0
+      if (!pointer) return
+      const { x, y } = pointer
+      const target = document.elementFromPoint(x, y)
+      const pattern = target?.closest('.studio-hero, .paper-dots, #contato, .studio-socials, .archive-desk')
+      let visible = Boolean(pattern && !target?.closest('.archive-desk .folder-sheet'))
+      if (pattern?.id === 'contato') {
+        const { top, height } = pattern.getBoundingClientRect()
+        const style = getComputedStyle(pattern)
+        const start = parseFloat(style.getPropertyValue('--contact-pattern-start'))
+        const end = parseFloat(style.getPropertyValue('--contact-pattern-end'))
+        const offset = y - top
+        visible = offset > start && offset < height * end / 100
+      }
+      element.toggleAttribute('data-outside-pattern', !visible)
+      if (!visible) return
+      element.style.setProperty('--glow-x', `${x}px`)
+      element.style.setProperty('--glow-y', `${y}px`)
+    }
+    const schedule = () => {
+      if (pointer && !frame) frame = requestAnimationFrame(paint)
+    }
+    const follow = ({ pointerType, clientX, clientY }: PointerEvent) => {
+      if (pointerType !== 'mouse') return
+      pointer = { x: clientX, y: clientY }
+      schedule()
+    }
+    const hide = () => {
+      pointer = null
+      element.setAttribute('data-outside-pattern', '')
+    }
+    const leave = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse' && !event.relatedTarget) hide()
+    }
+
+    window.addEventListener('pointermove', follow, { passive: true })
+    window.addEventListener('pointerout', leave, { passive: true })
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    window.addEventListener('blur', hide)
+    return () => {
+      window.removeEventListener('pointermove', follow)
+      window.removeEventListener('pointerout', leave)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      window.removeEventListener('blur', hide)
+      cancelAnimationFrame(frame)
+      element.removeAttribute('data-outside-pattern')
+      element.style.removeProperty('--glow-x')
+      element.style.removeProperty('--glow-y')
+    }
+  }, [reduced])
+
+  return <div ref={layer} className="site-gradient" aria-hidden="true"/>
+}
+
 function SiteLayout() {
   useHashScroll()
   const { en } = useStudio()
@@ -75,6 +143,7 @@ function SiteLayout() {
   return (
     <>
       <PageMetadata/>
+      <PageGradient/>
       <a
         href="#conteudo"
         className="fixed left-4 top-4 z-[60] -translate-y-24 rounded-xl border-[3px] border-ink bg-butter px-4 py-2 font-bold text-ink shadow-brutal focus:translate-y-0"

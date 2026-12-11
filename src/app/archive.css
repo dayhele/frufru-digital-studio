@@ -16,13 +16,15 @@ html { scroll-padding-top: 6.4rem; }
   --page-text: var(--paper);
   --page-rule: color-mix(in srgb,var(--chocolate) 65%,var(--paper));
   --page-shadow: color-mix(in srgb,var(--chocolate) 69%,var(--blush));
+  --folder-paper: var(--chocolate);
 }
-.archive-header { position: relative; background: var(--paper); border-bottom: 1px solid var(--chocolate); }
+.archive-header { position: relative; border-bottom: 1px solid var(--chocolate); }
 .archive-header .studio-bar { padding-block: 1rem; }
 .back-portfolio,.archive-index { display: inline-flex; align-items: center; gap: .45rem; font-weight: 680; }
 .back-portfolio:hover,.archive-index:hover,.site-footer nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .explore-list a.explore-all { justify-content: space-between; font-size: .8rem; min-height: 2.5rem; }
-.studio-section,.site-footer,#projetos,#contato { background-color: var(--page-surface); color: var(--page-text); }
+.studio-section,.site-footer,#projetos,#contato { color: var(--page-text); }
+:is(.studio-section:not(.studio-socials),.site-footer,.archive-header) { background-color: var(--page-surface); }
 .studio-section {
   padding-block: var(--section-space);
   background-image: linear-gradient(
@@ -202,8 +204,26 @@ html { scroll-padding-top: 6.4rem; }
 .projects-behance p { max-width: 44ch; font: italic 400 clamp(1.45rem,2.45vw,2rem)/1.16 var(--font-accent); }
 .projects-behance .file-action { --action-shadow: var(--page-shadow); color: var(--chocolate); }
 #contato {
+  --contact-pattern-start: 16px;
+  --contact-pattern-end: 92%;
+  position: relative;
+  isolation: isolate;
   padding-block: var(--section-space);
-  background-image: radial-gradient(ellipse 51% 46% at 20% 49%,color-mix(in srgb,var(--blush) 17%,transparent),transparent);
+  background-image:
+    linear-gradient(to bottom,var(--page-surface) var(--contact-pattern-start),transparent 4rem 68%,var(--page-surface) var(--contact-pattern-end)),
+    radial-gradient(ellipse 51% 46% at 20% 49%,color-mix(in srgb,var(--blush) 17%,transparent),transparent);
+}
+#contato::before,.studio-socials::before,.studio-socials::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+#contato::before {
+  background-image: radial-gradient(color-mix(in srgb,var(--page-text) 14%,transparent) 1px,transparent 1.5px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(transparent var(--contact-pattern-start),#000 4rem 68%,transparent var(--contact-pattern-end));
 }
 .contact-sticker {
   position: relative;
@@ -256,18 +276,22 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
 .newsletter-invite .file-action { --action-shadow: var(--page-shadow); justify-content: space-between; background: var(--paper); color: var(--chocolate); }
 .newsletter-invite .file-action svg { flex-shrink: 0; }
 .studio-socials {
-  --social-grid-line: color-mix(in srgb,currentColor 12%,transparent);
-  background-image:
-    linear-gradient(to bottom,
-      var(--page-surface),
-      transparent min(7rem,26%),
-      transparent max(calc(100% - 5rem),78%),
-      var(--page-surface)
-    ),
-    linear-gradient(to right,var(--social-grid-line) 1px,transparent 1px),
-    linear-gradient(to bottom,var(--social-grid-line) 1px,transparent 1px),
-    var(--studio-pastel-gradient);
-  background-size: 100% 100%, 28px 28px, 28px 28px, 100% 100%;
+  position: relative;
+  isolation: isolate;
+  background-image: linear-gradient(to bottom,var(--page-surface) 1rem,transparent min(6rem,26%) max(calc(100% - 5rem),78%),var(--page-surface));
+}
+.studio-socials::before {
+  --social-grid-line: color-mix(in srgb,var(--page-text) 12%,transparent);
+  background-image: linear-gradient(to right,var(--social-grid-line) 1px,transparent 1px),
+    linear-gradient(to bottom,var(--social-grid-line) 1px,transparent 1px);
+  background-size: var(--studio-grid-size) var(--studio-grid-size);
+  mask-image: linear-gradient(transparent 1rem,#000 min(6rem,26%) max(calc(100% - 5rem),78%),transparent);
+}
+.studio-socials::after {
+  z-index: -2;
+  background-image: linear-gradient(115deg,color-mix(in srgb,var(--apricot) 18%,transparent),
+    color-mix(in srgb,var(--blush) 22%,transparent) 48%,color-mix(in srgb,var(--sky) 24%,transparent));
+  mask-image: linear-gradient(transparent 1rem,#000 min(7rem,28%) max(calc(100% - 5rem),78%),transparent);
 }
 .studio-socials h2 { max-width: 22ch; text-wrap: balance; }
 .social-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--grid-gap); margin-top: var(--section-gap); }
@@ -294,7 +318,17 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
 .social-profile strong { font: 400 clamp(1.2rem,2.2vw,1.7rem)/1.1 var(--font-display); }
 .social-profile > span { font-size: .9rem; font-weight: 600; }
 .social-arrow { position: absolute; top: 1.15rem; right: 1.15rem; }
-.archive-desk { min-height: 70svh; padding-block: var(--section-space); background-color: color-mix(in srgb,var(--paper) 91%,var(--sky)); background-image: linear-gradient(to right,#240c050c 1px,transparent 1px),linear-gradient(to bottom,#240c050c 1px,transparent 1px); background-size: 28px 28px; }
+.archive-desk {
+  min-height: 70svh;
+  padding-block: var(--section-space);
+  color: var(--page-text);
+  --archive-grid-line: color-mix(in srgb,currentColor 6%,transparent);
+  background-image:
+    linear-gradient(to bottom,var(--page-surface),transparent 4rem,transparent calc(100% - 4rem),var(--page-surface)),
+    linear-gradient(to right,var(--archive-grid-line) 1px,transparent 1px),
+    linear-gradient(to bottom,var(--archive-grid-line) 1px,transparent 1px);
+  background-size: 100% 100%, var(--studio-grid-size) var(--studio-grid-size), var(--studio-grid-size) var(--studio-grid-size);
+}
 .archive-intro :is(h1,h2) { font: 400 clamp(2.6rem,5.6vw,5.1rem)/1 var(--font-display); letter-spacing: -.045em; }
 .archive-intro p { font: 400 clamp(1.35rem,2.2vw,1.85rem)/1.22 var(--font-accent); max-width: 47ch; margin-top: var(--text-gap); }
 .archive-index { font-size: .9rem; min-height: 2.65rem; }
@@ -310,7 +344,7 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
 .folder-tab:is([aria-current],[aria-selected=true])::before { top: -.25rem; bottom: -4px; border-bottom-color: var(--tab); }
 .folder-tab:is([aria-current],[aria-selected=true]) span { text-decoration: underline; text-underline-offset: 4px; }
 .folder-surface { border: 2px solid var(--chocolate); padding-top: .65rem; background: var(--tab,var(--paper)); box-shadow: 5px 6px var(--chocolate); border-radius: .7rem 1.1rem 1.1rem; }
-.folder-sheet { background: var(--paper); border-radius: .45rem .45rem .9rem .9rem; }
+.folder-sheet { background: var(--folder-paper,var(--paper)); border-radius: .45rem .45rem .9rem .9rem; }
 .blog-search-field {
   display: grid;
   grid-template-columns: auto minmax(0,1fr) 2.75rem;
@@ -385,8 +419,7 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
 .tool-cards .tool-name { font: 400 1.8rem/1 var(--font-display); }
 .tool-cards span { display: flex; align-items: center; gap: .4rem; font-weight: 700; }
 .tool-page .archive-intro { margin-block: var(--text-gap) var(--section-gap); }
-.studio[data-theme=dark] :is(.archive-header,.archive-desk,.folder-sheet) { background-color: var(--chocolate); color: var(--paper); border-color: var(--sky); }
-.studio[data-theme=dark] .archive-desk { background-image: linear-gradient(to right,#fffae80d 1px,transparent 1px),linear-gradient(to bottom,#fffae80d 1px,transparent 1px); }
+.studio[data-theme=dark] :is(.archive-header,.archive-desk,.folder-sheet) { color: var(--paper); border-color: var(--sky); }
 .studio[data-theme=dark] .folder-surface { box-shadow: 4px 5px var(--sky); }
 .studio[data-theme=dark] .archive-page :is(.text-ink,.text-ink\/85) { color: inherit; }
 .studio[data-theme=dark] :is(.archive-page form,.archive-page .bg-cream,.archive-page .bg-cloud,.archive-page .bg-pink,.archive-page .bg-butter,.archive-page .bg-pistachio) { color: var(--chocolate); }
