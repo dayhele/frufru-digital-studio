@@ -1,4 +1,5 @@
 html { scroll-padding-top: 6.4rem; }
+html:has(.studio[data-theme=dark]) { background-color: #000; scrollbar-color: var(--color-slate) #000; }
 .studio {
   --page-surface: var(--paper);
   --page-text: var(--chocolate);
@@ -12,11 +13,11 @@ html { scroll-padding-top: 6.4rem; }
   );
 }
 .studio[data-theme=dark] {
-  --page-surface: color-mix(in srgb,var(--chocolate) 94%,var(--paper));
+  --page-surface: #000;
   --page-text: var(--paper);
   --page-rule: color-mix(in srgb,var(--chocolate) 65%,var(--paper));
   --page-shadow: color-mix(in srgb,var(--chocolate) 69%,var(--blush));
-  --folder-paper: var(--chocolate);
+  --folder-paper: var(--page-surface);
 }
 .archive-header { position: relative; border-bottom: 1px solid var(--chocolate); }
 .archive-header .studio-bar { padding-block: 1rem; }
@@ -221,7 +222,7 @@ html { scroll-padding-top: 6.4rem; }
   pointer-events: none;
 }
 #contato::before {
-  background-image: radial-gradient(color-mix(in srgb,var(--page-text) 14%,transparent) 1px,transparent 1.5px);
+  background-image: radial-gradient(color-mix(in srgb,var(--page-text) 18%,transparent) 1px,transparent 1.5px);
   background-size: 22px 22px;
   mask-image: linear-gradient(transparent var(--contact-pattern-start),#000 4rem 68%,transparent var(--contact-pattern-end));
 }
@@ -281,7 +282,7 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
   background-image: linear-gradient(to bottom,var(--page-surface) 1rem,transparent min(6rem,26%) max(calc(100% - 5rem),78%),var(--page-surface));
 }
 .studio-socials::before {
-  --social-grid-line: color-mix(in srgb,var(--page-text) 12%,transparent);
+  --social-grid-line: color-mix(in srgb,var(--page-text) 16%,transparent);
   background-image: linear-gradient(to right,var(--social-grid-line) 1px,transparent 1px),
     linear-gradient(to bottom,var(--social-grid-line) 1px,transparent 1px);
   background-size: var(--studio-grid-size) var(--studio-grid-size);
@@ -322,7 +323,7 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
   min-height: 70svh;
   padding-block: var(--section-space);
   color: var(--page-text);
-  --archive-grid-line: color-mix(in srgb,currentColor 6%,transparent);
+  --archive-grid-line: color-mix(in srgb,currentColor 9%,transparent);
   background-image:
     linear-gradient(to bottom,var(--page-surface),transparent 4rem,transparent calc(100% - 4rem),var(--page-surface)),
     linear-gradient(to right,var(--archive-grid-line) 1px,transparent 1px),

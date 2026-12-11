@@ -192,7 +192,7 @@
   background-image:
     var(--paper-dots-overlay, none),
     radial-gradient(
-      color-mix(in srgb, var(--paper-dot-color, var(--color-ink)) 14%, transparent) 1px,
+      color-mix(in srgb, var(--paper-dot-color, var(--color-ink)) 18%, transparent) 1px,
       transparent 1.5px
     );
   background-size: auto, 22px 22px;
