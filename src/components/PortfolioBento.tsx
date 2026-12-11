@@ -82,10 +82,7 @@ export function PortfolioBento() {
           <SectionHeading
             id="work-title"
             className="projects-intro"
-            eyebrow={(en ? "Selected projects" : "01 · Trabalhos")}
-            tone="pink"
-            title={(en ? "Brands with a voice" : "marcas que não pedem licença")}
-            description={en ? 'Design projects from Frufru, from client work to independent experiments. Case studies are in Portuguese.' : 'Projetos de design do Frufru, dos trabalhos para clientes aos experimentos autorais.'}
+            title={en ? "Brands with a voice" : "Marcas que não pedem licença"}
           />
         </div>
 
@@ -104,7 +101,7 @@ export function PortfolioBento() {
         </div>
         {group === 'study' && (
           <p className="mt-[var(--text-gap)] max-w-prose">
-            {en ? 'Independent studies and fictional briefs for exploring design ideas. Any clients, metrics and testimonials in these cases are illustrative.' : 'Estudos autorais e briefings fictícios para experimentar ideias de design. Quando presentes, clientes, métricas e depoimentos são ilustrativos.'}
+            {en ? 'Independent studies and fictional briefs for exploring design ideas.' : 'Estudos autorais e briefings fictícios para experimentar ideias de design.'}
           </p>
         )}
         {groupProjects.length > 0 && (

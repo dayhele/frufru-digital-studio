@@ -86,8 +86,9 @@ html:has(.studio[data-theme=dark]) { background-color: #000; scrollbar-color: va
 .service-folders [data-service='illustration'] { --tab: var(--blush); }
 .service-folders [data-service='branding'] { --tab: var(--lime); }
 .service-folders [data-service='identity'] { --tab: var(--apricot); }
+.service-folders [data-service='visual-alignment'] { --tab: color-mix(in srgb,var(--sky) 58%,var(--blush)); }
 #servicos .folder-surface { box-shadow: 5px 6px var(--page-shadow); }
-.folder-tabs.service-tabs { display: grid; grid-template-columns: repeat(4,minmax(0,11rem)); align-items: stretch; gap: .45rem; }
+.folder-tabs.service-tabs { display: grid; grid-template-columns: repeat(5,minmax(0,11rem)); align-items: stretch; gap: .45rem; }
 .service-tabs .folder-tab { min-height: 4.5rem; padding: .95rem clamp(.8rem,1.7vw,1.25rem) .8rem; text-align: center; line-height: 1.2; }
 .service-tabs .folder-tab::before { transform: perspective(160px) rotateX(8deg); }
 .service-tabs .folder-tab .service-tab-content { gap: .65rem; }
@@ -277,22 +278,23 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
 .newsletter-invite .file-action { --action-shadow: var(--page-shadow); justify-content: space-between; background: var(--paper); color: var(--chocolate); }
 .newsletter-invite .file-action svg { flex-shrink: 0; }
 .studio-socials {
+  --social-fade-in: min(8.5rem,33%);
   position: relative;
   isolation: isolate;
-  background-image: linear-gradient(to bottom,var(--page-surface) 1rem,transparent min(6rem,26%) max(calc(100% - 5rem),78%),var(--page-surface));
+  background-image: linear-gradient(to bottom,var(--page-surface) 1rem,transparent var(--social-fade-in) max(calc(100% - 5rem),78%),var(--page-surface));
 }
 .studio-socials::before {
   --social-grid-line: color-mix(in srgb,var(--page-text) 16%,transparent);
   background-image: linear-gradient(to right,var(--social-grid-line) 1px,transparent 1px),
     linear-gradient(to bottom,var(--social-grid-line) 1px,transparent 1px);
   background-size: var(--studio-grid-size) var(--studio-grid-size);
-  mask-image: linear-gradient(transparent 1rem,#000 min(6rem,26%) max(calc(100% - 5rem),78%),transparent);
+  mask-image: linear-gradient(transparent 1rem,#000 var(--social-fade-in) max(calc(100% - 5rem),78%),transparent);
 }
 .studio-socials::after {
   z-index: -2;
   background-image: linear-gradient(115deg,color-mix(in srgb,var(--apricot) 18%,transparent),
     color-mix(in srgb,var(--blush) 22%,transparent) 48%,color-mix(in srgb,var(--sky) 24%,transparent));
-  mask-image: linear-gradient(transparent 1rem,#000 min(7rem,28%) max(calc(100% - 5rem),78%),transparent);
+  mask-image: linear-gradient(transparent 1rem,#000 var(--social-fade-in) max(calc(100% - 5rem),78%),transparent);
 }
 .studio-socials h2 { max-width: 22ch; text-wrap: balance; }
 .social-cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--grid-gap); margin-top: var(--section-gap); }
@@ -427,6 +429,26 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
 .studio[data-theme=dark] :is(.archive-page form,.archive-page .bg-cream,.archive-page .bg-cloud,.archive-page .bg-pink,.archive-page .bg-butter,.archive-page .bg-pistachio) { color: var(--chocolate); }
 .studio[data-theme=dark] .newsletter-invite { --newsletter-tint: 15%; }
 .studio[data-theme=dark] :focus-visible { outline: 3px solid var(--sky); box-shadow: 0 0 0 5px var(--chocolate); }
+@media(max-width:56rem) {
+  .folder-tabs.service-tabs { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 4px; margin-inline: .5rem; }
+  .service-tabs .folder-tab { place-items: start center; min-height: 0; padding: .8rem .45rem .5rem; white-space: normal; font-size: clamp(.71rem,2.15vw,.9rem); line-height: 1.18; }
+  .service-tabs .folder-tab .service-tab-content { display: grid; grid-template: 1rem minmax(2.36em,auto) / minmax(0,1fr); justify-items: center; align-items: start; gap: .35rem; width: 100%; }
+  .service-tabs .service-tab-label { align-self: center; white-space: pre-line; }
+  .service-tabs .folder-tab svg { width: 1rem; height: 1rem; }
+}
+@media(max-width:35rem) {
+  .folder-tabs.service-tabs {
+    grid-template-columns: repeat(5,minmax(5.5rem,1fr));
+    gap: 3px;
+    margin-inline: 0;
+    margin-block-end: -.25rem;
+    padding: .5rem .25rem .25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .service-tabs .folder-tab { padding-inline: .35rem; }
+}
 @media(max-width:47rem) {
   html { scroll-padding-top: 9rem; }
   html:has(.portfolio-header) { scroll-padding-top: 5.25rem; }
@@ -434,11 +456,6 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
 
   .service-panel,.service-extras-grid,.tool-cards,.letter-layout { grid-template-columns: minmax(0,1fr); }
   .service-panel-art { justify-self: center; max-width: 100%; aspect-ratio: 2.65; }
-  .folder-tabs.service-tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; margin-inline: .5rem; }
-  .service-tabs .folder-tab { place-items: start center; min-height: 0; padding: .8rem .45rem .5rem; white-space: normal; font-size: clamp(.71rem,2.65vw,.9rem); line-height: 1.18; }
-  .service-tabs .folder-tab .service-tab-content { display: grid; grid-template: 1rem minmax(2.36em,auto) / minmax(0,1fr); justify-items: center; align-items: start; gap: .35rem; width: 100%; }
-  .service-tabs .service-tab-label { align-self: center; white-space: pre-line; }
-  .service-tabs .folder-tab svg { width: 1rem; height: 1rem; }
   .service-carousel-buttons { order: -1; margin-inline-start: 0; }
   .service-carousel-buttons .service-playback { display: grid; }
   .about-intro { grid-template-columns: minmax(0,1fr); grid-template-areas: 'story' 'board'; }
@@ -470,8 +487,6 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
 }
 @media(max-width:30rem) {
   .about-steps { grid-template-columns: minmax(0,1fr); }
-  .folder-tabs.service-tabs { gap: 3px; margin-inline: .25rem; }
-  .service-tabs .folder-tab { padding-inline: .26rem; letter-spacing: -.015em; }
 }
 @media(prefers-reduced-motion:reduce) { .archive-page,.service-panel[data-active=true] { animation:none; } .folder-tab:hover { translate:none; } }
 

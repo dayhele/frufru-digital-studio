@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Compass, PanelsTopLeft, Pause, PenTool, Play, Shapes } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Compass, PanelsTopLeft, Pause, PenTool, Play, Shapes, SwatchBook } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 import { useStudio } from './StudioPreferences'
@@ -19,6 +19,22 @@ const services = [
       title: 'Visual identity',
       description: 'For translating a brand’s personality into a look that’s recognisable across different formats.',
       deliverables: ['Logo and variations', 'Colour palette, type and graphic elements', 'Usage guide and organised final files'],
+    },
+  },
+  {
+    key: 'visual-alignment',
+    tab: { pt: ['Alinhamento', 'Visual'], en: ['Visual', 'Alignment'] },
+    cover: { kind: 'generative', pattern: 'checker', background: 'cloud', accent: 'pink', glyph: "✦", alt: '' },
+    Icon: SwatchBook,
+    pt: {
+      title: 'Alinhamento Visual',
+      description: 'Para quem já tem uma identidade visual e quer saber como aplicar a marca com consistência no dia a dia.',
+      deliverables: ['Ajustes e melhorias na aplicação da marca', 'Paleta de cores organizada', 'Capas de destaques e modelos de carrosséis', 'Guia prático de uso da marca'],
+    },
+    en: {
+      title: 'Visual Alignment',
+      description: 'For brands with an existing visual identity that need practical guidance on using it consistently.',
+      deliverables: ['Refinements to how the brand is applied', 'Organised colour palette', 'Highlight covers and carousel templates', 'Practical brand usage guide'],
     },
   },
   {
@@ -44,13 +60,13 @@ const services = [
     Icon: PanelsTopLeft,
     pt: {
       title: 'Web design e design de produto',
-      description: 'Para criar ou melhorar um site, aplicativo ou produto digital com uma navegação clara.',
-      deliverables: ['Estrutura de páginas e fluxos de navegação', 'Wireframes e telas responsivas', 'Protótipo navegável e orientações para implementação'],
+      description: 'Do design das telas ao protótipo navegável de sites e apps, para visualizar a experiência e testar os fluxos antes da implementação.',
+      deliverables: ['Design de páginas e telas responsivas', 'Protótipo navegável de sites e apps', 'Style guide e ícones para a interface'],
     },
     en: {
       title: 'Web and product design',
-      description: 'For creating or improving a site, app or digital product that’s easy to navigate.',
-      deliverables: ['Page structure and user flows', 'Wireframes and responsive screens', 'Clickable prototype and implementation notes'],
+      description: 'From screen design to clickable prototypes for websites and apps, so you can explore the experience and test flows before implementation.',
+      deliverables: ['Responsive page and screen design', 'Clickable website or app prototype', 'Interface style guide and icons'],
     },
   },
   {
@@ -79,6 +95,7 @@ export function ServiceFolders() {
   const { en } = useStudio()
   const reducedMotion = usePrefersReducedMotion()
   const root = useRef<HTMLDivElement>(null)
+  const tabStrip = useRef<HTMLDivElement>(null)
   const timer = useRef<HTMLSpanElement>(null)
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -114,6 +131,24 @@ export function ServiceFolders() {
     timer.current?.getAnimations()[0]?.updatePlaybackRate(8 / duration)
   }, [active, hovered, mobile, reducedMotion])
 
+  useEffect(() => {
+    const strip = tabStrip.current
+    const tab = strip?.querySelector<HTMLButtonElement>('[aria-selected="true"]')
+    if (!strip || !tab) return
+
+    const keepTabVisible = (behavior: ScrollBehavior) => {
+      if (strip.scrollWidth <= strip.clientWidth) return
+      const leftEdge = tab.offsetLeft - 4
+      const rightEdge = tab.offsetLeft + tab.offsetWidth + 4
+      const left = Math.min(leftEdge, Math.max(strip.scrollLeft, rightEdge - strip.clientWidth))
+      if (left !== strip.scrollLeft) strip.scrollTo({ left, behavior })
+    }
+    keepTabVisible(reducedMotion ? 'instant' : 'smooth')
+    const revealOnResize = () => keepTabVisible('instant')
+    window.addEventListener('resize', revealOnResize)
+    return () => window.removeEventListener('resize', revealOnResize)
+  }, [active, reducedMotion])
+
   function changeTab(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const destinations: Record<string, number> = {
       ArrowLeft: wrapTab(index - 1),
@@ -125,7 +160,7 @@ export function ServiceFolders() {
     if (typeof next !== 'number') return
     event.preventDefault()
     setActive(next)
-    root.current?.querySelectorAll<HTMLButtonElement>('[role=tab]')[next]?.focus()
+    tabStrip.current?.querySelectorAll<HTMLButtonElement>('[role=tab]')[next]?.focus({ preventScroll: true })
   }
 
   return (
@@ -134,7 +169,7 @@ export function ServiceFolders() {
       onPointerLeave={() => setHovered(false)}
       onFocusCapture={event => setKeyboardFocused(event.target.matches(':focus-visible'))}
       onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocused(false) }}>
-      <div className="folder-tabs service-tabs" role="tablist" aria-label={en ? 'Service categories' : 'Categorias de serviço'}>
+      <div className="folder-tabs service-tabs" ref={tabStrip} role="tablist" aria-label={en ? 'Service categories' : 'Categorias de serviço'}>
         {services.map(({ key, Icon, tab }, index) => (
           <button key={key} id={'service-tab-' + key} type="button" role="tab"
             className="folder-tab" data-service={key} aria-selected={active === index}
