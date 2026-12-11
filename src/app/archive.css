@@ -188,7 +188,7 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
 .site-footer > div,.site-footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .site-footer nav { margin-inline: auto; }
 .site-footer a { font-weight: 650; padding-block: .35rem; }
-.newsletter-invite { padding-block: clamp(1.5rem,3vw,2.5rem) 0; }
+.newsletter-invite { padding-block: clamp(2.25rem,4vw,3.5rem) clamp(1rem,2vw,1.5rem); }
 .newsletter-invite > div {
   display: grid;
   grid-template-columns: auto minmax(0,1fr) auto;
