@@ -146,7 +146,6 @@ html { scroll-padding-top: 6.4rem; }
 .service-timelines { max-width: 42rem; margin-block: var(--text-gap); }
 .service-timelines div { display: flex; justify-content: space-between; gap: var(--text-gap); padding-block: .45rem; border-top: 1px solid color-mix(in srgb,var(--chocolate) 22%,transparent); }
 .service-timelines dd { flex: none; font-weight: 750; }
-.service-faq .file-action { --action-shadow: var(--page-shadow); margin-top: var(--section-gap); color: var(--chocolate); }
 #projetos {
   --paper-dot-color: var(--page-text);
   --paper-dots-overlay: linear-gradient(to bottom,var(--page-surface),transparent 7rem,transparent calc(100% - 7rem),var(--page-surface));
@@ -190,8 +189,18 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
 .site-footer > div,.site-footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .site-footer nav { margin-inline: auto; }
 .site-footer a { font-weight: 650; padding-block: .35rem; }
-.newsletter-invite { --section-tint: color-mix(in srgb,var(--lime) var(--newsletter-tint,38%),transparent); padding-block: clamp(1.65rem,3.6vw,3rem); }
-.newsletter-invite > div { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: var(--grid-gap) var(--section-gap); }
+.newsletter-invite { padding-block: clamp(.85rem,2vw,1.5rem); }
+.newsletter-invite > div {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: var(--grid-gap) var(--section-gap);
+  padding: var(--card-space);
+  border: 2px solid var(--page-rule);
+  border-radius: 1rem;
+  background: color-mix(in srgb,var(--lime) var(--newsletter-tint,38%),var(--page-surface));
+  box-shadow: 3px 4px var(--page-shadow);
+}
 .newsletter-invite h2 { font-size: clamp(1.8rem,3.9vw,3.2rem); }
 .newsletter-invite p { max-width: 54ch; margin-top: .55rem; }
 .newsletter-invite-mark { display: grid; place-items: center; width: 3.75rem; aspect-ratio: 1; rotate: -7deg; border: 2px solid var(--chocolate); border-radius: .85rem; background: var(--paper); color: var(--chocolate); box-shadow: 2px 3px var(--page-shadow); }

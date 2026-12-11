@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronDown, FileText, Layers, Package, PanelsTopLeft } from 'lucide-react'
+import { ChevronDown, FileText, Layers, Package, PanelsTopLeft } from 'lucide-react'
 import { ServiceFolders } from './ServiceFolders'
 import { useStudio } from './StudioPreferences'
 
@@ -161,7 +161,6 @@ export function StudioServices() {
               </details>
             ))}
           </div>
-          <a href="#contato" className="file-action">{en ? 'Tell me about your project' : 'Me conte sobre seu projeto'} <ArrowRight size={17} aria-hidden="true"/></a>
         </section>
       </div>
     </section>
