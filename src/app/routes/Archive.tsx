@@ -56,6 +56,8 @@ function EditionCard({ edition }: { edition: NewsletterEdition }) {
 
 export function NewsletterPage() {
   const { en } = useStudio()
+  const { hash } = useLocation()
+  const showEditions = hash === '#edicoes'
   const editions = useCms(getNewsletterEditions)
   return <div className="archive-page">
     <div className="letter-layout"><div><Intro title={en ? 'Letters from the studio.' : 'Cartas do estúdio.'}>
@@ -63,11 +65,12 @@ export function NewsletterPage() {
     </Intro></div>
     <div id="assinar" className="newsletter-actions">
       <LeadForm kind="newsletter"/>
-      <Link className="file-action editions-action" to="#edicoes">
+      <Link className="file-action editions-action" to="#edicoes" aria-controls="edicoes" aria-expanded={showEditions}>
         {en ? 'Browse past editions' : 'Confira as edições anteriores'} <ArrowRight size={16} aria-hidden="true"/>
       </Link>
     </div></div>
-    <section id="edicoes" className="edition-archive"><h2>{en ? 'Previous editions' : 'Edições anteriores'}</h2>
+    <section id="edicoes" className="edition-archive" aria-labelledby="edicoes-title" hidden={!showEditions}>
+    <h2 id="edicoes-title">{en ? 'Previous editions' : 'Edições anteriores'}</h2>
     {editions.status === 'loading' ? <p role="status">{en ? 'Loading editions…' : 'Carregando edições…'}</p>
       : editions.status === 'error' ? <p role="alert">{en ? 'Could not load the archive.' : 'Não foi possível carregar o arquivo.'}</p>
       : editions.data.length ? <ul>{editions.data.map(edition => <EditionCard key={edition.url} edition={edition}/>)}</ul>

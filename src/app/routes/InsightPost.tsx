@@ -53,10 +53,7 @@ export function InsightPostPage() {
   return (
     <article className="archive-page">
       <header className="article-column">
-        <Link to="/explorar/blog" className={buttonClasses({ variant: 'cream', size: 'sm' })}>
-          <ArrowLeft aria-hidden size={16} /> {en ? "Back to Blog" : "Voltar ao Blog"}
-        </Link>
-        <div className="mt-[var(--section-gap)] flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Badge tone={meta.accent}>{meta.category}</Badge>
           <span className="inline-flex items-center gap-1 text-sm font-semibold text-ink/85">
             <Clock aria-hidden size={14} /> {meta.readingMinutes} {en ? "min read · Portuguese" : "min de leitura"}
@@ -91,6 +88,11 @@ export function InsightPostPage() {
           ))}
         </ul>
       </div>
+      <footer className="article-column mt-[var(--section-gap)]">
+        <Link to="/explorar/blog" className={buttonClasses({ variant: 'cream', size: 'sm' })}>
+          <ArrowLeft aria-hidden size={16} /> {en ? "Back to Blog" : "Voltar ao Blog"}
+        </Link>
+      </footer>
     </article>
   )
 }

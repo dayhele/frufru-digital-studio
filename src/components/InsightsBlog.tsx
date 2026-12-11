@@ -1,5 +1,6 @@
 import { useStudio } from './StudioPreferences'
-import { ArrowUpRight, Clock } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Clock, Search, X } from 'lucide-react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { getInsightPosts } from '@/lib/cms/client'
 import type { InsightPost } from '@/lib/cms/types'
@@ -11,11 +12,41 @@ import { Badge } from './ui/Badge'
 import { CoverArt } from './ui/CoverArt'
 import { SectionHeading } from './ui/SectionHeading'
 
+const postsPerPage = 3
+
+function normalizeSearch(text: string) {
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+}
+
 export function InsightsBlog() {
   const { en } = useStudio()
   const posts = useCms(getInsightPosts)
-  const featured = posts.status === 'ready' ? (posts.data.find((p) => p.featured) ?? posts.data[0]) : undefined
-  const rest = posts.status === 'ready' ? posts.data.filter((p) => p !== featured) : []
+  const [query, setQuery] = useState('')
+  const [page, setPage] = useState(1)
+  const searchInput = useRef<HTMLInputElement>(null)
+  const results = useRef<HTMLDivElement>(null)
+  const terms = normalizeSearch(query.trim()).split(/\s+/).filter(Boolean)
+  const matches = posts.status === 'ready' ? posts.data.filter((post) => {
+    const searchable = normalizeSearch([post.title, post.excerpt, post.category, ...post.tags].join(' '))
+    return terms.every((term) => searchable.includes(term))
+  }) : []
+  const featured = matches.find((post) => post.featured)
+  const ordered = featured ? [featured, ...matches.filter((post) => post !== featured)] : matches
+  const pageCount = Math.ceil(ordered.length / postsPerPage)
+  const currentPage = Math.min(page, Math.max(1, pageCount))
+  const start = (currentPage - 1) * postsPerPage
+  const [firstPost, ...rest] = ordered.slice(start, start + postsPerPage)
+
+  function updateQuery(value: string) {
+    setQuery(value)
+    setPage(1)
+  }
+
+  function navigateToPage(next: number) {
+    setPage(next)
+    results.current?.focus({ preventScroll: true })
+    results.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
+  }
 
   return (
     <section
@@ -31,20 +62,68 @@ export function InsightsBlog() {
         description={en ? "Design notes, creative processes and visual references. Articles are published in Portuguese." : "Notas sobre design, processos criativos e referências visuais do estúdio."}
       />
 
+      <div role="search" className="mt-[var(--section-gap)] max-w-lg">
+        <label htmlFor="blog-search" className="mb-1.5 block text-sm font-bold">
+          {en ? 'Search the blog' : 'Buscar no blog'}
+        </label>
+        <div className="blog-search-field">
+          <Search aria-hidden="true" size={19}/>
+          <input id="blog-search" ref={searchInput} type="search" className="blog-search-input"
+            value={query} onChange={(event) => updateQuery(event.target.value)}
+            placeholder={en ? 'Title, topic or keyword' : 'Título, assunto ou palavra-chave'}
+          />
+          {query && (
+            <button type="button" className="blog-search-clear" aria-label={en ? 'Clear search' : 'Limpar busca'}
+              onClick={() => {
+                updateQuery('')
+                searchInput.current?.focus()
+              }}>
+              <X size={19} aria-hidden="true"/>
+            </button>
+          )}
+        </div>
+      </div>
+      <p role="status" className="mt-[var(--text-gap)] text-sm font-semibold empty:sr-only">
+        {posts.status === 'ready' && terms.length > 0 ? (
+          matches.length === 0
+            ? (en ? 'No articles found. Try a different term.' : 'Nenhum artigo encontrado. Tente outro termo.')
+            : (en
+              ? `${matches.length} ${matches.length === 1 ? 'article found' : 'articles found'}`
+              : `${matches.length} ${matches.length === 1 ? 'artigo encontrado' : 'artigos encontrados'}`)
+        ) : null}
+      </p>
+
       {posts.status === 'error' ? (
         <p role="alert" className="mt-[var(--section-gap)] font-bold">
           {(en ? "Articles could not be loaded." : "Não deu para carregar os artigos agora.")}
         </p>
       ) : null}
 
-      <div className="mt-[var(--section-gap)] grid gap-[var(--grid-gap)] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]" aria-busy={posts.status === 'loading'}>
-        {featured ? <PostCard post={featured} large /> : null}
-        <div className="grid gap-[var(--grid-gap)]">
+      <div ref={results} id="blog-results" tabIndex={-1} role="region" aria-label={en ? 'Blog articles' : 'Artigos do blog'} className={cn(
+        'mt-[var(--section-gap)] grid gap-[var(--grid-gap)] empty:hidden',
+        rest.length ? 'lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]' : 'max-w-2xl',
+      )} aria-busy={posts.status === 'loading'}>
+        {firstPost ? <PostCard post={firstPost} large /> : null}
+        {rest.length > 0 && <div className="grid gap-[var(--grid-gap)]">
           {rest.map((post) => (
             <PostCard key={post.id} post={post} />
           ))}
-        </div>
+        </div>}
       </div>
+
+      {pageCount > 1 && (
+        <nav className="blog-pagination" aria-label={en ? 'Blog pages' : 'Páginas do blog'}>
+          <button type="button" className="file-action" aria-controls="blog-results" disabled={currentPage === 1}
+            onClick={() => navigateToPage(currentPage - 1)}>
+            <ArrowLeft size={16} aria-hidden="true"/> {en ? 'Previous' : 'Anterior'}
+          </button>
+          <span role="status">{en ? `Page ${currentPage} of ${pageCount}` : `Página ${currentPage} de ${pageCount}`}</span>
+          <button type="button" className="file-action" aria-controls="blog-results" disabled={currentPage === pageCount}
+            onClick={() => navigateToPage(currentPage + 1)}>
+            {en ? 'Next' : 'Próxima'} <ArrowRight size={16} aria-hidden="true"/>
+          </button>
+        </nav>
+      )}
     </section>
   )
 }
