@@ -1,8 +1,6 @@
 import { useStudio } from '@/components/StudioPreferences'
-import { ArrowRight, Mail, Send } from 'lucide-react'
+import { Mail, Send } from 'lucide-react'
 import { useId, useState, type FormEvent } from 'react'
-import { Link } from 'react-router'
-import { folders } from '@/lib/areas'
 import { getSiteSettings } from '@/lib/cms/client'
 import { useCms } from '@/lib/cms/useCms'
 import { isValidEmail, leadsConfigured, submitLead, type LeadKind } from '@/lib/leads'
@@ -27,20 +25,6 @@ export function FooterConnect() {
   const settings = useCms(getSiteSettings)
 
   return (<>
-    <section id="newsletter-estudio" className="studio-section newsletter-invite" aria-labelledby="newsletter-title">
-      <div className="site-shell">
-        <span className="newsletter-invite-mark" aria-hidden="true"><Mail size={30}/></span>
-        <div>
-          <h2 id="newsletter-title">{en ? 'Letters from FruFru' : 'Cartas do FruFru'}</h2>
-          <p>{en
-            ? 'Notes from the studio and early access to texture and mockup packs, straight to your inbox.'
-            : 'Novidades do estúdio e acesso antecipado aos packs de texturas e mockups, direto na sua caixa de entrada.'}</p>
-        </div>
-        <Link className="file-action" to={folders[1].href + '#assinar'}>
-          {en ? 'Subscribe to the newsletter' : 'Assinar a newsletter'} <ArrowRight size={17} aria-hidden="true"/>
-        </Link>
-      </div>
-    </section>
     <section id="contato">
       <div className="site-shell">
         {settings.status === 'loading' ? <p role="status">{(en ? "Loading contact details…" : "Carregando contato…")}</p> : null}

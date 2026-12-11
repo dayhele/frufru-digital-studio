@@ -35,7 +35,6 @@ html { scroll-padding-top: 6.4rem; }
 .about-story h2 { font-size: clamp(2.65rem,5.6vw,4.65rem); line-height: 1.08; }
 .about-story h2 em { display: block; width: fit-content; margin-block: .3rem .35rem; padding: .025em .24em .09em; border: 2px solid var(--chocolate); border-radius: .32rem; background: var(--blush); color: var(--chocolate); rotate: -3deg; font-family: var(--font-accent); }
 .about-story p { max-width: 48ch; margin-top: var(--text-gap); font-size: clamp(1rem,1.65vw,1.16rem); line-height: 1.55; }
-.about-next { margin-top: calc(var(--project-cue-gap) + 18px); }
 .about-board {
   grid-area: board;
   position: relative;
@@ -189,7 +188,7 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
 .site-footer > div,.site-footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .site-footer nav { margin-inline: auto; }
 .site-footer a { font-weight: 650; padding-block: .35rem; }
-.newsletter-invite { padding-block: clamp(.85rem,2vw,1.5rem); }
+.newsletter-invite { padding-block: clamp(1.5rem,3vw,2.5rem) 0; }
 .newsletter-invite > div {
   display: grid;
   grid-template-columns: auto minmax(0,1fr) auto;
@@ -202,7 +201,8 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
   box-shadow: 3px 4px var(--page-shadow);
 }
 .newsletter-invite h2 { font-size: clamp(1.8rem,3.9vw,3.2rem); }
-.newsletter-invite p { max-width: 54ch; margin-top: .55rem; }
+.newsletter-invite > .site-shell p { max-width: 54ch; margin-top: .55rem; }
+.newsletter-invite .project-scroll-cue { margin-block-start: calc(var(--project-cue-gap) + 1.5rem); }
 .newsletter-invite-mark { display: grid; place-items: center; width: 3.75rem; aspect-ratio: 1; rotate: -7deg; border: 2px solid var(--chocolate); border-radius: .85rem; background: var(--paper); color: var(--chocolate); box-shadow: 2px 3px var(--page-shadow); }
 .newsletter-invite .file-action { --action-shadow: var(--page-shadow); justify-content: space-between; background: var(--paper); color: var(--chocolate); }
 .newsletter-invite .file-action svg { flex-shrink: 0; }

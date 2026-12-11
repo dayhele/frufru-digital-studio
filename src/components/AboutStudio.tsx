@@ -1,4 +1,4 @@
-import { ArrowDown, MessagesSquare, PackageCheck, Palette, Presentation } from 'lucide-react'
+import { MessagesSquare, PackageCheck, Palette, Presentation } from 'lucide-react'
 import { useStudio } from './StudioPreferences'
 import { CoverArt } from './ui/CoverArt'
 
@@ -85,10 +85,6 @@ export function AboutStudio() {
               )
             })}
           </ol>
-          <p className="section-scroll-cue about-next">
-            {en ? 'Explore the projects' : 'Conheça os projetos'}
-            <ArrowDown size={14} aria-hidden="true"/>
-          </p>
         </div>
       </div>
     </section>
