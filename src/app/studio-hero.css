@@ -118,9 +118,33 @@
 .explore-list a:nth-child(3) > span { background: var(--lime); }
 .explore-list a > svg { margin-left: auto; transition: translate .2s; }
 .explore-list a:hover > svg { translate: 2px; }
-.segmented { display: flex; align-items: center; padding: .2rem; touch-action: manipulation; }
-.segmented span { display: grid; place-items: center; border-radius: 50%; width: 1.9rem; height: 1.9rem; font-size: .72rem; font-weight: 750; transition: background .2s; }
-.segmented [data-selected='true'] { background: var(--lime); }
+.segmented {
+  --switch-padding: .2rem;
+  --switch-option-width: 1.9rem;
+  --switch-option-height: 1.9rem;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  padding: var(--switch-padding);
+  touch-action: manipulation;
+}
+.segmented::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--switch-padding);
+  width: var(--switch-option-width);
+  height: var(--switch-option-height);
+  border-radius: 50%;
+  background: var(--lime);
+  transform: translate(0,-50%);
+  transition: transform .24s ease-in-out;
+  pointer-events: none;
+  z-index: -1;
+}
+.segmented[aria-checked='true']::before { transform: translate(100%,-50%); }
+.segmented span { display: grid; place-items: center; width: var(--switch-option-width); height: var(--switch-option-height); font-size: .72rem; font-weight: 750; }
 .studio-hero {
   position: relative; isolation: isolate; display: grid; align-content: center; min-height: 100svh;
   padding-block: clamp(8rem,15svh,10rem) 6rem; color: var(--cover-text);
@@ -231,13 +255,13 @@
   .studio :is(.paw-button img,.section-scroll-cue svg,.explore-preview > span) { animation: none; }
   .studio :is(.explore-preview > span,.explore-panel,.paw-button) { transition: none; }
   .portfolio-header .studio-bar,.portfolio-header .studio-bar::before { transition: none; }
+  .segmented::before { transition: none; }
   .word-sticker i { display: none; }
 }
 
 @media(max-width: 23rem) {
   .portfolio-header .header-tools { gap: .25rem; }
-  .portfolio-header .segmented { padding: .12rem; }
-  .portfolio-header .segmented span { width: 1.7rem; height: 1.85rem; }
+  .portfolio-header .segmented { --switch-padding: .12rem; --switch-option-width: 1.7rem; --switch-option-height: 1.85rem; }
   .hero-story h1 { font-size: 3.55rem; }
   .hero-actions a { padding-inline: .65rem; gap: .35rem; font-size: .85rem; }
 }

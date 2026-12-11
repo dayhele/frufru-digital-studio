@@ -129,13 +129,13 @@ function UtilityControls() {
     <div className="header-tools">
       <button type="button" className="segmented" role="switch" aria-checked={dark}
         aria-label={en ? 'Dark mode' : 'Tema escuro'} onClick={() => setDark(!dark)}>
-        <span aria-hidden="true" data-selected={!dark}><Sun size={16}/></span>
-        <span aria-hidden="true" data-selected={dark}><Moon size={16}/></span>
+        <span aria-hidden="true"><Sun size={16}/></span>
+        <span aria-hidden="true"><Moon size={16}/></span>
       </button>
       <button type="button" className="segmented" role="switch" aria-checked={en}
         aria-label={en ? 'Use English' : 'Usar inglês'} onClick={() => setEnglish(!en)}>
-        <span aria-hidden="true" data-selected={!en}>PT</span>
-        <span aria-hidden="true" data-selected={en}>EN</span>
+        <span aria-hidden="true">PT</span>
+        <span aria-hidden="true">EN</span>
       </button>
     </div>
   )
