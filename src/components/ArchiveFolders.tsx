@@ -16,7 +16,7 @@ function BlogPreview() {
 
   return (
     <div className="file-blog">
-      <div className="file-entry">
+      <div className="file-entry" data-scroll-reveal="">
         <h2>{en ? 'Where do our ideas come from?' : 'De onde vêm as nossas ideias?'}</h2>
         <p>{en
           ? 'Open the Frufru notebook for the references that catch our eye, the questions that turn into experiments, and the design decisions that shape our work. Written in Portuguese.'
@@ -25,7 +25,7 @@ function BlogPreview() {
           {en ? 'Explore the blog' : 'Explorar o blog'}<ArrowRight size={17} aria-hidden="true"/>
         </Link>
       </div>
-      <div className="file-photo" aria-hidden="true">
+      <div className="file-photo" aria-hidden="true" data-scroll-reveal="card">
         {featured ? <CoverArt cover={featured.cover}/> : <img src="/brand/wordmark.png" alt=""/>}
       </div>
     </div>
@@ -37,7 +37,7 @@ function NewsletterPreview() {
 
   return (
     <div className="archive-page file-newsletter">
-      <header className="archive-intro">
+      <header className="archive-intro" data-scroll-reveal="">
         <h2>{en ? 'Letters from the studio.' : 'Cartas do estúdio.'}</h2>
         <p>{en
           ? 'Get studio news and early access to new texture and mockup packs in your inbox.'
@@ -45,11 +45,11 @@ function NewsletterPreview() {
       </header>
       <div className="newsletter-actions">
         <LeadForm kind="newsletter"/>
-        <Link className="file-action editions-action" to={folders[1].href + '#edicoes'}>
+        <Link className="file-action editions-action" to={folders[1].href + '#edicoes'} data-scroll-reveal="">
           {en ? 'Browse past editions' : 'Confira as edições anteriores'} <ArrowRight size={16} aria-hidden="true"/>
         </Link>
       </div>
-      <div className="file-photo file-postcard" aria-hidden="true">
+      <div className="file-photo file-postcard" aria-hidden="true" data-scroll-reveal="card">
         <div className="postcard-paper">
           <img src="/brand/mascot.png" alt=""/>
           <div className="postcard-address">

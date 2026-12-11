@@ -63,7 +63,7 @@ export function InsightsBlog() {
         description={en ? "Design notes, creative processes and visual references. Articles are published in Portuguese." : "Notas sobre design, processos criativos e referências visuais do estúdio."}
       />
 
-      <div role="search" className="mt-[var(--section-gap)] max-w-lg">
+      <div role="search" className="mt-[var(--section-gap)] max-w-lg" data-scroll-reveal="">
         <label htmlFor="blog-search" className="mb-1.5 block text-sm font-bold">
           {en ? 'Search the blog' : 'Buscar no blog'}
         </label>
@@ -100,7 +100,7 @@ export function InsightsBlog() {
         </p>
       ) : null}
 
-      <div ref={results} id="blog-results" tabIndex={-1} role="region" aria-label={en ? 'Blog articles' : 'Artigos do blog'} className={cn(
+      <div ref={results} id="blog-results" tabIndex={-1} role="region" data-reveal-group="" aria-label={en ? 'Blog articles' : 'Artigos do blog'} className={cn(
         'mt-[var(--section-gap)] grid gap-[var(--grid-gap)] empty:hidden',
         rest.length ? 'lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]' : 'max-w-2xl',
       )} aria-busy={posts.status === 'loading'}>
@@ -122,6 +122,7 @@ function PostCard({ post, large = false }: { post: InsightPost; large?: boolean 
   const { en } = useStudio()
   return (
     <article
+      data-scroll-reveal="card"
       className={cn(
         'group relative flex overflow-hidden rounded-2xl border-[3px] border-ink brutal-card-press',
         surfaceClass[post.accent],

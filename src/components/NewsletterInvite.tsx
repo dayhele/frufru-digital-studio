@@ -8,7 +8,7 @@ export function NewsletterInvite() {
 
   return (
     <section id="newsletter-estudio" className="studio-section newsletter-invite" aria-labelledby="newsletter-title">
-      <div className="site-shell">
+      <div className="site-shell" data-scroll-reveal="card">
         <span className="newsletter-invite-mark" aria-hidden="true"><Mail size={30}/></span>
         <div>
           <h2 id="newsletter-title">{en ? 'Letters from Frufru' : 'Cartas do Frufru'}</h2>
@@ -20,7 +20,7 @@ export function NewsletterInvite() {
           {en ? 'Subscribe to the newsletter' : 'Assinar a newsletter'} <ArrowRight size={17} aria-hidden="true"/>
         </Link>
       </div>
-      <p className="section-scroll-cue project-scroll-cue">
+      <p className="section-scroll-cue project-scroll-cue" data-scroll-reveal="">
         {en ? 'Explore the projects' : 'Conheça os projetos'}
         <ArrowDown size={14} aria-hidden="true"/>
       </p>

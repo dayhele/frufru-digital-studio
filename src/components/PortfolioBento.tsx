@@ -89,7 +89,7 @@ export function PortfolioBento() {
           />
         </div>
 
-        <div role="group" aria-label={en ? 'Project type' : 'Tipo de projeto'} className="projects-groups">
+        <div role="group" aria-label={en ? 'Project type' : 'Tipo de projeto'} className="projects-groups" data-scroll-reveal="">
           {projectGroups.map(({ origin, pt, en: english }) => (
             <button key={origin} type="button" className="file-action" aria-pressed={group === origin}
               onClick={() => {
@@ -155,7 +155,7 @@ export function PortfolioBento() {
           <ul ref={caseList} id="project-cases" tabIndex={-1} aria-label={en ? 'Project cases' : 'Cases de projetos'}
             className="mt-[var(--section-gap)] grid grid-flow-row-dense auto-rows-[15rem] gap-[var(--grid-gap)] sm:grid-cols-2 lg:grid-cols-4">
             {cases.map((project) => (
-              <li key={project.id} className={bentoCell[filter === 'todos' ? project.bentoSize : 'standard']}>
+              <li key={project.id} className={bentoCell[filter === 'todos' ? project.bentoSize : 'standard']} data-scroll-reveal="card">
                 <ProjectCard project={project} onOpen={() => setActive(project)} />
               </li>
             ))}
@@ -164,7 +164,7 @@ export function PortfolioBento() {
         <ArchivePagination page={currentPage} count={pageCount} controls="project-cases"
           label={en ? 'Project pages' : 'Páginas de projetos'} onChange={navigateToPage}/>
         {behance && (
-          <div className="projects-behance">
+          <div className="projects-behance" data-scroll-reveal="">
             <p>{en
               ? 'Explore more Frufru projects on Behance, from earlier work to recent creations.'
               : 'Confira mais projetos do Frufru no Behance, dos trabalhos antigos às criações mais recentes.'}</p>
@@ -175,7 +175,7 @@ export function PortfolioBento() {
           </div>
         )}
         {visible.length > 0 && (
-          <div className="projects-next-card">
+          <div className="projects-next-card" data-scroll-reveal="card">
             <h3 className="projects-next-title">
               <span>{en ? 'Your brand could be' : 'A sua marca pode ser'}</span>{' '}
               <em>{en ? 'our next case.' : 'o próximo case.'}</em>

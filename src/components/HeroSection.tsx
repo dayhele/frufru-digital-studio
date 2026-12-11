@@ -64,7 +64,7 @@ function StudioPaw({ en }: { en: boolean }) {
 
 export function HeroSection() {
   const { en } = useStudio()
-  return <section id="inicio" aria-labelledby="hero-title" className="studio-hero" lang={en ? 'en' : 'pt-BR'}>
+  return <section id="inicio" aria-labelledby="hero-title" className="studio-hero" lang={en ? 'en' : 'pt-BR'} data-scroll-reveal="hero">
     <div className="site-shell studio-hero-inner">
       <div className="hero-story">
         <h1 id="hero-title">{en ? 'Make your' : 'Deixe sua'}<br/>{en ? 'mark:' : 'marca:'}<br/><WordSticker en={en}/></h1>

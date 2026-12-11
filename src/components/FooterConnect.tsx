@@ -35,7 +35,7 @@ export function FooterConnect() {
           <>
             <section aria-labelledby="contact-title" className="scroll-mt-28">
               <div className="grid gap-[var(--column-gap)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-                <div>
+                <div data-scroll-reveal="">
                   <h2 id="contact-title" className={`max-w-lg font-display leading-[1.05] sm:text-6xl ${en ? 'text-[clamp(2.25rem,13.2vw,3rem)]' : 'text-[clamp(1.8rem,10.5vw,3rem)]'}`}>
                     {en ? 'Let’s make' : 'Vamos'}<br/>
                     {en ? 'something' : 'criar algo'}<br/>
@@ -138,7 +138,7 @@ export function LeadForm({ kind }: { kind: LeadKind }) {
   }
 
   return (
-    <form onSubmit={submit} aria-label={project ? (en ? "Project inquiry" : "Contar meu projeto") : (en ? "Subscribe to the newsletter" : "Assinar newsletter")} className="rounded-2xl border-[3px] border-ink bg-cream p-[var(--card-space)] text-ink shadow-brutal">
+    <form onSubmit={submit} data-scroll-reveal="card" aria-label={project ? (en ? "Project inquiry" : "Contar meu projeto") : (en ? "Subscribe to the newsletter" : "Assinar newsletter")} className="rounded-2xl border-[3px] border-ink bg-cream p-[var(--card-space)] text-ink shadow-brutal">
       {sent ? (
         <div role="status">
           <h3 className="font-display text-2xl">{project ? (en ? "Project request received." : "Pedido de projeto recebido.") : (en ? "Subscription request received." : "Inscrição recebida pelo serviço.")}</h3>

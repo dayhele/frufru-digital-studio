@@ -122,21 +122,21 @@ export function StudioServices() {
   return (
     <section id="servicos" className="studio-section" aria-labelledby="services-title">
       <div className="site-shell">
-        <h2 id="services-title">{en ? 'Services' : 'Serviços'}</h2>
-        <p className="services-intro">{en
+        <h2 id="services-title" data-scroll-reveal="">{en ? 'Services' : 'Serviços'}</h2>
+        <p className="services-intro" data-scroll-reveal="">{en
           ? 'From brand strategy to screens and illustrations, I design for the places where your project will be seen and used.'
           : 'Da estratégia de marca às telas e ilustrações, crio pensando em onde seu projeto vai ser visto e em quem vai usar.'}</p>
         <ServiceFolders />
         <section id="pacotes-servicos" className="service-extras" aria-labelledby="service-extras-title">
-          <h3 id="service-extras-title">{en ? 'Packages and one-off pieces' : 'Pacotes e peças avulsas'}</h3>
-          <p className="services-intro">{en
+          <h3 id="service-extras-title" data-scroll-reveal="">{en ? 'Packages and one-off pieces' : 'Pacotes e peças avulsas'}</h3>
+          <p className="services-intro" data-scroll-reveal="">{en
             ? 'Choose a coordinated set or ask for the individual pieces your project needs.'
             : 'Dá para montar um kit com peças que combinam entre si ou pedir só o que seu projeto precisa.'}</p>
           <ul className="service-extras-grid" role="list">
             {extras.map(({ key, Icon, pt, en: english }) => {
               const { title, description, items } = en ? english : pt
               return (
-                <li key={key} data-extra={key}>
+                <li key={key} data-extra={key} data-scroll-reveal="card">
                   <header className="service-card-heading">
                     <Icon size={25} aria-hidden="true"/>
                     <h4>{title}</h4>
@@ -152,10 +152,10 @@ export function StudioServices() {
           </ul>
         </section>
         <section id="faq-servicos" className="service-faq" aria-labelledby="services-faq-title">
-          <h3 id="services-faq-title">{en ? 'Frequently asked questions' : 'Perguntas frequentes'}</h3>
+          <h3 id="services-faq-title" data-scroll-reveal="">{en ? 'Frequently asked questions' : 'Perguntas frequentes'}</h3>
           <div className="service-faq-list">
             {faqs.map(({ question, answer }) => (
-              <details key={question}>
+              <details key={question} data-scroll-reveal="">
                 <summary>{question}<ChevronDown size={19} aria-hidden="true"/></summary>
                 <div className="service-faq-answer">{answer}</div>
               </details>

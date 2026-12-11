@@ -14,7 +14,7 @@ export function ArchiveLab({ preview = false }: { preview?: boolean }) {
 
   return (
     <div className="archive-page">
-      <header className={preview ? 'archive-intro file-lab-intro' : 'archive-intro'}>
+      <header className={preview ? 'archive-intro file-lab-intro' : 'archive-intro'} data-scroll-reveal="">
         <div>
           <Heading>LAB &amp; Tools</Heading>
           <p>{en ? 'Design tools and creative resources from the studio workbench.' : 'Ferramentas de design e recursos criativos da bancada do estúdio.'}</p>
@@ -32,7 +32,7 @@ export function ArchiveLab({ preview = false }: { preview?: boolean }) {
       </header>
       <div className="tool-cards">
         {labTools.map(({ slug, name, Icon, pt, en: english }) => (
-          <a href={links.tool(slug)} key={slug}>
+          <a href={links.tool(slug)} key={slug} data-scroll-reveal="card">
             <div className="tool-art"><Icon size={58} strokeWidth={1.4} aria-hidden="true"/></div>
             <ToolHeading className="tool-name">{name}</ToolHeading>
             <p>{en ? english : pt}</p>

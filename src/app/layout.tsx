@@ -1,12 +1,14 @@
 import { useStudio, StudioPreferences } from '@/components/StudioPreferences'
 import './studio-hero.css'
 import './archive.css'
+import './scroll-reveal.css'
 import { PageMetadata } from './PageMetadata'
 import { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { SiteFooter } from '@/components/SiteFooter'
 import { TopNav } from '@/components/TopNav'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
+import { useScrollReveal } from '@/hooks/useScrollReveal'
 
 /** Rola até a âncora da URL (ou ao topo) a cada navegação. */
 function useHashScroll() {
@@ -138,6 +140,8 @@ function PageGradient() {
 
 function SiteLayout() {
   useHashScroll()
+  const content = useRef<HTMLElement>(null)
+  useScrollReveal(content)
   const { en } = useStudio()
 
   return (
@@ -151,7 +155,7 @@ function SiteLayout() {
         {en ? 'Skip to content' : 'Pular para o conteúdo'}
       </a>
       <TopNav />
-      <main id="conteudo" tabIndex={-1} className="outline-none">
+      <main ref={content} id="conteudo" tabIndex={-1} className="outline-none">
         <Outlet />
       </main>
       <SiteFooter />

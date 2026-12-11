@@ -23,14 +23,14 @@ export function StudioSocials({ socials }: { socials: SocialLink[] }) {
   return (
     <section id="redes" className="studio-section studio-socials" aria-labelledby="studio-socials-title">
       <div className="site-shell">
-        <h2 id="studio-socials-title">
+        <h2 id="studio-socials-title" data-scroll-reveal="">
           {en ? 'Follow Frufru Digital Studio on social media' : 'Siga a Frufru Digital Studio nas redes'}
         </h2>
         <ul className="social-cards" role="list">
           {socials.map(({ label, handle, url }) => {
             const icon = socialIcons.get(label)
             return (
-              <li key={url}>
+              <li key={url} data-scroll-reveal="card">
                 <a href={url} data-network={label.toLowerCase()} target="_blank" rel="noreferrer">
                   <span className="social-mark" aria-hidden="true">
                     {icon ? (

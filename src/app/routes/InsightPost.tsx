@@ -52,7 +52,7 @@ export function InsightPostPage() {
 
   return (
     <article className="archive-page">
-      <header className="article-column">
+      <header className="article-column" data-scroll-reveal="">
         <div className="flex flex-wrap items-center gap-3">
           <Badge tone={meta.accent}>{meta.category}</Badge>
           <span className="inline-flex items-center gap-1 text-sm font-semibold text-ink/85">
@@ -66,7 +66,7 @@ export function InsightPostPage() {
         </p>
       </header>
 
-      <div className="article-column mt-[var(--section-gap)] aspect-[21/9] overflow-hidden rounded-2xl border-[3px] border-ink shadow-brutal-lg">
+      <div data-scroll-reveal="card" className="article-column mt-[var(--section-gap)] aspect-[21/9] overflow-hidden rounded-2xl border-[3px] border-ink shadow-brutal-lg">
         <CoverArt cover={meta.cover} />
       </div>
 
@@ -88,7 +88,7 @@ export function InsightPostPage() {
           ))}
         </ul>
       </div>
-      <footer className="article-column mt-[var(--section-gap)]">
+      <footer className="article-column mt-[var(--section-gap)]" data-scroll-reveal="">
         <Link to="/explorar/blog" className={buttonClasses({ variant: 'cream', size: 'sm' })}>
           <ArrowLeft aria-hidden size={16} /> {en ? "Back to Blog" : "Voltar ao Blog"}
         </Link>

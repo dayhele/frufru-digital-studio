@@ -18,7 +18,15 @@ import { ArchiveLayout, ArchiveHome, LabIndex, LegacyToolLink, ToolPage, Newslet
 import { InsightsBlog } from './components/InsightsBlog'
 import { restoreLegacyUrl } from './lib/areas'
 
-if (!currentTool) restoreLegacyUrl()
+if (!currentTool) {
+  restoreLegacyUrl()
+  const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+  if (location.pathname === '/' && navigation?.type === 'reload') {
+    history.scrollRestoration = 'manual'
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+}
 const root = document.getElementById('root')
 if (!root) throw new Error('Elemento #root ausente em index.html')
 

@@ -1,0 +1,24 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal-state='pending']:not([data-scroll-reveal='hero'],:focus-within) {
+    opacity: 0;
+  }
+
+  [data-reveal-state='entered']:not([data-scroll-reveal='hero'],:focus-within) {
+    animation: scroll-enter .78s cubic-bezier(.22,.72,.27,1) var(--reveal-delay,0ms) backwards;
+  }
+
+  .studio-hero[data-reveal-state='pending']:not(:focus-within) :is(.hero-story > h1,.hero-story > p,.hero-actions,.service-strip,.paw-stage,.hero-scroll,.word-sticker,.paw-glint,.paw-lines),
+  .studio-hero[data-reveal-state='pending']:not(:focus-within)::before {
+    animation: none;
+    opacity: 0;
+  }
+
+  [data-scroll-reveal='card'] { --reveal-angle: -1.75deg; }
+  [data-scroll-reveal='card']:nth-child(even) { --reveal-angle: 1.75deg; }
+
+  @keyframes scroll-enter {
+    from { opacity: 0; translate: 0 26px; rotate: var(--reveal-angle,0deg); }
+    72% { opacity: 1; translate: 0 -3px; rotate: 0deg; }
+    to { opacity: 1; translate: 0 0; rotate: 0deg; }
+  }
+}

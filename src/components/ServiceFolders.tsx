@@ -129,7 +129,7 @@ export function ServiceFolders() {
   }
 
   return (
-    <div className="service-folders" ref={root}
+    <div className="service-folders" ref={root} data-scroll-reveal="card"
       onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true) }}
       onPointerLeave={() => setHovered(false)}
       onFocusCapture={event => setKeyboardFocused(event.target.matches(':focus-visible'))}

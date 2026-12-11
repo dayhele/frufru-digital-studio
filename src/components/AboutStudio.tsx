@@ -36,7 +36,7 @@ export function AboutStudio() {
     <section id="sobre" className="studio-section about-studio" aria-labelledby="about-title">
       <div className="site-shell">
         <div className="about-intro">
-          <div className="about-story">
+          <div className="about-story" data-scroll-reveal="">
             <h2 id="about-title">{en ? 'Hi, I’m' : 'Oi, eu sou a'} <em>Dayhele.</em></h2>
             <p>{en
               ? 'Frufru is my independent design studio. I work with visual identity, art direction and digital design. I like finding what gives a brand a personality of its own and bringing it to life.'
@@ -46,7 +46,7 @@ export function AboutStudio() {
               : 'Minha parte preferida é ver uma conversa virar rascunho e acompanhar o projeto ganhando forma junto com quem me trouxe a ideia.'}</p>
           </div>
 
-          <div className="about-board" aria-hidden="true">
+          <div className="about-board" aria-hidden="true" data-scroll-reveal="card">
             <div className="about-cutout about-pattern">
               <CoverArt cover={{ kind: 'generative', pattern: 'checker', background: 'cream', accent: 'pink', alt: '' }}/>
             </div>
@@ -64,15 +64,15 @@ export function AboutStudio() {
         </div>
 
         <div id="processo-criativo" className="about-principles">
-          <h3>{en ? 'What guides my work' : 'O que guia meu trabalho'}</h3>
-          <p className="about-process-intro">{en
+          <h3 data-scroll-reveal="">{en ? 'What guides my work' : 'O que guia meu trabalho'}</h3>
+          <p className="about-process-intro" data-scroll-reveal="">{en
             ? <>Every conversation helps us build <strong>something great together.</strong></>
             : <>Cada troca ajuda a gente a <strong>construir algo incrível juntos.</strong></>}</p>
           <ol className="about-steps" role="list">
             {steps.map(({ Icon, tone, pt, en: english }, index) => {
               const [title, description] = en ? english : pt
               return (
-                <li key={tone} data-tone={tone}>
+                <li key={tone} data-tone={tone} data-scroll-reveal="card">
                   <div className="about-step-header" aria-hidden="true">
                     <span>{String(index + 1).padStart(2, '0')}</span>
                     <Icon size={24}/>

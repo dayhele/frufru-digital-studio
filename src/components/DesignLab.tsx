@@ -41,7 +41,7 @@ export function MockupGallery() {
 
   return (
     <div id="lab-mockups" aria-labelledby="lab-mockups-title" role="region" className="scroll-mt-28">
-      <div className="flex flex-wrap items-end justify-between gap-[var(--text-gap)] border-b-[3px] border-ink pb-[var(--text-gap)]">
+      <div className="flex flex-wrap items-end justify-between gap-[var(--text-gap)] border-b-[3px] border-ink pb-[var(--text-gap)]" data-scroll-reveal="">
         <div>
           <h2 id="lab-mockups-title" className="font-display text-3xl text-ink sm:text-4xl">
             {(en ? "PSD gallery" : "Galeria de mockups PSD")}
@@ -76,7 +76,7 @@ export function MockupGallery() {
 
       <ul className="mt-[var(--section-gap)] grid gap-[var(--grid-gap)] sm:grid-cols-2 lg:grid-cols-3" aria-busy={mockups.status === 'loading'}>
         {visible.map((mockup) => (
-          <li key={mockup.id}>
+          <li key={mockup.id} data-scroll-reveal="card">
             <MockupCard mockup={mockup} />
           </li>
         ))}

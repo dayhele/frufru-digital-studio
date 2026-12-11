@@ -15,7 +15,7 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ as: Heading = 'h2', id, eyebrow, title, description, tone = 'pistachio', className }: SectionHeadingProps) {
   return (
-    <header className={cn('max-w-3xl', className)}>
+    <header className={cn('max-w-3xl', className)} data-scroll-reveal="">
       <Badge tone={tone} pixel>
         {eyebrow}
       </Badge>

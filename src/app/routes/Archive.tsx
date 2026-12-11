@@ -45,12 +45,12 @@ export function ArchiveLayout() {
 }
 
 function Intro({ title, children }: { title: string; children: ReactNode }) {
-  return <header className="archive-intro"><h1>{title}</h1><p>{children}</p></header>
+  return <header className="archive-intro" data-scroll-reveal=""><h1>{title}</h1><p>{children}</p></header>
 }
 
 function EditionCard({ edition }: { edition: NewsletterEdition }) {
   const { en } = useStudio()
-  return <li><a href={edition.url}><time dateTime={edition.date}>{formatDate(edition.date,en)}</time>
+  return <li data-scroll-reveal=""><a href={edition.url}><time dateTime={edition.date}>{formatDate(edition.date,en)}</time>
     <strong lang={edition.language}>{edition.title}</strong><ArrowRight size={16}/></a></li>
 }
 
@@ -65,12 +65,12 @@ export function NewsletterPage() {
     </Intro></div>
     <div id="assinar" className="newsletter-actions">
       <LeadForm kind="newsletter"/>
-      <Link className="file-action editions-action" to="#edicoes" aria-controls="edicoes" aria-expanded={showEditions}>
+      <Link className="file-action editions-action" to="#edicoes" aria-controls="edicoes" aria-expanded={showEditions} data-scroll-reveal="">
         {en ? 'Browse past editions' : 'Confira as edições anteriores'} <ArrowRight size={16} aria-hidden="true"/>
       </Link>
     </div></div>
     <section id="edicoes" className="edition-archive" aria-labelledby="edicoes-title" hidden={!showEditions}>
-    <h2 id="edicoes-title">{en ? 'Previous editions' : 'Edições anteriores'}</h2>
+    <h2 id="edicoes-title" data-scroll-reveal="">{en ? 'Previous editions' : 'Edições anteriores'}</h2>
     {editions.status === 'loading' ? <p role="status">{en ? 'Loading editions…' : 'Carregando edições…'}</p>
       : editions.status === 'error' ? <p role="alert">{en ? 'Could not load the archive.' : 'Não foi possível carregar o arquivo.'}</p>
       : editions.data.length ? <ul>{editions.data.map(edition => <EditionCard key={edition.url} edition={edition}/>)}</ul>
