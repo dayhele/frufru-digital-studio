@@ -67,7 +67,7 @@ export function HeroSection() {
   return <section id="inicio" aria-labelledby="hero-title" className="studio-hero" lang={en ? 'en' : 'pt-BR'} data-scroll-reveal="hero">
     <div className="site-shell studio-hero-inner">
       <div className="hero-story">
-        <h1 id="hero-title">{en ? 'Make your' : 'Deixe sua'}<br/>{en ? 'mark:' : 'marca:'}<br/><WordSticker en={en}/></h1>
+        <h1 id="hero-title">{en ? 'Make your' : 'Deixe sua'}<br/>{en ? 'brand:' : 'marca:'}<br/><WordSticker en={en}/></h1>
         <p>
           {en ? 'Visual identity, art direction and' : 'Identidade visual, direção de arte'}
           <br/>

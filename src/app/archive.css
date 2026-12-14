@@ -368,6 +368,7 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
   --social-fade-in: min(8.5rem,33%);
   position: relative;
   isolation: isolate;
+  padding-block: clamp(3.5rem,7vw,6.5rem);
   background-image: linear-gradient(to bottom,var(--page-surface) 1rem,transparent var(--social-fade-in) max(calc(100% - 5rem),78%),var(--page-surface));
 }
 .studio-socials::before {
