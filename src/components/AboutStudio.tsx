@@ -63,6 +63,37 @@ export function AboutStudio() {
           </div>
         </div>
 
+        <section className="about-frufru" aria-labelledby="frufru-title" data-scroll-reveal="card"
+          onPointerMove={({ currentTarget, pointerType, clientX, clientY }) => {
+            if (pointerType !== 'mouse') return
+            const { left, top, width, height } = currentTarget.getBoundingClientRect()
+            const x = (clientX - left) / width - 0.5
+            const y = (clientY - top) / height - 0.5
+            currentTarget.style.setProperty('--stamp-tilt-x', `${-y * 40}deg`)
+            currentTarget.style.setProperty('--stamp-tilt-y', `${x * 44}deg`)
+            currentTarget.style.setProperty('--stamp-roll', `${x * 28}deg`)
+          }}
+          onPointerLeave={({ currentTarget }) => {
+            currentTarget.style.removeProperty('--stamp-tilt-x')
+            currentTarget.style.removeProperty('--stamp-tilt-y')
+            currentTarget.style.removeProperty('--stamp-roll')
+          }}>
+          <div className="about-frufru-paper">
+            <div>
+              <h3 id="frufru-title">{en ? 'What is' : 'O que é'} <em>frufru?</em></h3>
+              <p>{en
+                ? 'In Brazilian Portuguese, frufru is a little flourish that adds charm. In the studio, it might be an unexpected colour, a texture or a playful stroke. It’s a deliberate detail that makes a brand feel more like you.'
+                : 'Frufru é aquele enfeite a mais que dá graça às coisas. No estúdio, ele pode aparecer numa cor inesperada, numa textura ou num traço brincalhão. É um detalhe escolhido com intenção, que faz a marca ter mais a sua cara.'}</p>
+            </div>
+            <div className="about-frufru-stamp-area">
+              <div className="about-frufru-stamp">
+                <span className="about-frufru-flag" aria-hidden="true"><i/></span>
+                <span>{en ? 'Made in' : 'Feito no'} <strong>{en ? 'Brazil' : 'Brasil'}</strong></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <div id="processo-criativo" className="about-principles">
           <h3 data-scroll-reveal="">{en ? 'What guides my work' : 'O que guia meu trabalho'}</h3>
           <p className="about-process-intro" data-scroll-reveal="">{en

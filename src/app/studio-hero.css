@@ -235,7 +235,7 @@
 :is(.explore-toggle,.hero-actions a):active { transform: translate(3px,4px); box-shadow: 0 0 var(--chocolate); }
 .service-strip { display: inline-flex; align-items: center; gap: .65rem; margin-top: var(--section-gap); padding: .45rem .8rem; color: var(--chocolate); background: var(--paper); border: 1px solid var(--chocolate); border-radius: 2rem; font-size: clamp(.57rem,.78vw,.7rem); font-weight: 700; line-height: 1.2; letter-spacing: .065em; text-transform: uppercase; }
 .service-strip i {
-  --status-green: #58bf73;
+  --status-green: var(--color-green);
   width: .72rem;
   height: .72rem;
   flex-shrink: 0;

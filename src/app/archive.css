@@ -67,6 +67,93 @@ html:has(.studio[data-theme=dark]) { background-color: #000; scrollbar-color: va
 .about-polaroid-art img { width: 82%; height: auto; }
 .about-wordmark { width: 69%; height: auto; margin: 5% auto 1%; }
 .about-spark { position: absolute; top: 12%; right: 10%; display: grid; place-items: center; width: 17%; aspect-ratio: 1; border: 2px solid var(--chocolate); border-radius: 50%; background: var(--apricot); color: var(--chocolate); box-shadow: 2px 3px var(--chocolate); font-size: clamp(1.6rem,4vw,3rem); line-height: 1; rotate: 10deg; }
+.about-frufru {
+  position: relative;
+  isolation: isolate;
+  max-width: 50rem;
+  margin: var(--column-gap) auto 0;
+  padding: .9rem;
+}
+.about-frufru::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--blush);
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - 1rem) calc(100% - 1rem) no-repeat,
+    radial-gradient(circle at 50% 100%,#000 .48rem,transparent .52rem) left top / 1rem .5rem repeat-x,
+    radial-gradient(circle at 50% 0,#000 .48rem,transparent .52rem) left bottom / 1rem .5rem repeat-x,
+    radial-gradient(circle at 100% 50%,#000 .48rem,transparent .52rem) left top / .5rem 1rem repeat-y,
+    radial-gradient(circle at 0 50%,#000 .48rem,transparent .52rem) right top / .5rem 1rem repeat-y;
+}
+.about-frufru-paper {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: var(--section-gap) var(--column-gap);
+  padding: clamp(1.2rem,3vw,2.2rem);
+  border: 2px solid var(--chocolate);
+  border-radius: .65rem;
+  background: var(--paper);
+  color: var(--chocolate);
+}
+.about-frufru h3 { font: 400 clamp(1.9rem,4vw,3.15rem)/1.05 var(--font-display); letter-spacing: -.035em; }
+.about-frufru h3 em { font-family: var(--font-accent); font-size: 1.17em; white-space: nowrap; }
+.about-frufru p { max-width: 53ch; margin-top: var(--text-gap); line-height: 1.55; }
+.about-frufru-stamp-area { width: clamp(6.25rem,14vw,8rem); }
+.about-frufru-stamp {
+  --stamp-ink: color-mix(in srgb,var(--color-green) 50%,var(--chocolate));
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .3rem;
+  aspect-ratio: 1;
+  pointer-events: none;
+  border: 2px solid var(--stamp-ink);
+  border-radius: 50%;
+  outline: 1px dashed var(--stamp-ink);
+  outline-offset: -.45rem;
+  background: color-mix(in srgb,var(--lime) 18%,var(--paper));
+  color: var(--stamp-ink);
+  rotate: 9deg;
+  text-align: center;
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: .075em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.about-frufru-flag {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.45rem;
+  aspect-ratio: 1.55;
+  border-radius: .14rem;
+  background: var(--stamp-ink);
+}
+.about-frufru-flag::before {
+  content: '';
+  position: absolute;
+  inset: 14%;
+  background: var(--lime);
+  clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%);
+}
+.about-frufru-flag i {
+  z-index: 1;
+  width: .72rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(20deg,transparent 44%,var(--paper) 44% 58%,transparent 58%),var(--sky);
+}
+.about-frufru-stamp strong { display: block; margin-top: .13em; font: 400 clamp(1.25rem,3.3vw,1.8rem)/1 var(--font-display); letter-spacing: -.025em; text-transform: none; }
+@media(prefers-reduced-motion:no-preference) {
+  .about-frufru-stamp {
+    transform: perspective(360px) rotateZ(var(--stamp-roll,0deg)) rotateX(var(--stamp-tilt-x,0deg)) rotateY(var(--stamp-tilt-y,0deg));
+    transition: transform .24s ease-out;
+  }
+}
 .about-principles { margin-top: var(--column-gap); }
 .about-principles h3 { font: 400 clamp(1.8rem,3.9vw,3.15rem)/1.05 var(--font-display); letter-spacing: -.035em; }
 .about-process-intro { max-width: 57ch; margin-block-start: var(--text-gap); font-size: clamp(1rem,1.7vw,1.15rem); line-height: 1.55; }
@@ -486,6 +573,8 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
   .social-arrow { position: static; }
 }
 @media(max-width:30rem) {
+  .about-frufru-paper { grid-template-columns: minmax(0,1fr); }
+  .about-frufru-stamp-area { justify-self: center; }
   .about-steps { grid-template-columns: minmax(0,1fr); }
 }
 @media(prefers-reduced-motion:reduce) { .archive-page,.service-panel[data-active=true] { animation:none; } .folder-tab:hover { translate:none; } }
