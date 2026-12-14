@@ -69,9 +69,9 @@ export function HeroSection() {
       <div className="hero-story">
         <h1 id="hero-title">{en ? 'Make your' : 'Deixe sua'}<br/>{en ? 'mark:' : 'marca:'}<br/><WordSticker en={en}/></h1>
         <p>
-          {en ? 'Visual identity, art direction' : 'Identidade visual, direção de arte'}
+          {en ? 'Visual identity, art direction and' : 'Identidade visual, direção de arte'}
           <br/>
-          {en ? 'and digital design with a lot of' : 'e design digital com muito'}
+          {en ? 'digital design with a lot of' : 'e design digital com muito'}
           {' '}<strong className="hero-frufru">frufru</strong>.
         </p>
         <div className="hero-actions">
