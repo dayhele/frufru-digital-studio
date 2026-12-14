@@ -226,6 +226,7 @@
 .word-sticker i { display: inline-block; height: .66em; width: 2px; background: var(--sticker-ink); margin-left: .06em; animation: typing-caret 1.05s step-end infinite; }
 @keyframes typing-caret { 50% { opacity: 0; } }
 .hero-story > p { max-width: 44ch; font-size: clamp(1rem,1.45vw,1.24rem); line-height: 1.5; margin-block: var(--text-gap) var(--section-gap); }
+.hero-frufru { font-weight: 750; text-decoration: underline .12em var(--blush); text-underline-offset: .18em; white-space: nowrap; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
 .hero-actions a { display: inline-flex; align-items: center; justify-content: center; gap: .8rem; min-height: 3rem; padding: .6rem 1.15rem; border: 2px solid var(--chocolate); border-radius: .7rem; background: var(--paper); color: var(--chocolate); box-shadow: 3px 4px var(--chocolate); font-weight: 720; transition: transform .15s,box-shadow .15s; }
 .hero-actions svg { width: 1.08rem; }

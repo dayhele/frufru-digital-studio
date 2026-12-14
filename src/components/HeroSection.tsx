@@ -68,9 +68,12 @@ export function HeroSection() {
     <div className="site-shell studio-hero-inner">
       <div className="hero-story">
         <h1 id="hero-title">{en ? 'Make your' : 'Deixe sua'}<br/>{en ? 'mark:' : 'marca:'}<br/><WordSticker en={en}/></h1>
-        <p>{en
-          ? 'Your idea deserves to come to life. Let’s shape it with design, creativity and care in every detail.'
-          : 'Sua ideia merece sair do papel. Vamos dar forma a ela com design, criatividade e atenção aos detalhes.'}</p>
+        <p>
+          {en ? 'Visual identity, art direction' : 'Identidade visual, direção de arte'}
+          <br/>
+          {en ? 'and digital design with a lot of' : 'e design digital com muito'}
+          {' '}<strong className="hero-frufru">frufru</strong>.
+        </p>
         <div className="hero-actions">
           <a href="#projetos">{en ? 'View projects' : 'Ver projetos'} <ArrowRight /></a>
           <a href="#contato">{en ? 'Let’s talk' : 'Vamos conversar'} <ArrowRight /></a>
