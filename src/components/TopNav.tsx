@@ -112,10 +112,23 @@ function ExploreMenu({ expanded, item, buttonRef, onToggle, onClose }: {
   const { en } = useStudio()
   const orbitId = useId()
   const label = en ? 'Explore' : 'Explorar'
+  const mobile = useSyncExternalStore(subscribeToMobileHeader, isMobileHeader)
+  const reduced = usePrefersReducedMotion()
+  const [cue, setCue] = useState<'waiting' | 'glint' | 'seen'>('waiting')
+
+  useEffect(() => {
+    if (!mobile || reduced || cue !== 'waiting') return
+    function showCue() {
+      if (window.scrollY >= 96) setCue('glint')
+    }
+    window.addEventListener('scroll', showCue, { passive: true })
+    return () => window.removeEventListener('scroll', showCue)
+  }, [mobile, reduced, cue])
+
   return (<div className="explore-wrap">
           <button ref={buttonRef} type="button" className="explore-toggle" aria-expanded={expanded} aria-controls="explore-panel"
-            aria-label={label} onClick={onToggle}>
-            <b aria-hidden="true">✦</b><strong>{label}</strong>
+            aria-label={label} onClick={() => { setCue('seen'); onToggle() }}>
+            <b aria-hidden="true" data-glint={cue === 'glint'} onAnimationEnd={() => setCue('seen')}>✦</b><strong>{label}</strong>
             <svg className="explore-orbit" viewBox="0 0 72 72" aria-hidden="true">
               <defs><path id={orbitId} d="M 12 36 a 24 24 0 1 1 48 0 a 24 24 0 1 1 -48 0"/></defs>
               <text><textPath href={'#' + orbitId} startOffset="50%" textAnchor="middle" textLength={147} lengthAdjust="spacing">
