@@ -157,7 +157,11 @@ export function StudioServices() {
             {faqs.map(({ question, answer }) => (
               <details key={question} data-scroll-reveal="">
                 <summary>{question}<ChevronDown size={19} aria-hidden="true"/></summary>
-                <div className="service-faq-answer">{answer}</div>
+                <div className="service-faq-answer">
+                  <div className="service-faq-clip">
+                    <div className="service-faq-copy">{answer}</div>
+                  </div>
+                </div>
               </details>
             ))}
           </div>
