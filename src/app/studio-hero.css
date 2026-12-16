@@ -102,6 +102,7 @@
 .nav-pill a > span { position: relative; display: inline-block; }
 .nav-pill a > span::after { content: ''; position: absolute; top: calc(50% + .6rem); inset-inline: 2px; height: 3px; border-radius: 4px; background: var(--blush); transform: scaleX(0); transition: transform .2s; }
 .nav-pill a:is(:hover,[aria-current]) > span::after { transform: scaleX(1); }
+.nav-explore-link { display: flex; align-items: center; gap: .4em; }
 .compact-nav { display: none; width: 2.8rem; height: 2.8rem; place-items: center; }
 .compact-nav-icon { display: grid; place-items: center; }
 .compact-nav-icon > span {
