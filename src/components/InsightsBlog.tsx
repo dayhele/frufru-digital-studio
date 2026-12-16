@@ -6,7 +6,7 @@ import { getInsightPosts } from '@/lib/cms/client'
 import type { InsightPost } from '@/lib/cms/types'
 import { useCms } from '@/lib/cms/useCms'
 import { cn } from '@/lib/cn'
-import { formatDate } from '@/lib/format'
+import { formatDate, formatInsightCategory } from '@/lib/format'
 import { surfaceClass } from '@/lib/palette'
 import { Badge } from './ui/Badge'
 import { CoverArt } from './ui/CoverArt'
@@ -28,7 +28,7 @@ export function InsightsBlog() {
   const results = useRef<HTMLDivElement>(null)
   const terms = normalizeSearch(query.trim()).split(/\s+/).filter(Boolean)
   const matches = posts.status === 'ready' ? posts.data.filter((post) => {
-    const searchable = normalizeSearch([post.title, post.excerpt, post.category, ...post.tags].join(' '))
+    const searchable = normalizeSearch([post.title, post.excerpt, post.category, formatInsightCategory(post.category, en), ...post.tags].join(' '))
     return terms.every((term) => searchable.includes(term))
   }) : []
   const featured = matches.find((post) => post.featured)
@@ -139,7 +139,7 @@ function PostCard({ post, large = false }: { post: InsightPost; large?: boolean 
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-3 bg-cream p-[var(--card-space)]">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge tone={post.accent}>{post.category}</Badge>
+          <Badge tone={post.accent}>{formatInsightCategory(post.category, en)}</Badge>
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink/85">
             <Clock aria-hidden size={12} /> {post.readingMinutes} min · <time dateTime={post.publishedAt}>{formatDate(post.publishedAt,en)}</time>
           </span>

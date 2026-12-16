@@ -11,13 +11,18 @@ import { palette, surfaceClass } from '@/lib/palette'
 
 const BoxViewer = lazy(() => import('./BoxViewer'))
 
-const SWATCHES: Array<{ token: PaletteToken; label: string }> = [
-  { token: 'cream', label: 'Creme' },
-  { token: 'pink', label: 'Rosa' },
-  { token: 'pistachio', label: 'Pistache' },
-  { token: 'butter', label: 'Manteiga' },
-  { token: 'cloud', label: 'Azul nuvem' },
+const SWATCHES: Array<{ token: PaletteToken; label: string; en: string }> = [
+  { token: 'cream', label: 'Creme', en: 'Vanilla Cream' },
+  { token: 'pink', label: 'Rosa', en: 'Pastel Pink' },
+  { token: 'pistachio', label: 'Pistache', en: 'Retro Pistachio' },
+  { token: 'butter', label: 'Manteiga', en: 'Soft Butter' },
+  { token: 'cloud', label: 'Azul nuvem', en: 'Cloud Blue' },
 ]
+
+const englishTemplates = {
+  'tuck-end': { name: 'Tuck-end carton', description: 'A straight tuck-end carton with top and bottom flaps. A classic choice for cosmetics and sweets.' },
+  sleeve: { name: 'Sleeve', description: 'An open-ended sleeve for trays, bars and tubs.' },
+}
 
 const DIMENSIONS: Array<{ key: keyof BoxDimensions; label: string }> = [
   { key: 'width', label: 'Largura' },
@@ -45,8 +50,8 @@ function hasWebgl(): boolean {
   return webglSupport
 }
 
-function formatMm(value: number): string {
-  return value.toLocaleString('pt-BR', { maximumFractionDigits: 1 })
+function formatMm(value: number, en: boolean): string {
+  return value.toLocaleString(en ? 'en' : 'pt-BR', { maximumFractionDigits: 1 })
 }
 
 function ViewerFallback() {
@@ -145,7 +150,7 @@ function DielinePreview({ dieline, bleed, title }: { dieline: Dieline; bleed: nu
         ))}
       </g>
       <text x={dieline.margin} y={dieline.height - 4} fill={palette.ink} fontSize={3.5} fontWeight={600}>
-        {formatMm(dieline.flatWidth)} × {formatMm(dieline.flatHeight)} mm · {(en ? "unfolded piece" : "peça aberta")}
+        {formatMm(dieline.flatWidth, en)} × {formatMm(dieline.flatHeight, en)} mm · {(en ? "unfolded size" : "peça aberta")}
       </text>
     </svg>
   )
@@ -184,8 +189,8 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
   }, [template, customDims])
 
   const dieline = useMemo(
-    () => (template && dims ? buildDieline(template.structure, dims, template.bleed) : null),
-    [template, dims],
+    () => (template && dims ? buildDieline(template.structure, dims, template.bleed, en) : null),
+    [template, dims, en],
   )
 
   if (!template || !dims || !dieline) {
@@ -195,6 +200,8 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
       </div>
     )
   }
+
+  const templateName = en ? englishTemplates[template.structure].name : template.name
 
   const selectTemplate = (id: string) => {
     setTemplateId(id)
@@ -210,12 +217,12 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
   const download = () => {
     setDownloadError(null)
     try {
-      const svg = dielineToSvg(dieline, { name: template.name, dims, bleed: template.bleed })
+      const svg = dielineToSvg(dieline, { name: templateName, dims, bleed: template.bleed, en })
       const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }))
       const link = document.createElement('a')
       try {
         link.href = url
-        link.download = dielineFileName(template.name, dims)
+        link.download = dielineFileName(templateName, dims)
         link.rel = 'noopener'
         link.style.display = 'none'
         document.body.appendChild(link)
@@ -230,7 +237,7 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
     }
   }
 
-  const sizeText = `${formatMm(dims.width)} × ${formatMm(dims.height)} × ${formatMm(dims.depth)} mm`
+  const sizeText = `${formatMm(dims.width, en)} × ${formatMm(dims.height, en)} × ${formatMm(dims.depth, en)} mm`
   const foldId = `${uid}-fold`
 
   return (
@@ -285,8 +292,8 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
                       selected ? 'bg-pink' : 'bg-cream',
                     )}
                   >
-                    <span className="block font-display text-lg leading-tight">{en ? (item.structure === 'sleeve' ? 'Sleeve' : 'Tuck-end carton') : item.name}</span>
-                    <span className="mt-1 block text-sm font-medium leading-snug">{en ? (item.structure === 'sleeve' ? 'An open-ended wrap for trays and bars.' : 'A folding carton with tuck closures at both ends.') : item.description}</span>
+                    <span className="block font-display text-lg leading-tight">{en ? englishTemplates[item.structure].name : item.name}</span>
+                    <span className="mt-1 block text-sm font-medium leading-snug">{en ? englishTemplates[item.structure].description : item.description}</span>
                   </button>
                 )
               })}
@@ -308,7 +315,7 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
                         {en ? { width: "Width", height: "Height", depth: "Depth" }[key] : label}
                       </label>
                       <output htmlFor={id} className="text-sm font-bold tabular-nums text-ink">
-                        {formatMm(dims[key])} mm
+                        {formatMm(dims[key], en)} mm
                       </output>
                     </div>
                     <input
@@ -318,13 +325,13 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
                       max={range.max}
                       step={range.step}
                       value={dims[key]}
-                      aria-valuetext={`${formatMm(dims[key])} ${en ? "millimetres" : "milímetros"}`}
+                      aria-valuetext={`${formatMm(dims[key], en)} ${en ? "millimetres" : "milímetros"}`}
                       onChange={(event) => setDimension(key, event.target.valueAsNumber)}
                       className={rangeClasses}
                     />
                     <div className="flex justify-between text-xs font-medium text-ink" aria-hidden="true">
-                      <span>{formatMm(range.min)}</span>
-                      <span>{formatMm(range.max)}</span>
+                      <span>{formatMm(range.min, en)}</span>
+                      <span>{formatMm(range.max, en)}</span>
                     </div>
                   </div>
                 )
@@ -357,7 +364,7 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
                 {(en ? "Unfold" : "Planificar")}
               </Button>
               <Button size="sm" variant="pistachio" aria-pressed={fold === 100} onClick={() => setFold(100)}>
-                {(en ? "Fold up" : "Montar")}
+                {(en ? "Fold" : "Montar")}
               </Button>
             </div>
           </div>
@@ -374,8 +381,8 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
                     key={swatch.token}
                     type="button"
                     aria-pressed={selected}
-                    aria-label={en ? swatch.token : swatch.label}
-                    title={en ? swatch.token : swatch.label}
+                    aria-label={en ? swatch.en : swatch.label}
+                    title={en ? swatch.en : swatch.label}
                     onClick={() => setColor(swatch.token)}
                     className={cn(
                       'h-11 w-11 rounded-full border-[3px] border-ink',
@@ -397,13 +404,13 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
             <DielinePreview
               dieline={dieline}
               bleed={template.bleed}
-              title={en ? `Unfolded dieline, ${sizeText}` : `Faca planificada de ${template.name}, ${sizeText}`}
+              title={en ? `Unfolded dieline for ${templateName}, ${sizeText}` : `Faca planificada de ${templateName}, ${sizeText}`}
             />
           </div>
 
           <div className="flex flex-col gap-4">
             <div>
-              <h3 className="font-display text-2xl leading-tight text-ink">{(en ? "Dieline ·" : "Faca ·")} {template.name}</h3>
+              <h3 className="font-display text-2xl leading-tight text-ink">{(en ? "Dieline ·" : "Faca ·")} {templateName}</h3>
               <p className="mt-1 text-sm font-medium text-ink">{sizeText} {(en ? "(W × H × D)" : "(L × A × P)")}</p>
             </div>
 
@@ -418,18 +425,18 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
               </li>
               <li className="flex items-center gap-3">
                 <span className="h-3 w-9 rounded-sm border-2 border-ink bg-pink" aria-hidden="true" />
-                {(en ? "bleed " : "sangria ")}{formatMm(template.bleed)} mm
+                {(en ? "bleed " : "sangria ")}{formatMm(template.bleed, en)} mm
               </li>
               <li className="flex items-center gap-3">
                 <span className="w-9 border-t-2 border-dotted border-ink" aria-hidden="true" />
-                {(en ? "panel safety margin " : "segurança por painel ")}{formatMm(dieline.safety)} mm
+                {(en ? "panel safety margin " : "segurança por painel ")}{formatMm(dieline.safety, en)} mm
               </li>
             </ul>
 
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm text-ink">
               <dt className="font-bold">{(en ? "Unfolded size" : "Tamanho aberto")}</dt>
               <dd className="font-medium tabular-nums">
-                {formatMm(dieline.flatWidth)} × {formatMm(dieline.flatHeight)} mm
+                {formatMm(dieline.flatWidth, en)} × {formatMm(dieline.flatHeight, en)} mm
               </dd>
               <dt className="font-bold">Material</dt>
               <dd className="font-medium">{en ? template.material.replace('Papel-cartão', 'Paperboard') : template.material}</dd>
@@ -442,7 +449,7 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
               </Button>
               {downloadError && <p role="alert" className="mt-3 text-sm font-bold text-ink">{downloadError}</p>}
               <p className="mt-3 text-sm font-medium text-ink/80">
-                {en ? "Print the SVG at 100% for actual size. Thickness is not compensated. Confirm stock, clearances, adhesive, CMYK and artwork with your printer." : "SVG vetorial em milímetros, escala 1:1 ao imprimir a 100%, sem ajustar à página. Estudo sem compensação de espessura: valide material, folgas, cola, CMYK e arte-final com a gráfica. Guias de segurança por painel não substituem essa conferência."}
+                {en ? "Print the SVG at 100% scale without fitting it to the page. The dieline does not account for material thickness. Check stock, clearances, adhesive, CMYK and final artwork with your printer. Panel safety guides do not replace those checks." : "SVG vetorial em milímetros, escala 1:1 ao imprimir a 100%, sem ajustar à página. Estudo sem compensação de espessura: valide material, folgas, cola, CMYK e arte-final com a gráfica. Guias de segurança por painel não substituem essa conferência."}
               </p>
             </div>
           </div>

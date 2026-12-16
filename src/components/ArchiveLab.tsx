@@ -31,10 +31,10 @@ export function ArchiveLab({ preview = false }: { preview?: boolean }) {
         )}
       </header>
       <div className="tool-cards">
-        {labTools.map(({ slug, name, Icon, pt, en: english }) => (
+        {labTools.map(({ slug, name, englishName, Icon, pt, en: english }) => (
           <a href={links.tool(slug)} key={slug} data-scroll-reveal="card">
             <div className="tool-art"><Icon size={58} strokeWidth={1.4} aria-hidden="true"/></div>
-            <ToolHeading className="tool-name">{name}</ToolHeading>
+            <ToolHeading className="tool-name">{en ? englishName : name}</ToolHeading>
             <p>{en ? english : pt}</p>
             <span>{en ? 'Open' : 'Abrir'} <ArrowRight size={16} aria-hidden="true"/></span>
           </a>

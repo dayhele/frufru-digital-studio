@@ -82,7 +82,7 @@ export function PortfolioBento() {
           <SectionHeading
             id="work-title"
             className="projects-intro"
-            title={en ? "Brands with a voice" : "Marcas que não pedem licença"}
+            title={en ? "Brands that don’t ask permission" : "Marcas que não pedem licença"}
           />
         </div>
 
@@ -101,7 +101,7 @@ export function PortfolioBento() {
         </div>
         {group === 'study' && (
           <p className="mt-[var(--text-gap)] max-w-prose">
-            {en ? 'Independent studies and fictional briefs for exploring design ideas.' : 'Estudos autorais e briefings fictícios para experimentar ideias de design.'}
+            {en ? 'Self-initiated studies and fictional briefs to explore design ideas.' : 'Estudos autorais e briefings fictícios para experimentar ideias de design.'}
           </p>
         )}
         {groupProjects.length > 0 && (
@@ -137,7 +137,7 @@ export function PortfolioBento() {
 
         {projects.status === 'error' ? (
           <p role="alert" className="mt-[var(--section-gap)] font-bold">
-            {(en ? "Projects could not load. Please reload the page." : "Não deu para carregar os trabalhos agora. Tente recarregar a página.")}
+            {(en ? "Couldn’t load the projects. Please reload the page." : "Não deu para carregar os trabalhos agora. Tente recarregar a página.")}
           </p>
         ) : null}
 
@@ -149,7 +149,7 @@ export function PortfolioBento() {
           </p>
         )}
         {projects.status === 'ready' && visible.length > 0 ? (
-          <ul ref={caseList} id="project-cases" tabIndex={-1} aria-label={en ? 'Project cases' : 'Cases de projetos'}
+          <ul ref={caseList} id="project-cases" tabIndex={-1} aria-label={en ? 'Project case studies' : 'Cases de projetos'}
             className="mt-[var(--section-gap)] grid grid-flow-row-dense auto-rows-[15rem] gap-[var(--grid-gap)] sm:grid-cols-2 lg:grid-cols-4">
             {cases.map((project) => (
               <li key={project.id} className={bentoCell[filter === 'todos' ? project.bentoSize : 'standard']} data-scroll-reveal="card">
@@ -175,7 +175,7 @@ export function PortfolioBento() {
           <div className="projects-next-card" data-scroll-reveal="card">
             <h3 className="projects-next-title">
               <span>{en ? 'Your brand could be' : 'A sua marca pode ser'}</span>{' '}
-              <em>{en ? 'our next case.' : 'o próximo case.'}</em>
+              <em>{en ? 'our next case study.' : 'o próximo case.'}</em>
             </h3>
             <a href="#contato" className="file-action">
               {en ? 'Discuss my project' : 'Contar meu projeto'} <ArrowUpRight size={17} aria-hidden="true"/>
@@ -224,6 +224,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
               onClick={onOpen}
               className="text-left after:absolute after:inset-0 after:content-['']"
               aria-haspopup="dialog"
+              lang="pt-BR"
             >
               {project.title}
             </button>
@@ -250,7 +251,7 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
       <p className="border-b-2 border-ink bg-butter px-5 py-3 text-sm font-bold">
         {project.origin === 'client'
           ? (en ? 'Client project' : 'Projeto para cliente')
-          : (en ? 'Concept project in Portuguese · illustrative client, metrics and testimonial.' : 'Case demonstrativo · cliente, métricas e depoimento fictícios.')}
+          : (en ? 'Concept project in Portuguese · fictional client, metrics and testimonial.' : 'Case demonstrativo · cliente, métricas e depoimento fictícios.')}
       </p>
       <header
         className={cn(
@@ -259,7 +260,7 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
         )}
       >
         <p className="font-label text-xs text-ink">
-          CASE · {project.client.toUpperCase()} · {project.year}
+          {en ? 'CASE STUDY' : 'CASE'} · <span lang="pt-BR">{project.client.toUpperCase()}</span> · {project.year}
         </p>
         <Button size="sm" variant="cream" onClick={onClose} aria-label={(en ? "Close case study" : "Fechar case")}>
           <X aria-hidden size={16} />
@@ -273,10 +274,10 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
 
         <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <h2 id="case-title" className="font-display text-4xl leading-tight text-ink sm:text-5xl">
+            <h2 id="case-title" lang="pt-BR" className="font-display text-4xl leading-tight text-ink sm:text-5xl">
               {project.title}
             </h2>
-            <p className="mt-3 font-accent text-xl text-ink">{project.summary}</p>
+            <p lang="pt-BR" className="mt-3 font-accent text-xl text-ink">{project.summary}</p>
 
             <h3 className="mt-8 font-label text-xs text-ink">{(en ? "THE CHALLENGE" : "O DESAFIO")}</h3>
             <p lang="pt-BR" className="mt-2 leading-relaxed text-ink">{project.challenge}</p>
@@ -284,7 +285,7 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
             <p lang="pt-BR" className="mt-2 leading-relaxed text-ink">{project.solution}</p>
 
             {project.testimonial ? (
-              <figure className="mt-8 rounded-2xl border-[3px] border-ink bg-butter p-5 shadow-brutal">
+              <figure lang="pt-BR" className="mt-8 rounded-2xl border-[3px] border-ink bg-butter p-5 shadow-brutal">
                 <Quote aria-hidden size={22} />
                 <blockquote className="mt-2 font-accent text-xl leading-snug text-ink">
                   {project.testimonial.quote}
@@ -297,7 +298,7 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
           </div>
 
           <aside className="space-y-6">
-            <dl className="grid grid-cols-2 gap-3">
+            <dl lang="pt-BR" className="grid grid-cols-2 gap-3">
               {project.metrics.map((m) => (
                 <div key={m.label} className="rounded-xl border-[3px] border-ink bg-cloud p-3 shadow-brutal-sm">
                   <dt className="text-xs font-bold text-ink/85">{m.label}</dt>
@@ -308,7 +309,7 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
 
             <div>
               <h3 className="font-label text-xs text-ink">{(en ? "DELIVERABLES" : "ENTREGAS")}</h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
+              <ul lang="pt-BR" className="mt-3 flex flex-wrap gap-2">
                 {project.deliverables.map((d) => (
                   <li key={d}>
                     <Badge tone="pistachio">{d}</Badge>
@@ -328,7 +329,7 @@ function CaseStudy({ project, onClose }: { project: Project; onClose: () => void
                       style={{ backgroundColor: swatch.hex }}
                     />
                     <span className="text-sm">
-                      <span className="block font-bold">{swatch.name}</span>
+                    <span lang="pt-BR" className="block font-bold">{swatch.name}</span>
                       <span className="font-mono text-xs">{swatch.hex}</span>
                     </span>
                   </li>

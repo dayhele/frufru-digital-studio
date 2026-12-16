@@ -97,6 +97,7 @@ export type MockupDownload =
   | { status: 'coming-soon' }
 
 export interface PsdMockup extends CmsDocument {
+  en?: { title: string; description: string; license: string; coverAlt: string }
   title: string
   category: MockupCategory
   description: string

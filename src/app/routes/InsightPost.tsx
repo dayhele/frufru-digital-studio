@@ -9,7 +9,7 @@ import { CoverArt } from '@/components/ui/CoverArt'
 import { mdxComponents } from '@/components/mdx/mdxComponents'
 import { getInsightBySlug, loadInsightBody } from '@/lib/cms/client'
 import { useCms } from '@/lib/cms/useCms'
-import { formatDate } from '@/lib/format'
+import { formatDate, formatInsightCategory } from '@/lib/format'
 import { NotFound } from './NotFound'
 
 export function InsightPostPage() {
@@ -42,7 +42,7 @@ export function InsightPostPage() {
 
   if (post.status === 'ready' && !post.data) return <NotFound />
   if (post.status === 'error') {
-    return <p role="alert" className="archive-page font-bold">{(en ? "Could not load this article. Reload the page or return to the Blog." : "Não foi possível carregar o artigo. Recarregue a página ou volte aos Insights.")}</p>
+    return <p role="alert" className="archive-page font-bold">{(en ? "Couldn’t load this article. Reload the page or go back to the blog." : "Não foi possível carregar o artigo. Recarregue a página ou volte aos Insights.")}</p>
   }
   if (post.status !== 'ready' || !post.data) {
     return <div aria-busy="true" className="min-h-screen bg-cream" />
@@ -54,7 +54,7 @@ export function InsightPostPage() {
     <article className="archive-page">
       <header className="article-column" data-scroll-reveal="">
         <div className="flex flex-wrap items-center gap-3">
-          <Badge tone={meta.accent}>{meta.category}</Badge>
+          <Badge tone={meta.accent}>{formatInsightCategory(meta.category, en)}</Badge>
           <span className="inline-flex items-center gap-1 text-sm font-semibold text-ink/85">
             <Clock aria-hidden size={14} /> {meta.readingMinutes} {en ? "min read · Portuguese" : "min de leitura"}
           </span>
@@ -62,7 +62,7 @@ export function InsightPostPage() {
         <h1 lang="pt-BR" className="mt-[var(--text-gap)] font-display text-4xl leading-[1.05] text-ink sm:text-6xl">{meta.title}</h1>
         <p lang="pt-BR" className="mt-[var(--text-gap)] font-accent italic text-2xl leading-snug text-ink">{meta.excerpt}</p>
         <p className="mt-[var(--text-gap)] text-sm font-semibold text-ink/85">
-          {meta.author.name} · {meta.author.role} · <time dateTime={meta.publishedAt}>{formatDate(meta.publishedAt,en)}</time>
+          <span lang="pt-BR">{meta.author.name} · {meta.author.role}</span> · <time dateTime={meta.publishedAt}>{formatDate(meta.publishedAt,en)}</time>
         </p>
       </header>
 
@@ -83,14 +83,14 @@ export function InsightPostPage() {
         <ul aria-label="Tags" className="mt-[var(--section-gap)] flex flex-wrap gap-2 border-t-[3px] border-ink pt-[var(--section-gap)]">
           {meta.tags.map((tag) => (
             <li key={tag}>
-              <Badge tone="cloud">#{tag}</Badge>
+              <Badge tone="cloud"><span lang="pt-BR">#{tag}</span></Badge>
             </li>
           ))}
         </ul>
       </div>
       <footer className="article-column mt-[var(--section-gap)]" data-scroll-reveal="">
         <Link to="/explorar/blog" className={buttonClasses({ variant: 'cream', size: 'sm' })}>
-          <ArrowLeft aria-hidden size={16} /> {en ? "Back to Blog" : "Voltar ao Blog"}
+          <ArrowLeft aria-hidden size={16} /> {en ? "Back to the blog" : "Voltar ao Blog"}
         </Link>
       </footer>
     </article>

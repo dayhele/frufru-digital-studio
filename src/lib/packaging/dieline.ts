@@ -99,7 +99,7 @@ function n(value: number): string {
   return Object.is(rounded, -0) ? '0' : String(rounded)
 }
 
-export function buildDieline(structure: PackagingStructure, dims: BoxDimensions, bleed: number): Dieline {
+export function buildDieline(structure: PackagingStructure, dims: BoxDimensions, bleed: number, en = false): Dieline {
   const W = dims.width
   const H = dims.height
   const D = dims.depth
@@ -218,18 +218,18 @@ export function buildDieline(structure: PackagingStructure, dims: BoxDimensions,
   }
 
   labels.push(
-    { x: (x1 + x2) / 2, y: bodyY, text: 'verso' },
-    { x: (x2 + x3) / 2, y: bodyY, text: 'lateral', rotate: sideRotate },
-    { x: (x3 + x4) / 2, y: bodyY, text: 'frente' },
-    { x: (x4 + x5) / 2, y: bodyY, text: 'lateral', rotate: sideRotate },
+    { x: (x1 + x2) / 2, y: bodyY, text: en ? 'back' : 'verso' },
+    { x: (x2 + x3) / 2, y: bodyY, text: en ? 'side' : 'lateral', rotate: sideRotate },
+    { x: (x3 + x4) / 2, y: bodyY, text: en ? 'front' : 'frente' },
+    { x: (x4 + x5) / 2, y: bodyY, text: en ? 'side' : 'lateral', rotate: sideRotate },
   )
   if (tuckEnd) {
     labels.push(
-      { x: (x1 + x2) / 2, y: (y1 + y2) / 2, text: 'tampa' },
-      { x: (x1 + x2) / 2, y: (y3 + y4) / 2, text: 'fundo' },
+      { x: (x1 + x2) / 2, y: (y1 + y2) / 2, text: en ? 'top flap' : 'tampa' },
+      { x: (x1 + x2) / 2, y: (y3 + y4) / 2, text: en ? 'bottom flap' : 'fundo' },
     )
   }
-  labels.push({ x: (x0 + x1) / 2, y: bodyY, text: 'aba de cola', rotate: -90 })
+  labels.push({ x: (x0 + x1) / 2, y: bodyY, text: en ? 'glue flap' : 'aba de cola', rotate: -90 })
 
   let panelArea = (2 * W + 2 * D) * H + g * (H - gc)
   if (tuckEnd) {
@@ -265,6 +265,7 @@ function escapeXml(text: string): string {
 }
 
 export interface DielineMeta {
+  en?: boolean
   name: string
   dims: BoxDimensions
   bleed: number
@@ -276,9 +277,14 @@ export function dielineToSvg(dieline: Dieline, meta: DielineMeta): string {
   const h = n(dieline.height)
   const { width: W, height: H, depth: D } = meta.dims
   const title = `${meta.name} ${n(W)} × ${n(H)} × ${n(D)} mm`
-  const legend = `${n(W)} × ${n(H)} × ${n(D)} mm (L × A × P) · escala 1:1`
-  const guides = `Sangria ${n(dieline.bleed)} mm · segurança por painel ${n(dieline.safety)} mm`
-  const layer = (id: string) => `<g id="${id}" inkscape:groupmode="layer" inkscape:label="${id}"`
+  const legend = `${n(W)} × ${n(H)} × ${n(D)} mm ${meta.en ? '(W × H × D) · scale 1:1' : '(L × A × P) · escala 1:1'}`
+  const guides = meta.en
+    ? `Bleed ${n(dieline.bleed)} mm · safe margin per panel ${n(dieline.safety)} mm`
+    : `Sangria ${n(dieline.bleed)} mm · segurança por painel ${n(dieline.safety)} mm`
+  const description = meta.en
+    ? 'Geometric dieline without material thickness compensation. Panel guides are indicative. Check material, tolerances and final artwork with your printer.'
+    : 'Estudo geométrico sem compensação de espessura. Guias de segurança por painel; validar material, tolerâncias e arte-final com a gráfica.'
+  const layer = (id: string, enLabel: string) => `<g id="${id}" inkscape:groupmode="layer" inkscape:label="${meta.en ? enLabel : id}"`
 
   const creases = dieline.creases
     .map((c) => `    <line x1="${n(c.x1)}" y1="${n(c.y1)}" x2="${n(c.x2)}" y2="${n(c.y2)}"/>`)
@@ -300,22 +306,22 @@ export function dielineToSvg(dieline: Dieline, meta: DielineMeta): string {
     '<?xml version="1.0" encoding="UTF-8"?>',
     `<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}">`,
     `  <title>${escapeXml(title)}</title>`,
-    `  <desc>${escapeXml('Estudo geométrico sem compensação de espessura. Guias de segurança por painel; validar material, tolerâncias e arte-final com a gráfica.')}</desc>`,
-    `  ${layer('sangria')} fill="none" stroke="${PINK}" stroke-width="${n(dieline.bleed * 2)}" stroke-linejoin="round" stroke-linecap="round">`,
+    `  <desc>${escapeXml(description)}</desc>`,
+    `  ${layer('sangria', 'Bleed')} fill="none" stroke="${PINK}" stroke-width="${n(dieline.bleed * 2)}" stroke-linejoin="round" stroke-linecap="round">`,
     `    <path d="${dieline.cut}"/>`,
     '  </g>',
-    `  ${layer('corte')} fill="none" stroke="${INK}" stroke-width="0.25" stroke-linejoin="round">`,
+    `  ${layer('corte', 'Cut')} fill="none" stroke="${INK}" stroke-width="0.25" stroke-linejoin="round">`,
     `    <path d="${dieline.cut}"/>`,
     '  </g>',
-    `  ${layer('vinco')} fill="none" stroke="${INK}" stroke-width="0.25" stroke-dasharray="2 1.5">`,
+    `  ${layer('vinco', 'Crease')} fill="none" stroke="${INK}" stroke-width="0.25" stroke-dasharray="2 1.5">`,
     creases,
     '  </g>',
-    `  ${layer('seguranca')} fill="none" stroke="${INK}" stroke-width="0.15" stroke-dasharray="0.75 1.25">`,
+    `  ${layer('seguranca', 'Safety guides')} fill="none" stroke="${INK}" stroke-width="0.15" stroke-dasharray="0.75 1.25">`,
     safety,
     '  </g>',
-    `  ${layer('cotas')} fill="${INK}" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="3">`,
+    `  ${layer('cotas', 'Dimensions')} fill="${INK}" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="3">`,
     labels,
-    `    <text x="${n(dieline.margin + dieline.flatWidth / 2)}" y="${n(dimensionY)}" text-anchor="middle">${n(dieline.flatWidth)} mm aberto</text>`,
+    `    <text x="${n(dieline.margin + dieline.flatWidth / 2)}" y="${n(dimensionY)}" text-anchor="middle">${n(dieline.flatWidth)} mm ${meta.en ? 'unfolded' : 'aberto'}</text>`,
     `    <text x="${n(dimensionX)}" y="${n(dieline.margin + dieline.flatHeight / 2)}" text-anchor="middle" transform="rotate(-90 ${n(dimensionX)} ${n(dieline.margin + dieline.flatHeight / 2)})">${n(dieline.flatHeight)} mm</text>`,
     `    <text x="${n(dieline.margin)}" y="${n(dieline.height - 6)}" font-size="2.5">${escapeXml(legend)}</text>`,
     `    <text x="${n(dieline.margin)}" y="${n(dieline.height - 2.5)}" font-size="2.5">${escapeXml(guides)}</text>`,

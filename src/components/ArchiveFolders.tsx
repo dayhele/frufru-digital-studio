@@ -40,13 +40,13 @@ function NewsletterPreview() {
       <header className="archive-intro" data-scroll-reveal="">
         <h2>{en ? 'Letters from the studio.' : 'Cartas do estúdio.'}</h2>
         <p>{en
-          ? 'Get studio news and early access to new texture and mockup packs in your inbox.'
+          ? 'Get studio news and early access to upcoming texture and mockup packs, straight to your inbox.'
           : 'Receba novidades da bancada do estúdio e tenha acesso antecipado aos próximos packs de texturas e mockups.'}</p>
       </header>
       <div className="newsletter-actions">
         <LeadForm kind="newsletter"/>
         <Link className="file-action editions-action" to={folders[1].href + '#edicoes'} data-scroll-reveal="">
-          {en ? 'Browse past editions' : 'Confira as edições anteriores'} <ArrowRight size={16} aria-hidden="true"/>
+          {en ? 'Browse past issues' : 'Confira as edições anteriores'} <ArrowRight size={16} aria-hidden="true"/>
         </Link>
       </div>
       <div className="file-photo file-postcard" aria-hidden="true" data-scroll-reveal="card">

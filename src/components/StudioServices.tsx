@@ -7,7 +7,7 @@ const timelines = [
   { pt: 'Web design ou design de produto com escopo definido', en: 'Web or product design with a defined scope', estimate: '4–6' },
   { pt: 'Ilustração avulsa', en: 'A single illustration', estimate: '2–3' },
   { pt: 'Peça avulsa simples', en: 'A simple one-off piece', estimate: '1–2' },
-  { pt: 'Pacote para redes sociais ou kit de peças', en: 'A social media package or set of pieces', estimate: '2–4' },
+  { pt: 'Pacote para redes sociais ou kit de peças', en: 'Social media package or set of design assets', estimate: '2–4' },
 ] as const
 
 const extras = [
@@ -21,7 +21,7 @@ const extras = [
     },
     en: {
       title: 'Social media packages',
-      description: 'A visual kit to keep everyday posts and campaigns consistent.',
+      description: 'A visual kit to keep your everyday social posts and campaigns consistent.',
       items: ['Feed and story templates', 'Highlight covers', 'Artwork for campaigns and launches'],
     },
   },
@@ -35,7 +35,7 @@ const extras = [
     },
     en: {
       title: 'Stationery and print',
-      description: 'Materials for introducing your brand to customers, at events and at the point of sale.',
+      description: 'Print pieces for customer interactions, events and points of sale.',
       items: ['Business cards and stationery', 'Menus and point-of-sale materials', 'Flyers and leaflets'],
     },
   },
@@ -49,7 +49,7 @@ const extras = [
     },
     en: {
       title: 'Digital materials',
-      description: 'Marketing materials you can send, present or publish.',
+      description: 'Digital communications you can share, present or publish.',
       items: ['Presentations and PDFs', 'Newsletter layouts', 'Banners and ad graphics'],
     },
   },
@@ -63,7 +63,7 @@ const extras = [
     },
     en: {
       title: 'Packaging and merch',
-      description: 'Artwork for your products and the items that carry your brand with them.',
+      description: 'Artwork for product packaging and branded merchandise.',
       items: ['Labels and tags', 'Artwork for boxes, bags and wraps', 'Designs for stickers, tote bags and shirts'],
     },
   },
@@ -88,7 +88,7 @@ export function StudioServices() {
             ))}
           </dl>
           <p>{en
-            ? 'Larger packages and artwork that depends on supplier specifications get a timeline of their own. We agree on the timeline and kickoff date in the proposal. If you have a fixed launch or event date, tell me in the first conversation.'
+            ? 'Larger packages and artwork that depends on supplier specifications need a tailored schedule. We agree on the timeline and start date in the proposal. If you have a launch or event date in mind, let me know when we first talk.'
             : 'Pacotes maiores e peças que dependem de especificações de fornecedores têm prazo sob medida. Combinamos o cronograma e a data de início na proposta. Se você já tem um lançamento ou evento marcado, me avise no primeiro papo.'}</p>
         </>
       ),
@@ -96,25 +96,25 @@ export function StudioServices() {
     {
       question: en ? 'How do we work together?' : 'Como a gente trabalha junto?',
       answer: <p>{en
-        ? 'We start by talking through what you need. I research and put together a moodboard so we can choose a direction together. Then I develop the proposal, share a preview for feedback and finalise the agreed materials after your approval.'
+        ? 'We start by talking through what you need. I research and put together a mood board so we can choose a direction together. Then I develop the proposal, share a preview for feedback and finalise the agreed materials after your approval.'
         : 'No primeiro papo, entendo o que você precisa. Depois de pesquisar, monto um moodboard para a gente escolher a direção juntos. A partir daí, desenvolvo a proposta, apresento uma prévia para ouvir seu feedback e finalizo os materiais depois da sua aprovação.'}</p>,
     },
     {
       question: en ? 'What is included in the proposal?' : 'O que fica definido na proposta?',
       answer: <p>{en
-        ? 'Before we start, we agree on what I’ll deliver, the feedback and approval stages, the timeline and the investment. I organise the final materials in the formats you’ll need.'
+        ? 'Before we start, we agree on what I’ll deliver, the feedback and approval stages, the timeline and the cost. I organise the final materials in the formats you’ll need.'
         : 'Antes de começar, alinhamos as entregas, os momentos de revisão e aprovação, o cronograma e o investimento. No fim, organizo os materiais nos formatos que você vai usar.'}</p>,
     },
     {
       question: en ? 'Can I combine services or ask for a one-off project?' : 'Posso combinar serviços ou pedir uma entrega pontual?',
       answer: <p>{en
-        ? 'Yes. We can pair a new visual identity with a set of social templates, for example, or work on a single piece such as a presentation or label.'
+        ? 'Yes. We can pair a new visual identity with a set of social media templates, for example, or work on a single piece such as a presentation or label.'
         : 'Sim. Dá para combinar uma nova identidade visual com um kit para redes sociais, por exemplo, ou pedir uma peça avulsa, como uma apresentação ou um rótulo.'}</p>,
     },
     {
       question: en ? 'What should I send when requesting a package?' : 'O que preciso enviar para pedir um pacote?',
       answer: <p>{en
-        ? 'Tell me which pieces you need, where they’ll be used and roughly how many versions you want. If you already have copy, photos or brand assets, mention them. We can work out the priorities together if you’re still deciding.'
+        ? 'Tell me which design assets you need, where they’ll be used and roughly how many versions you want. If you already have copy, photos or brand assets, mention them. We can work out the priorities together if you’re still deciding.'
         : 'Me conte quais peças você precisa, onde serão usadas e quantas versões imagina. Se já tiver textos, fotos ou identidade visual, vale mencionar. Se ainda estiver decidindo, definimos as prioridades juntos.'}</p>,
     },
   ]

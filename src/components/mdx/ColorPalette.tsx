@@ -40,8 +40,8 @@ export function ColorPalette({ title = 'Paleta', colors }: ColorPaletteProps) {
   return (
     <figure className="not-prose my-[var(--section-gap)] rounded-2xl border-[3px] border-ink bg-cream p-[var(--card-space)] shadow-brutal">
       <figcaption className="mb-[var(--text-gap)] flex items-center justify-between gap-3">
-        <span className="font-label text-xs text-ink">{title.toUpperCase()}</span>
-        <span className="text-xs font-semibold text-ink/85">{en ? 'click to copy' : 'clique para copiar'}</span>
+        <span lang="pt-BR" className="font-label text-xs text-ink">{title.toUpperCase()}</span>
+        <span lang={en ? 'en' : undefined} className="text-xs font-semibold text-ink/85">{en ? 'Click to copy' : 'clique para copiar'}</span>
       </figcaption>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {colors.map((color) => {
@@ -51,7 +51,8 @@ export function ColorPalette({ title = 'Paleta', colors }: ColorPaletteProps) {
               <button
                 type="button"
                 onClick={() => copy(color.hex)}
-                aria-label={`${en ? "Copy" : "Copiar"} ${color.name}, ${color.hex}`}
+                lang={en ? 'en' : undefined}
+                aria-label={en ? `Copy hex code ${color.hex}` : `Copiar ${color.name}, ${color.hex}`}
                 className="flex w-full flex-col overflow-hidden rounded-xl border-[3px] border-ink bg-cream text-left brutal-press-sm"
               >
                 <span className="flex h-20 items-end p-2" style={{ backgroundColor: color.hex }}>
@@ -60,12 +61,12 @@ export function ColorPalette({ title = 'Paleta', colors }: ColorPaletteProps) {
                 </span>
                 <span className="border-t-[3px] border-ink p-2">
                   <span className="flex items-center justify-between text-sm font-bold text-ink">
-                    {color.name}
+                    <span lang="pt-BR">{color.name}</span>
                     {copied === color.hex ? <Check aria-hidden size={14} /> : <Copy aria-hidden size={14} />}
                   </span>
                   <span className="block font-mono text-xs text-ink">{color.hex}</span>
                   <span className="block text-xs text-ink/85">
-                    {ratio.toFixed(1)}:1 {en ? "with espresso" : "com espresso"} · {wcagLevel(ratio)}
+                    {ratio.toFixed(1)}:1 {en ? "contrast with espresso" : "com espresso"} · {wcagLevel(ratio)}
                   </span>
                 </span>
               </button>
@@ -73,7 +74,7 @@ export function ColorPalette({ title = 'Paleta', colors }: ColorPaletteProps) {
           )
         })}
       </ul>
-      <p aria-live="polite" className={copyError ? 'mt-4 text-sm font-semibold' : 'sr-only'}>
+      <p lang={en ? 'en' : undefined} aria-live="polite" className={copyError ? 'mt-4 text-sm font-semibold' : 'sr-only'}>
         {copyError || (copied ? `${copied} ${en ? "copied" : "copiado"}` : '')}
       </p>
     </figure>

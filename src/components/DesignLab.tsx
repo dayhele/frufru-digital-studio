@@ -23,7 +23,7 @@ const categoryLabel: Record<MockupCategory, string> = {
 }
 
 const englishCategory = { embalagem: 'Packaging', papelaria: 'Stationery', impresso: 'Print', bebida: 'Beverages' }
-const numberFormat = new Intl.NumberFormat('pt-BR')
+const numberFormat = { en: new Intl.NumberFormat('en'), pt: new Intl.NumberFormat('pt-BR') }
 
 /* ───────────────────────── A · Mockups PSD ───────────────────────── */
 
@@ -44,10 +44,10 @@ export function MockupGallery() {
       <div className="flex flex-wrap items-end justify-between gap-[var(--text-gap)] border-b-[3px] border-ink pb-[var(--text-gap)]" data-scroll-reveal="">
         <div>
           <h2 id="lab-mockups-title" className="font-display text-3xl text-ink sm:text-4xl">
-            {(en ? "PSD gallery" : "Galeria de mockups PSD")}
+            {(en ? "PSD mockup gallery" : "Galeria de mockups PSD")}
           </h2>
           <p className="mt-[var(--text-gap)] max-w-xl text-ink/85">
-            {(en ? "Preview catalogue in Portuguese. Covers and specifications are illustrative. PSD and ZIP files have not been released." : "Prévia demonstrativa de packs em preparação. Capas e especificações são ilustrativas; os arquivos PSD/ZIP ainda não foram publicados.")}
+            {(en ? "Preview upcoming mockup packs. Cover images and specifications are illustrative. PSD and ZIP files are not yet available." : "Prévia demonstrativa de packs em preparação. Capas e especificações são ilustrativas; os arquivos PSD/ZIP ainda não foram publicados.")}
           </p>
         </div>
         <div role="group" aria-label={(en ? "Filter mockups by category" : "Filtrar mockups por categoria")} className="flex flex-wrap gap-2">
@@ -90,6 +90,11 @@ function MockupCard({ mockup }: { mockup: PsdMockup }) {
   const { en } = useStudio()
   const titleId = `mockup-${mockup.slug}`
   const { width, height } = mockup.dimensions
+  const translation = en ? mockup.en : undefined
+  const { title, description, license } = translation ?? mockup
+  const cover = translation ? { ...mockup.cover, alt: translation.coverAlt } : mockup.cover
+  const format = numberFormat[en ? 'en' : 'pt']
+  const contentLang = translation ? 'en' : 'pt-BR'
 
   return (
     <article
@@ -97,7 +102,7 @@ function MockupCard({ mockup }: { mockup: PsdMockup }) {
       className="flex h-full flex-col overflow-hidden rounded-2xl border-[3px] border-ink bg-cream shadow-brutal"
     >
       <div className="relative aspect-[4/3] border-b-[3px] border-ink">
-        <CoverArt cover={mockup.cover} />
+        <div lang={contentLang} className="h-full"><CoverArt cover={cover} /></div>
         <div className="absolute left-3 top-3 flex gap-1.5">
           <Badge tone="cream">{(en ? englishCategory : categoryLabel)[mockup.category]}</Badge>
           {mockup.isNew ? (
@@ -112,10 +117,10 @@ function MockupCard({ mockup }: { mockup: PsdMockup }) {
       </div>
 
       <div className="flex flex-1 flex-col p-[var(--card-space)]">
-        <h3 id={titleId} className="font-display text-xl leading-tight text-ink">
-          {mockup.title}
+        <h3 id={titleId} lang={contentLang} className="font-display text-xl leading-tight text-ink">
+          {title}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-ink/85">{mockup.description}</p>
+        <p lang={contentLang} className="mt-2 text-sm leading-relaxed text-ink/85">{description}</p>
 
         <ul aria-label={(en ? "File specifications" : "Especificações do arquivo")} className="mt-4 flex flex-wrap gap-2">
           <li>
@@ -130,7 +135,7 @@ function MockupCard({ mockup }: { mockup: PsdMockup }) {
           </li>
           <li>
             <Badge tone="cloud">
-              <Ruler aria-hidden size={12} /> {numberFormat.format(width)}×{numberFormat.format(height)} px
+              <Ruler aria-hidden size={12} /> {format.format(width)} × {format.format(height)} px
             </Badge>
           </li>
           <li>
@@ -140,7 +145,7 @@ function MockupCard({ mockup }: { mockup: PsdMockup }) {
           </li>
         </ul>
 
-        <p className="mt-4 text-xs font-semibold text-ink/85">{(en ? "Licence:" : "Licença:")} {mockup.license}</p>
+        <p className="mt-4 text-xs font-semibold text-ink/85">{(en ? "Licence:" : "Licença:")} <span lang={contentLang}>{license}</span></p>
 
         <div className="mt-auto pt-5">
           {mockup.download.status === 'available' ? (
@@ -148,7 +153,7 @@ function MockupCard({ mockup }: { mockup: PsdMockup }) {
               href={mockup.download.url}
               download
               className={buttonClasses({ variant: 'pistachio', className: 'w-full' })}
-              aria-label={en ? `Download ${mockup.title} ZIP` : `Baixar ZIP do mockup ${mockup.title}`}
+              aria-label={en ? `Download ${title} ZIP` : `Baixar ZIP do mockup ${title}`}
             >
               <Download aria-hidden size={18} /> {(en ? "Download ZIP" : "Baixar ZIP")}
             </a>
@@ -156,7 +161,7 @@ function MockupCard({ mockup }: { mockup: PsdMockup }) {
             <Link
               to={links.portfolio("/explorar/newsletter")}
               className={buttonClasses({ variant: 'butter', className: 'w-full' })}
-              aria-label={en ? `Notify me about ${mockup.title}` : `Avise-me quando o mockup ${mockup.title} for publicado`}
+              aria-label={en ? `Notify me when ${title} is released` : `Avise-me quando o mockup ${title} for publicado`}
             >
               <Bell aria-hidden size={18} /> {(en ? "Coming soon · notify me" : "Em breve · me avise")}
             </Link>

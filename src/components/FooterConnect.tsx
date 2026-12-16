@@ -16,7 +16,7 @@ const projectTypes = [
   { value: 'digital-design', pt: 'Web ou design de produto', en: 'Web or product design' },
   { value: 'social-media', pt: 'Pacote para redes sociais', en: 'Social media package' },
   { value: 'design-materials', pt: 'Materiais digitais, impressos ou embalagens', en: 'Digital, print or packaging materials' },
-  { value: 'other', pt: 'Outro tipo de projeto', en: 'Another type of project' },
+  { value: 'other', pt: 'Outro tipo de projeto', en: 'Other project type' },
   { value: 'undecided', pt: 'Ainda estou definindo', en: 'I’m still deciding' },
 ] as const
 
@@ -51,10 +51,10 @@ export function FooterConnect() {
                     {en ? 'Tell me what you want to create and what you hope to achieve. Share whatever you know at this stage.' : 'Me conte o que você quer criar e qual resultado espera. Pode começar com o que já tem em mente.'}
                   </p>
                   <div className="mt-[var(--section-gap)] max-w-lg">
-                    <h3 className="font-display text-xl">{en ? 'What happens after you send it?' : 'O que acontece depois do envio?'}</h3>
+                    <h3 className="font-display text-xl">{en ? 'What happens after I submit?' : 'O que acontece depois do envio?'}</h3>
                     <p className="mt-2 leading-relaxed">
                       {en
-                        ? 'I read your request and reply by email to talk through your idea. We agree on the scope, timeline and budget before work starts.'
+                        ? 'I’ll read your enquiry and reply by email so we can talk through your idea. We’ll agree on the scope, timeline and budget before work starts.'
                         : 'Leio seu pedido e respondo por e-mail para conversarmos sobre a ideia. Antes de começar, alinhamos o que será feito, o prazo e o investimento.'}
                     </p>
                   </div>
@@ -131,19 +131,19 @@ export function LeadForm({ kind }: { kind: LeadKind }) {
       const reason = result.reason === 'not-configured'
         ? (en ? "Sending is currently unavailable." : "O envio está indisponível no momento.")
         : result.reason === 'network'
-          ? (en ? "Connection failed. Your entries are still here. Try again." : "Não foi possível conectar ao serviço. Seus dados continuam aqui. Tente novamente.")
-          : (en ? "The service declined your submission. Check your entries and try again." : "O serviço não aceitou o envio. Confira os dados e tente novamente.")
+          ? (en ? "Couldn’t connect. Your form entries are still there. Please try again." : "Não foi possível conectar ao serviço. Seus dados continuam aqui. Tente novamente.")
+          : (en ? "Your submission was rejected. Check your details and try again." : "O serviço não aceitou o envio. Confira os dados e tente novamente.")
       setError(message ? reason + ' ' + message : reason)
     }
   }
 
   return (
-    <form onSubmit={submit} data-scroll-reveal="card" aria-label={project ? (en ? "Project inquiry" : "Contar meu projeto") : (en ? "Subscribe to the newsletter" : "Assinar newsletter")} className="rounded-2xl border-[3px] border-ink bg-cream p-[var(--card-space)] text-ink shadow-brutal">
+    <form onSubmit={submit} data-scroll-reveal="card" aria-label={project ? (en ? "Project enquiry" : "Contar meu projeto") : (en ? "Subscribe to the newsletter" : "Assinar newsletter")} className="rounded-2xl border-[3px] border-ink bg-cream p-[var(--card-space)] text-ink shadow-brutal">
       {sent ? (
         <div role="status">
-          <h3 className="font-display text-2xl">{project ? (en ? "Project request received." : "Pedido de projeto recebido.") : (en ? "Subscription request received." : "Inscrição recebida pelo serviço.")}</h3>
+          <h3 className="font-display text-2xl">{project ? (en ? "Project request received." : "Pedido de projeto recebido.") : (en ? "We received your subscription request." : "Inscrição recebida pelo serviço.")}</h3>
           <p className="mt-3 leading-relaxed">{project ? (en ? "I’ll reply to the email you provided so we can talk through your project." : "Vou responder no e-mail que você informou para conversarmos sobre o projeto.") : (en ? "Check your inbox for any further steps." : "Confira sua caixa de entrada para eventuais próximos passos.")}</p>
-          <Button variant="butter" className="mt-5" onClick={() => setSent(false)}>{project ? (en ? "Send another message" : "Enviar outra mensagem") : (en ? "Register another email" : "Cadastrar outro e-mail")}</Button>
+          <Button variant="butter" className="mt-5" onClick={() => setSent(false)}>{project ? (en ? "Send another message" : "Enviar outra mensagem") : (en ? "Use another email address" : "Cadastrar outro e-mail")}</Button>
         </div>
       ) : (
         <>
@@ -189,7 +189,7 @@ export function LeadForm({ kind }: { kind: LeadKind }) {
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div className="min-w-0">
                   <label htmlFor={`${id}-reference`} className={labelClasses}>
-                    {en ? 'Site or social profile' : 'Site ou rede social'} <span className="font-normal">{en ? '(optional)' : '(opcional)'}</span>
+                    {en ? 'Website or social media profile' : 'Site ou rede social'} <span className="font-normal">{en ? '(optional)' : '(opcional)'}</span>
                   </label>
                   <input id={`${id}-reference`} name="reference" maxLength={300} className={inputClasses}
                     placeholder={en ? 'Link or @handle' : 'Link ou @perfil'}/>
@@ -206,14 +206,14 @@ export function LeadForm({ kind }: { kind: LeadKind }) {
           )}
           <label className="mt-5 flex items-start gap-3 text-sm leading-relaxed">
             <input name="consent" type="checkbox" required className="mt-1 size-5 shrink-0 accent-ink" />
-            <span>{project ? (en ? "I agree to the use of these details to respond to my project inquiry." : "Autorizo o uso destes dados para responder ao meu pedido de projeto.") : (en ? "I agree to receive updates and packs by email. I can ask to unsubscribe at any time." : "Quero receber novidades e packs por e-mail. Posso solicitar a saída da lista a qualquer momento.")}</span>
+            <span>{project ? (en ? "I agree to the use of these details to respond to my project enquiry." : "Autorizo o uso destes dados para responder ao meu pedido de projeto.") : (en ? "I’d like to receive updates and resource packs by email. I can request to be removed from the list at any time." : "Quero receber novidades e packs por e-mail. Posso solicitar a saída da lista a qualquer momento.")}</span>
           </label>
           {!leadsConfigured ? <p className="mt-4 text-sm font-semibold">{project
             ? (en ? "Online submissions are currently unavailable. You can reach the studio by email." : "O envio está indisponível. Você pode falar com o estúdio por e-mail.")
             : (en ? "Subscriptions are currently unavailable." : "As inscrições estão indisponíveis no momento.")}</p> : null}
           {error ? <p role="alert" className="mt-4 text-sm font-bold">{error}</p> : null}
           <Button type="submit" disabled={sending || !leadsConfigured} className="mt-5 w-full" variant={project ? 'pink' : 'pistachio'}>
-            <Send aria-hidden size={18} /> {sending ? (en ? "Sending…" : "Enviando…") : project ? (en ? "Send project inquiry" : "Enviar meu projeto") : (en ? "Subscribe" : "Entrar na lista")}
+            <Send aria-hidden size={18} /> {sending ? (en ? "Sending…" : "Enviando…") : project ? (en ? "Send project enquiry" : "Enviar meu projeto") : (en ? "Join the list" : "Entrar na lista")}
           </Button>
         </>
       )}

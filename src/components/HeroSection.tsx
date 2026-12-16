@@ -76,9 +76,9 @@ export function HeroSection() {
         </p>
         <div className="hero-actions">
           <a href="#projetos">{en ? 'View projects' : 'Ver projetos'} <ArrowRight /></a>
-          <a href="#contato">{en ? 'Let’s talk' : 'Vamos conversar'} <ArrowRight /></a>
+          <a href="#contato">{en ? 'Get in touch' : 'Vamos conversar'} <ArrowRight /></a>
         </div>
-        <div className="service-strip"><i aria-hidden="true"/><span>{en ? 'Open for new projects. Let’s talk?' : 'Agenda aberta para novos trabalhos, bora?'}</span></div>
+        <div className="service-strip"><i aria-hidden="true"/><span>{en ? 'Available for new projects. Let’s talk!' : 'Agenda aberta para novos trabalhos, bora?'}</span></div>
       </div>
       <StudioPaw en={en}/>
     </div>

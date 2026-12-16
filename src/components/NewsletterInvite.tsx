@@ -13,7 +13,7 @@ export function NewsletterInvite() {
         <div>
           <h2 id="newsletter-title">{en ? 'Letters from Frufru' : 'Cartas do Frufru'}</h2>
           <p>{en
-            ? 'Notes from the studio and early access to texture and mockup packs, straight to your inbox.'
+            ? 'Studio updates and early access to texture and mockup packs, straight to your inbox.'
             : 'Novidades do estúdio e acesso antecipado aos packs de texturas e mockups, direto na sua caixa de entrada.'}</p>
         </div>
         <Link className="file-action" to={folders[1].href + '#assinar'}>
@@ -21,7 +21,7 @@ export function NewsletterInvite() {
         </Link>
       </div>
       <p className="section-scroll-cue project-scroll-cue" data-scroll-reveal="">
-        {en ? 'Explore the projects' : 'Conheça os projetos'}
+        {en ? 'Explore my work' : 'Conheça os projetos'}
         <ArrowDown size={14} aria-hidden="true"/>
       </p>
     </section>

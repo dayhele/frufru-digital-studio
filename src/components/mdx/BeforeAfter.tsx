@@ -40,12 +40,13 @@ export function BeforeAfter({ label, before, after, beforeLabel = 'antes', after
           {afterText}
         </span>
       </div>
-      <label htmlFor={id} className="mt-4 block text-sm font-bold text-ink">
-        {en ? 'Drag to compare the two versions' : label}
+      <label htmlFor={id} lang={en ? 'en' : undefined} className="mt-4 block text-sm font-bold text-ink">
+        {en ? 'Move the slider to compare the two versions' : label}
       </label>
       <input
         id={id}
         type="range"
+        lang={en ? 'en' : undefined}
         min={0}
         max={100}
         value={position}

@@ -13,7 +13,7 @@ const steps = [
     Icon: Palette,
     tone: 'butter',
     pt: ['Pesquisa e moodboard', 'Pesquiso o contexto e reúno referências para definirmos juntos a direção criativa.'],
-    en: ['Research and moodboard', 'I research the context and gather references so we can choose a creative direction together.'],
+    en: ['Research and mood board', 'I research the context and gather references so we can choose a creative direction together.'],
   },
   {
     Icon: Presentation,
@@ -97,7 +97,7 @@ export function AboutStudio() {
         <div id="processo-criativo" className="about-principles">
           <h3 data-scroll-reveal="">{en ? 'What guides my work' : 'O que guia meu trabalho'}</h3>
           <p className="about-process-intro" data-scroll-reveal="">{en
-            ? <>Every conversation helps us build <strong>something great together.</strong></>
+            ? <>Every exchange helps us build <strong>something great together.</strong></>
             : <>Cada troca ajuda a gente a <strong>construir algo incrível juntos.</strong></>}</p>
           <ol className="about-steps" role="list">
             {steps.map(({ Icon, tone, pt, en: english }, index) => {

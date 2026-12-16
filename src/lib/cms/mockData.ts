@@ -304,6 +304,7 @@ export const projects: Project[] = [
 export const psdMockups: PsdMockup[] = [
   {
     id: 'mck-cartucho-kraft',
+    en: { title: 'Kraft tuck-end carton', description: 'Upright and horizontal views, with a separate shadow layer and optional kraft paper texture.', license: 'Personal and commercial use', coverAlt: 'Preview of the kraft tuck-end carton mockup.' },
     slug: 'cartucho-tuck-end-kraft',
     title: 'Cartucho tuck-end kraft',
     category: 'embalagem',
@@ -328,6 +329,7 @@ export const psdMockups: PsdMockup[] = [
   },
   {
     id: 'mck-sacola-papel',
+    en: { title: 'Paper shopping bag with handles', description: 'Front and three-quarter views with interchangeable cord and ribbon handles on separate layers.', license: 'Personal and commercial use', coverAlt: 'Preview of the paper shopping bag mockup.' },
     slug: 'sacola-de-papel-com-alca',
     title: 'Sacola de papel com alça',
     category: 'embalagem',
@@ -352,6 +354,7 @@ export const psdMockups: PsdMockup[] = [
   },
   {
     id: 'mck-pouch',
+    en: { title: 'Stand-up zip pouch', description: 'Matte or metallic finish, with reflections on a separate layer.', license: 'Personal and commercial use', coverAlt: 'Preview of the stand-up pouch mockup.' },
     slug: 'pouch-stand-up',
     title: 'Pouch stand-up com zíper',
     category: 'embalagem',
@@ -376,6 +379,7 @@ export const psdMockups: PsdMockup[] = [
   },
   {
     id: 'mck-cartoes',
+    en: { title: 'Stacked business cards', description: 'A stack showing both sides of the cards, with editable painted edges and depth of field.', license: 'Personal and commercial use', coverAlt: 'Preview of the stacked business card mockup.' },
     slug: 'cartoes-de-visita-empilhados',
     title: 'Cartões de visita empilhados',
     category: 'papelaria',
@@ -400,6 +404,7 @@ export const psdMockups: PsdMockup[] = [
   },
   {
     id: 'mck-lata',
+    en: { title: '350 mL can with condensation', description: 'The label wraps around the can automatically, and the condensation can be toggled on or off.', license: 'Personal and commercial use', coverAlt: 'Preview of the 350 mL can mockup.' },
     slug: 'lata-350ml',
     title: 'Lata 350 ml com gotas',
     category: 'bebida',
@@ -424,6 +429,7 @@ export const psdMockups: PsdMockup[] = [
   },
   {
     id: 'mck-poster',
+    en: { title: 'A3 wheatpaste poster', description: 'A street wall with paste texture, wrinkles and late-afternoon light.', license: 'Personal and commercial use', coverAlt: 'Preview of the A3 street poster mockup.' },
     slug: 'poster-a3-lambe',
     title: 'Pôster A3 lambe-lambe',
     category: 'impresso',

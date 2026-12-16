@@ -478,7 +478,7 @@ export default function BoxViewer(props: BoxViewerProps) {
 
   return (
     <div className="relative h-full w-full">
-      <div role="img" aria-label={en ? `3D ${structure}, ${dims.width} × ${dims.height} × ${dims.depth} mm, ${percent}% folded. Drag to rotate.` : label} className="h-full w-full cursor-grab touch-none active:cursor-grabbing">
+      <div role="img" aria-label={en ? `3D preview of the ${structure === 'sleeve' ? 'sleeve' : 'tuck-end carton'}, ${dims.width} × ${dims.height} × ${dims.depth} mm, ${percent}% folded. Drag to rotate.` : label} className="h-full w-full cursor-grab touch-none active:cursor-grabbing">
         <Canvas
           frameloop="demand"
           dpr={[1, 1.75]}

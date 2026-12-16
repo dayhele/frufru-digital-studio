@@ -18,7 +18,7 @@ const services = [
     en: {
       title: 'Visual identity',
       description: 'For translating a brand’s personality into a look that’s recognisable across different formats.',
-      deliverables: ['Logo and variations', 'Colour palette, type and graphic elements', 'Usage guide and organised final files'],
+      deliverables: ['Primary logo and variations', 'Colour palette, typography and graphic elements', 'Brand guidelines and organised final files'],
     },
   },
   {
@@ -34,7 +34,7 @@ const services = [
     en: {
       title: 'Visual Alignment',
       description: 'For brands with an existing visual identity that need practical guidance on using it consistently.',
-      deliverables: ['Refinements to how the brand is applied', 'Organised colour palette', 'Highlight covers and carousel templates', 'Practical brand usage guide'],
+      deliverables: ['Refinements to how the brand is applied', 'Organised colour palette', 'Instagram Highlight covers and carousel templates', 'Practical brand usage guide'],
     },
   },
   {
@@ -50,7 +50,7 @@ const services = [
     en: {
       title: 'Branding',
       description: 'For defining what a brand stands for, who it speaks to and how it wants to be perceived.',
-      deliverables: ['Audience and context research', 'Brand positioning and personality', 'Creative direction to guide the project'],
+      deliverables: ['Research into your audience, context and visual references', 'Brand positioning and personality', 'Creative direction to guide the project'],
     },
   },
   {
@@ -81,7 +81,7 @@ const services = [
     },
     en: {
       title: 'Illustration',
-      description: 'For telling a story, explaining an idea or giving an editorial piece, campaign or product its own character.',
+      description: 'Custom illustrations to tell a story, explain an idea or give a publication, campaign or product its own character.',
       deliverables: ['Visual research and sketches', 'Custom illustrations', 'Final files in the agreed formats'],
     },
   },
