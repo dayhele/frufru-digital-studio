@@ -30,7 +30,7 @@ function subscribeToCompactNavigation(update: () => void) {
 
 const isCompactNavigation = () => compactNavigationQuery.matches
 
-function PortfolioNavigation() {
+function PortfolioNavigation({ mobile }: { mobile: boolean }) {
   const { en } = useStudio()
   const compact = useSyncExternalStore(subscribeToCompactNavigation, isCompactNavigation)
   const [active, setActive] = useState('inicio')
@@ -82,24 +82,28 @@ function PortfolioNavigation() {
     }
   }, [open])
 
-  return (<div className="header-center" ref={nav}>
-        <div className="main-navigation">
-          <button type="button" className="compact-nav" ref={navButton} aria-controls="primary-links" aria-expanded={open === 'nav'}
-            aria-label={en ? 'Navigation' : 'Navegação'} onClick={() => setOpen(open === 'nav' ? null : 'nav')}>
-            <span className="compact-nav-icon" aria-hidden="true"><span/><span/><span/></span>
-          </button>
-          <div id="primary-links" className="nav-pill" data-open={open === 'nav'} inert={compact && open !== 'nav'}>
-            {sections.map(([id, pt, english]) => <Link key={id} to={'/#' + id}
-              aria-current={active === id ? 'location' : undefined}
-              onClick={() => setOpen(null)}><span>{en ? english : pt}</span></Link>)}
-            {compact && <Link className="nav-explore-link" to="/explorar" onClick={() => setOpen(null)}>
-              <b aria-hidden="true">✦</b><span>{en ? 'Explore' : 'Explorar'}</span><b aria-hidden="true">✦</b>
-            </Link>}
-          </div>
-        </div>
-        <ExploreMenu expanded={open === 'explore'} item={item} buttonRef={exploreButton}
-          onToggle={() => setOpen(open === 'explore' ? null : 'explore')} onClose={() => setOpen(null)} />
-      </div>)
+  const primary = (
+    <div className="main-navigation" key="primary">
+      <button type="button" className="compact-nav" ref={navButton} aria-controls="primary-links" aria-expanded={open === 'nav'}
+        aria-label={en ? 'Navigation' : 'Navegação'} onClick={() => setOpen(open === 'nav' ? null : 'nav')}>
+        <span className="compact-nav-icon" aria-hidden="true"><span/><span/><span/></span>
+      </button>
+      <div id="primary-links" className="nav-pill" data-open={open === 'nav'} inert={compact && open !== 'nav'}>
+        {sections.map(([id, pt, english]) => <Link key={id} to={'/#' + id}
+          aria-current={active === id ? 'location' : undefined}
+          onClick={() => setOpen(null)}><span>{en ? english : pt}</span></Link>)}
+        {compact && <Link className="nav-explore-link" to="/explorar" onClick={() => setOpen(null)}>
+          <b aria-hidden="true">✦</b><span>{en ? 'Explore' : 'Explorar'}</span><b aria-hidden="true">✦</b>
+        </Link>}
+      </div>
+    </div>
+  )
+  const explore = <ExploreMenu key="explore" expanded={open === 'explore'} item={item} buttonRef={exploreButton}
+    onToggle={() => setOpen(open === 'explore' ? null : 'explore')} onClose={() => setOpen(null)} />
+
+  return <div className="header-center" ref={nav}>
+    {compact && !mobile ? [explore, primary] : [primary, explore]}
+  </div>
 }
 
 function ExploreMenu({ expanded, item, buttonRef, onToggle, onClose }: {
@@ -188,7 +192,7 @@ export function TopNav() {
   const controls = <UtilityControls key="header-tools"/>
   const navigation = archive
     ? <Link key="back" to={links.portfolio("/")} className="back-portfolio"><ArrowLeft size={17}/>{en ? 'Back to portfolio' : 'Voltar ao portfólio'}</Link>
-    : <PortfolioNavigation key="portfolio-nav"/>
+    : <PortfolioNavigation key="portfolio-nav" mobile={mobile}/>
 
   return <header className={'studio-header ' + (archive ? 'archive-header' : 'portfolio-header')}
     data-scrolled={!archive && scrolled}>

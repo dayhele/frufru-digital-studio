@@ -312,6 +312,9 @@
     transition-delay: 0s;
   }
 }
+@media(47rem < width <= 65rem) {
+  .main-navigation .nav-pill { inset-inline: auto 0; }
+}
 @media (max-width: 47rem), (hover: none) and (pointer: coarse) {
   .site-gradient { display: none; }
   .studio[data-theme='dark'] {
