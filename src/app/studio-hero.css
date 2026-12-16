@@ -107,9 +107,6 @@
 .nav-pill, .compact-nav, .segmented, .explore-toggle { background: var(--paper); border: 1.5px solid var(--chocolate); border-radius: 999px; }
 .nav-pill { display: flex; align-items: center; padding: .2rem .55rem; }
 .nav-pill a { padding: .75rem clamp(.46rem,1vw,1.05rem); font-size: .88rem; font-weight: 650; white-space: nowrap; }
-.nav-pill a > span { position: relative; display: inline-block; }
-.nav-pill a > span::after { content: ''; position: absolute; top: calc(50% + .6rem); inset-inline: 2px; height: 3px; border-radius: 4px; background: var(--blush); transform: scaleX(0); transition: transform .2s; }
-.nav-pill a:is(:focus-visible,[aria-current]) > span::after { transform: scaleX(1); }
 .nav-explore-link { display: flex; align-items: center; gap: .4em; }
 .compact-nav { display: none; width: 2.8rem; height: 2.8rem; place-items: center; }
 .compact-nav-icon { display: grid; place-items: center; }

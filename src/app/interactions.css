@@ -52,7 +52,15 @@
 
 .folder-tab::before { transition: background-color .18s ease-out; }
 .explore-list a { transition: background-color .18s ease-out; }
-:is(.back-portfolio,.archive-index,.site-footer nav a) { text-underline-offset: .28em; text-decoration-color: var(--blush); }
+:is(.back-portfolio,.archive-index) { text-underline-offset: .28em; text-decoration-color: var(--blush); }
+
+:is(.nav-pill,.site-footer nav) a > span { position: relative; display: inline-block; }
+:is(.nav-pill,.site-footer nav) a > span::after {
+  content: ''; position: absolute; top: calc(50% + .6rem); inset-inline: 2px;
+  height: 3px; border-radius: 4px; background: var(--blush);
+  transform: scaleX(0); transition: transform .2s;
+}
+:is(.nav-pill,.site-footer nav) a:is(:focus-visible,[aria-current]) > span::after { transform: scaleX(1); }
 
 .service-faq details { transition: translate .18s ease-out, box-shadow .18s ease-out; }
 .service-faq summary { transition: background-color .18s ease-out; }
@@ -65,10 +73,10 @@
 @media (hover: hover) and (pointer: fine) {
   .folder-tab:not([aria-selected='true'],[aria-current]):hover { translate: 0 var(--action-lift); }
   .folder-tab:hover::before { background-color: color-mix(in srgb,var(--tab) 79%,var(--paper)); }
-  .nav-pill a:hover > span::after { transform: scaleX(1); }
+  :is(.nav-pill,.site-footer nav) a:hover > span::after { transform: scaleX(1); }
   .explore-list a:hover { background-color: color-mix(in srgb,var(--paper) 76%,var(--blush)); }
   .explore-list a:hover > svg { translate: max(0px,var(--action-press)); }
-  :is(.back-portfolio,.archive-index,.site-footer nav a):hover { text-decoration-line: underline; }
+  :is(.back-portfolio,.archive-index):hover { text-decoration-line: underline; }
   .service-faq summary:hover { background-color: color-mix(in srgb,var(--paper) 70%,var(--blush)); }
   .service-faq details:not([open]):has(> summary:hover:not(:active)) {
     translate: 0 var(--action-lift);
@@ -78,6 +86,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .studio { --action-lift: 0px; --action-press: 0px; }
-  .studio .explore-list a > svg,.studio .nav-pill a > span::after { transition: none; }
+  .studio .explore-list a > svg,:is(.nav-pill,.site-footer nav) a > span::after { transition: none; }
 }
 
