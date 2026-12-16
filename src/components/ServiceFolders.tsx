@@ -55,13 +55,13 @@ const services = [
   },
   {
     key: 'web-product',
-    tab: { pt: ['Web e', 'Produto'], en: ['Web &', 'Product'] },
+    tab: { pt: ['Sites e', 'apps'], en: ['Web &', 'Product'] },
     cover: { kind: 'generative', pattern: 'grid', background: 'cloud', accent: 'cream', glyph: "▤", alt: '' },
     Icon: PanelsTopLeft,
     pt: {
-      title: 'Web design e design de produto',
-      description: 'Do design das telas ao protótipo navegável de sites e apps, para visualizar a experiência e testar os fluxos antes da implementação.',
-      deliverables: ['Design de páginas e telas responsivas', 'Protótipo navegável de sites e apps', 'Style guide e ícones para a interface'],
+      title: 'Design digital',
+      description: 'Crio interfaces para sites, apps e outros produtos digitais. Com um protótipo navegável, você pode experimentar como as telas funcionam antes do desenvolvimento.',
+      deliverables: ['Design de páginas para sites e telas para apps', 'Protótipos navegáveis de sites e apps', 'Guia de estilo e ícones da interface'],
     },
     en: {
       title: 'Web and product design',

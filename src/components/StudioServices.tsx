@@ -4,7 +4,7 @@ import { useStudio } from './StudioPreferences'
 
 const timelines = [
   { pt: 'Branding ou identidade visual', en: 'Branding or visual identity', estimate: '4–6' },
-  { pt: 'Web design ou design de produto com escopo definido', en: 'Web or product design with a defined scope', estimate: '4–6' },
+  { pt: 'Design digital (sites e apps)', en: 'Digital design (websites and apps)', estimate: '4–8' },
   { pt: 'Ilustração avulsa', en: 'A single illustration', estimate: '2–3' },
   { pt: 'Peça avulsa simples', en: 'A simple one-off piece', estimate: '1–2' },
   { pt: 'Pacote para redes sociais ou kit de peças', en: 'Social media package or set of design assets', estimate: '2–4' },
