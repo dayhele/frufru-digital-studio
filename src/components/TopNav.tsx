@@ -1,6 +1,6 @@
 import { useStudioLinks } from '@/hooks/useStudioLinks'
 import { currentTool } from '@/lib/toolHosts'
-import { ArrowLeft, ArrowRight, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronDown, Moon, Sun } from 'lucide-react'
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, useLocation } from 'react-router'
 import { folders as discovery } from '@/lib/areas'
@@ -14,6 +14,7 @@ const sections = [
 ]
 
 const mobileHeaderQuery = window.matchMedia('(max-width: 47rem)')
+const compactNavigationQuery = window.matchMedia('(max-width: 65rem)')
 
 function subscribeToMobileHeader(update: () => void) {
   mobileHeaderQuery.addEventListener('change', update)
@@ -22,8 +23,16 @@ function subscribeToMobileHeader(update: () => void) {
 
 const isMobileHeader = () => mobileHeaderQuery.matches
 
+function subscribeToCompactNavigation(update: () => void) {
+  compactNavigationQuery.addEventListener('change', update)
+  return () => compactNavigationQuery.removeEventListener('change', update)
+}
+
+const isCompactNavigation = () => compactNavigationQuery.matches
+
 function PortfolioNavigation() {
   const { en } = useStudio()
+  const compact = useSyncExternalStore(subscribeToCompactNavigation, isCompactNavigation)
   const [active, setActive] = useState('inicio')
   useEffect(() => {
     function update() {
@@ -76,11 +85,13 @@ function PortfolioNavigation() {
   return (<div className="header-center" ref={nav}>
         <div className="main-navigation">
           <button type="button" className="compact-nav" ref={navButton} aria-controls="primary-links" aria-expanded={open === 'nav'}
-            aria-label={en ? 'Navigation' : 'Navegação'} onClick={() => setOpen(open === 'nav' ? null : 'nav')}>{open === 'nav' ? <X/> : <Menu/>}</button>
-          <div id="primary-links" className="nav-pill" data-open={open === 'nav'}>
+            aria-label={en ? 'Navigation' : 'Navegação'} onClick={() => setOpen(open === 'nav' ? null : 'nav')}>
+            <span className="compact-nav-icon" aria-hidden="true"><span/><span/><span/></span>
+          </button>
+          <div id="primary-links" className="nav-pill" data-open={open === 'nav'} inert={compact && open !== 'nav'}>
             {sections.map(([id, pt, english]) => <Link key={id} to={'/#' + id}
               aria-current={active === id ? 'location' : undefined}
-              onClick={() => setOpen(null)}>{en ? english : pt}</Link>)}
+              onClick={() => setOpen(null)}><span>{en ? english : pt}</span></Link>)}
           </div>
         </div>
         <ExploreMenu expanded={open === 'explore'} item={item} buttonRef={exploreButton}
