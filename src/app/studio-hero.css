@@ -109,7 +109,7 @@
 .nav-pill a { padding: .75rem clamp(.46rem,1vw,1.05rem); font-size: .88rem; font-weight: 650; white-space: nowrap; }
 .nav-pill a > span { position: relative; display: inline-block; }
 .nav-pill a > span::after { content: ''; position: absolute; top: calc(50% + .6rem); inset-inline: 2px; height: 3px; border-radius: 4px; background: var(--blush); transform: scaleX(0); transition: transform .2s; }
-.nav-pill a:is(:hover,[aria-current]) > span::after { transform: scaleX(1); }
+.nav-pill a:is(:focus-visible,[aria-current]) > span::after { transform: scaleX(1); }
 .nav-explore-link { display: flex; align-items: center; gap: .4em; }
 .compact-nav { display: none; width: 2.8rem; height: 2.8rem; place-items: center; }
 .compact-nav-icon { display: grid; place-items: center; }
@@ -155,7 +155,6 @@
 .explore-list a:nth-child(2) > span { background: var(--blush); }
 .explore-list a:nth-child(3) > span { background: var(--lime); }
 .explore-list a > svg { margin-left: auto; transition: translate .2s; }
-.explore-list a:hover > svg { translate: 2px; }
 .segmented {
   --switch-padding: .2rem;
   --switch-option-width: 1.9rem;
@@ -266,8 +265,6 @@
 .hero-actions a { display: inline-flex; align-items: center; justify-content: center; gap: .8rem; min-height: 3rem; padding: .6rem 1.15rem; border: 2px solid var(--chocolate); border-radius: .7rem; background: var(--paper); color: var(--chocolate); box-shadow: 3px 4px var(--chocolate); font-weight: 720; transition: transform .15s,box-shadow .15s; }
 .hero-actions svg { width: 1.08rem; }
 .hero-actions a:first-child { background: var(--apricot); }
-:is(.explore-toggle,.hero-actions a):hover { transform: translate(1px,1px); box-shadow: 2px 3px var(--chocolate); }
-:is(.explore-toggle,.hero-actions a):active { transform: translate(3px,4px); box-shadow: 0 0 var(--chocolate); }
 .service-strip { display: inline-flex; align-items: center; gap: .65rem; margin-top: var(--section-gap); padding: .45rem .8rem; color: var(--chocolate); background: var(--paper); border: 1px solid var(--chocolate); border-radius: 2rem; font-size: clamp(.57rem,.78vw,.7rem); font-weight: 700; line-height: 1.2; letter-spacing: .065em; text-transform: uppercase; }
 .service-strip i {
   --status-green: var(--color-green);

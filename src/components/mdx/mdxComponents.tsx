@@ -9,7 +9,7 @@ export const mdxComponents: MDXComponents = {
   p: (props) => <p className="mt-[var(--text-gap)] text-lg leading-[1.75] text-ink" {...props} />,
   ul: (props) => <ul className="mt-[var(--text-gap)] list-disc space-y-2 pl-6 text-lg leading-relaxed text-ink marker:text-ink" {...props} />,
   ol: (props) => <ol className="mt-[var(--text-gap)] list-decimal space-y-2 pl-6 text-lg leading-relaxed text-ink marker:font-bold" {...props} />,
-  a: (props) => <a className="font-bold underline decoration-pink decoration-4 underline-offset-4 hover:bg-pink" {...props} />,
+  a: (props) => <a className="font-bold underline decoration-pink decoration-4 underline-offset-4 hover:bg-pink hover:text-ink motion-safe:transition-colors" {...props} />,
   strong: (props) => <strong className="font-extrabold" {...props} />,
   blockquote: (props) => (
     <blockquote

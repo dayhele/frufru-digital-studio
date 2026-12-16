@@ -385,7 +385,7 @@ export default function PackagingStudio({ templates }: { templates: PackagingTem
                     title={en ? swatch.en : swatch.label}
                     onClick={() => setColor(swatch.token)}
                     className={cn(
-                      'h-11 w-11 rounded-full border-[3px] border-ink',
+                      'color-swatch h-11 w-11 rounded-full border-[3px] border-ink',
                       surfaceClass[swatch.token],
                       selected ? 'shadow-brutal-sm ring-[3px] ring-ink ring-offset-2 ring-offset-cream' : 'brutal-press-sm',
                     )}

@@ -499,7 +499,7 @@ export default function BoxViewer(props: BoxViewerProps) {
             aria-label={en ? { left: 'Rotate left', right: 'Rotate right', closer: 'Zoom in', farther: 'Zoom out', reset: 'Reset view' }[action] : controlLabel}
             title={en ? { left: 'Rotate left', right: 'Rotate right', closer: 'Zoom in', farther: 'Zoom out', reset: 'Reset view' }[action] : controlLabel}
             onClick={() => setCommand((previous) => ({ action, id: (previous?.id ?? 0) + 1 }))}
-            className="flex h-11 w-11 items-center justify-center rounded-lg border-2 border-ink bg-cream text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className="viewer-control flex h-11 w-11 items-center justify-center rounded-lg border-2 border-ink bg-cream text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             <Icon size={20} strokeWidth={2.5} aria-hidden="true" />
           </button>

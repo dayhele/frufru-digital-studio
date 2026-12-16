@@ -119,44 +119,13 @@
 
 /* ─────────────────────────── Utilitários ─────────────────────────── */
 
-/* Botão de arcade: afunda 2px no hover e encosta no active. */
+/* Sombra dos botões e chips. */
 @utility brutal-press {
   box-shadow: 4px 4px 0 0 var(--brutal-shadow-color, var(--color-ink));
-  transition:
-    transform 110ms cubic-bezier(0.23, 1, 0.32, 1),
-    box-shadow 110ms cubic-bezier(0.23, 1, 0.32, 1);
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover:not(:disabled) {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 0 var(--brutal-shadow-color, var(--color-ink));
-    }
-  }
-
-  &:active:not(:disabled) {
-    transform: translate(4px, 4px);
-    box-shadow: 0 0 0 0 var(--brutal-shadow-color, var(--color-ink));
-  }
 }
 
-/* Versão compacta (botões pequenos e chips): sombra de 2px que some ao pressionar. */
 @utility brutal-press-sm {
   box-shadow: 2px 2px 0 0 var(--brutal-shadow-color, var(--color-ink));
-  transition:
-    transform 110ms cubic-bezier(0.23, 1, 0.32, 1),
-    box-shadow 110ms cubic-bezier(0.23, 1, 0.32, 1);
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover:not(:disabled) {
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0 0 var(--brutal-shadow-color, var(--color-ink));
-    }
-  }
-
-  &:active:not(:disabled) {
-    transform: translate(2px, 2px);
-    box-shadow: 0 0 0 0 var(--brutal-shadow-color, var(--color-ink));
-  }
 }
 
 /* Cartão clicável: mesmo gesto, partindo da sombra de 4px. */

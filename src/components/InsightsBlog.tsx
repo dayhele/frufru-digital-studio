@@ -135,7 +135,7 @@ function PostCard({ post, large = false }: { post: InsightPost; large?: boolean 
           large ? 'aspect-[16/9] border-b-[3px]' : 'aspect-[16/9] border-b-[3px] sm:aspect-auto sm:w-40 sm:border-b-0 sm:border-r-[3px]',
         )}
       >
-        <CoverArt cover={post.cover} className="transition-transform duration-500 group-hover:scale-[1.04]" />
+        <CoverArt cover={post.cover} className="motion-safe:transition-transform duration-500 motion-safe:group-hover:scale-[1.04]" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-3 bg-cream p-[var(--card-space)]">
         <div className="flex flex-wrap items-center gap-2">

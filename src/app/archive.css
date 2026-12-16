@@ -22,7 +22,6 @@ html:has(.studio[data-theme=dark]) { background-color: #000; scrollbar-color: va
 .archive-header { position: relative; border-bottom: 1px solid var(--chocolate); }
 .archive-header .studio-bar { padding-block: 1rem; }
 .back-portfolio,.archive-index { display: inline-flex; align-items: center; gap: .45rem; font-weight: 680; }
-.back-portfolio:hover,.archive-index:hover,.site-footer nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .explore-list a.explore-all { justify-content: space-between; font-size: .8rem; min-height: 2.5rem; }
 .studio-section,.site-footer,#projetos,#contato { color: var(--page-text); }
 :is(.studio-section:not(.studio-socials),.site-footer,.archive-header) { background-color: var(--page-surface); }
@@ -197,9 +196,7 @@ html:has(.studio[data-theme=dark]) { background-color: #000; scrollbar-color: va
 @keyframes service-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .service-carousel-buttons { display: flex; gap: .4rem; margin-inline-start: auto; }
 .service-carousel-buttons button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1.5px solid var(--chocolate); border-radius: .6rem; background: var(--paper); color: var(--chocolate); }
-.service-carousel-buttons button:hover { background: color-mix(in srgb,var(--tab) 48%,var(--paper)); }
 .service-carousel-buttons .service-playback { display: none; background: transparent; color: inherit; border-color: color-mix(in srgb,currentColor 45%,transparent); }
-.service-carousel-buttons .service-playback:hover { color: var(--chocolate); }
 .service-extras-grid > li,.service-faq details { border: 2px solid var(--chocolate); border-radius: .8rem; background: var(--paper); color: var(--chocolate); box-shadow: 3px 4px var(--page-shadow); }
 .service-card-heading {
   display: flex;
@@ -444,8 +441,6 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
 }
 .social-cards a[data-network='behance'] { --social-accent: var(--lime); }
 .social-cards a[data-network='linkedin'] { --social-accent: var(--sky); }
-.social-cards a:is(:hover,:focus-visible) { background: color-mix(in srgb,var(--paper) 76%,var(--social-accent)); }
-.social-cards a:active { translate: 2px 2px; box-shadow: 1px 2px var(--page-shadow); }
 .social-mark { display: grid; place-items: center; width: 4.35rem; aspect-ratio: 1; border: 1.5px solid var(--chocolate); border-radius: 1rem; background: var(--social-accent); }
 .social-profile { display: grid; gap: .22rem; min-width: 0; overflow-wrap: anywhere; }
 .social-profile strong { font: 400 clamp(1.2rem,2.2vw,1.7rem)/1.1 var(--font-display); }
@@ -474,7 +469,6 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
 .surface-blog { --tab: var(--blush); }
 .folder-tab::before { content:''; position:absolute; inset: 0; background: var(--tab); border: 2px solid var(--chocolate); border-radius: .8rem .9rem 0 0; transform: perspective(120px) rotateX(12deg); transform-origin: bottom; z-index: -1; }
 .folder-tab span { display: flex; align-items: center; gap: .5rem; }
-.folder-tab:hover { translate: 0 -2px; }
 .folder-tab:is([aria-current],[aria-selected=true]) { font-weight: 800; }
 .folder-tab:is([aria-current],[aria-selected=true])::before { top: -.25rem; bottom: -4px; border-bottom-color: var(--tab); }
 .folder-tab:is([aria-current],[aria-selected=true]) span { text-decoration: underline; text-underline-offset: 4px; }
@@ -497,7 +491,6 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
 .blog-search-input::-webkit-search-cancel-button { appearance: none; }
 #insights .blog-search-input:focus { outline: none; box-shadow: none; }
 .blog-search-clear { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .55rem; }
-.blog-search-clear:hover { background: var(--blush); }
 #insights .blog-search-clear:focus-visible { outline: 2px solid var(--chocolate); outline-offset: -4px; box-shadow: none; }
 @media (forced-colors: active) {
   .studio form .form-field:focus,.studio input:is(.form-consent,[type='range']):focus { outline-color: Highlight; }
@@ -524,8 +517,6 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
 .file-entry h2 { max-width: 14ch; font: 400 clamp(2.5rem,5.2vw,4.7rem)/1 var(--font-display); letter-spacing: -.045em; text-wrap: balance; }
 .file-entry p { max-width: 43ch; margin-block: var(--text-gap) var(--section-gap); font-size: clamp(1rem,1.5vw,1.15rem); line-height: 1.5; }
 .file-action { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .5rem 1rem; font-weight: 700; background: var(--paper); border: 2px solid var(--chocolate); border-radius: .45rem; box-shadow: 2px 3px var(--action-shadow,var(--chocolate)); }
-.file-action:hover { box-shadow: 3px 4px var(--action-shadow,var(--chocolate)); }
-.file-action:active { box-shadow: none; translate: 2px 3px; }
 .file-photo { --reveal-rest-angle: -3deg; position: relative; width: 100%; max-width: 24rem; justify-self: center; aspect-ratio: 1.2; padding: .55rem .55rem 1.1rem; background: var(--paper); rotate: var(--reveal-rest-angle); box-shadow: 1px 3px 5px color-mix(in srgb,var(--chocolate) 20%,transparent); }
 .file-photo::before,.file-photo::after { content: ''; position: absolute; z-index: 1; width: 24%; height: 8%; background: color-mix(in srgb,var(--paper) 47%,var(--lime)); opacity: .94; clip-path: polygon(0 5%,97% 0,100% 93%,3% 100%); }
 .file-photo::before { top: 1%; left: -5%; rotate: -27deg; }
@@ -641,7 +632,7 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
   .about-frufru-stamp-area { justify-self: center; }
   .about-steps { grid-template-columns: minmax(0,1fr); }
 }
-@media(prefers-reduced-motion:reduce) { .archive-page,.service-panel[data-active=true] { animation:none; } .folder-tab:hover { translate:none; } }
+@media(prefers-reduced-motion:reduce) { .archive-page,.service-panel[data-active=true] { animation:none; } }
 
 .edition-archive li a { display:flex; align-items:center; gap:1rem; padding-block:1rem; border-bottom:1px solid currentColor; }
 .studio[data-theme=dark] .archive-page .tool-cards a:focus-visible { outline-color:var(--sky); }

@@ -205,7 +205,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
       <div className="relative min-h-0 flex-1 overflow-hidden border-b-[3px] border-ink">
         <CoverArt
           cover={project.cover}
-          className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          className="motion-safe:transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
         />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {project.disciplines.map((d) => (
