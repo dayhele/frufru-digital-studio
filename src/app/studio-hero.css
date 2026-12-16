@@ -207,7 +207,7 @@
 .studio-hero {
   position: relative; isolation: isolate; display: grid; align-content: center; min-height: 100svh;
   padding-block: clamp(8rem,15svh,10rem) 6rem; color: var(--cover-text);
-  background-image: linear-gradient(to bottom,transparent calc(100% - 6rem),var(--page-surface));
+  background-image: linear-gradient(to bottom,transparent calc(100% - 6rem),var(--page-surface)),var(--section-glow,none);
 }
 .studio-hero::before, .studio-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; mask-image: linear-gradient(to bottom,var(--chocolate) calc(100% - 6rem),transparent); }
 .studio-hero::before { background-image: linear-gradient(to right,currentColor 1px,transparent 1px),linear-gradient(to bottom,currentColor 1px,transparent 1px); background-size: var(--studio-grid-size) var(--studio-grid-size); opacity: .105; animation: backdrop-enter 1.05s ease-out backwards; }
@@ -310,9 +310,29 @@
     transition-delay: 0s;
   }
 }
+@media (max-width: 47rem), (hover: none) and (pointer: coarse) {
+  .site-gradient { display: none; }
+  .studio[data-theme='dark'] {
+    --cover-rose: color-mix(in srgb,var(--blush) 43%,var(--cover-base));
+    --cover-blue: color-mix(in srgb,var(--sky) 56%,var(--cover-base));
+    --cover-orange: color-mix(in srgb,var(--apricot) 43%,var(--cover-base));
+    --cover-green: color-mix(in srgb,color-mix(in srgb,var(--lime) 68%,var(--sky)) 47%,var(--cover-base));
+  }
+  :is(.studio-hero,.paper-dots,#contato,.studio-socials,.archive-desk) {
+    --section-glow:
+      radial-gradient(ellipse 45% 13rem at calc(var(--glow-anchor-x) - 24%) calc(var(--glow-anchor-y) - 4rem),color-mix(in srgb,var(--cover-orange) 74%,transparent),transparent),
+      radial-gradient(ellipse 49% 14rem at calc(var(--glow-anchor-x) + 14%) calc(var(--glow-anchor-y) - 2rem),color-mix(in srgb,var(--cover-rose) 74%,transparent),transparent),
+      radial-gradient(ellipse 45% 13rem at calc(var(--glow-anchor-x) - 19%) calc(var(--glow-anchor-y) + 5rem),color-mix(in srgb,var(--cover-green) 71%,transparent),transparent),
+      radial-gradient(ellipse 53% 15rem at calc(var(--glow-anchor-x) + 22%) calc(var(--glow-anchor-y) + 7rem),color-mix(in srgb,var(--cover-blue) 75%,transparent),transparent);
+  }
+  .studio-hero { --glow-anchor-x: 55%; --glow-anchor-y: 53%; }
+  .paper-dots { --glow-anchor-x: 53%; --glow-anchor-y: 17rem; }
+  #contato { --glow-anchor-x: 40%; --glow-anchor-y: 16rem; }
+  .studio-socials { --glow-anchor-x: 52%; --glow-anchor-y: 47%; }
+  .archive-desk { --glow-anchor-x: 64%; --glow-anchor-y: 11rem; }
+}
+
 @media(max-width: 47rem) {
-  .site-gradient { --glow-rest-x: 52vw; --glow-rest-y: 54svh; }
-  .site-gradient::before { width: clamp(17rem,92vw,32rem); height: auto; aspect-ratio: 1; }
   .studio-bar { flex-wrap: wrap; gap: .7rem; padding-block: .9rem; }
   .segmented { min-height: 2.75rem; }
   .portfolio-header { top: max(.55rem,env(safe-area-inset-top)); }

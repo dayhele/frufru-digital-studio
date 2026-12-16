@@ -304,6 +304,7 @@ html:has(.studio[data-theme=dark]) { background-color: #000; scrollbar-color: va
   padding-block: var(--section-space);
   background-image:
     linear-gradient(to bottom,var(--page-surface) var(--contact-pattern-start),transparent 4rem 68%,var(--page-surface) var(--contact-pattern-end)),
+    var(--section-glow,none),
     radial-gradient(ellipse 51% 46% at 20% 49%,color-mix(in srgb,var(--blush) 17%,transparent),transparent);
 }
 #contato::before,.studio-socials::before,.studio-socials::after {
@@ -384,8 +385,8 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
 }
 .studio-socials::after {
   z-index: -2;
-  background-image: linear-gradient(115deg,color-mix(in srgb,var(--apricot) 18%,transparent),
-    color-mix(in srgb,var(--blush) 22%,transparent) 48%,color-mix(in srgb,var(--sky) 24%,transparent));
+  background-image: var(--section-glow,linear-gradient(115deg,color-mix(in srgb,var(--apricot) 18%,transparent),
+    color-mix(in srgb,var(--blush) 22%,transparent) 48%,color-mix(in srgb,var(--sky) 24%,transparent)));
   mask-image: linear-gradient(transparent 1rem,#000 var(--social-fade-in) max(calc(100% - 5rem),78%),transparent);
 }
 .studio-socials h2 { max-width: 22ch; text-wrap: balance; }
@@ -422,8 +423,9 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
   background-image:
     linear-gradient(to bottom,var(--page-surface),transparent 4rem,transparent calc(100% - 4rem),var(--page-surface)),
     linear-gradient(to right,var(--archive-grid-line) 1px,transparent 1px),
-    linear-gradient(to bottom,var(--archive-grid-line) 1px,transparent 1px);
-  background-size: 100% 100%, var(--studio-grid-size) var(--studio-grid-size), var(--studio-grid-size) var(--studio-grid-size);
+    linear-gradient(to bottom,var(--archive-grid-line) 1px,transparent 1px),
+    var(--section-glow,none);
+  background-size: auto, var(--studio-grid-size) var(--studio-grid-size), var(--studio-grid-size) var(--studio-grid-size), auto, auto, auto, auto;
 }
 .archive-intro :is(h1,h2) { font: 400 clamp(2.6rem,5.6vw,5.1rem)/1 var(--font-display); letter-spacing: -.045em; }
 .archive-intro p { font: 400 clamp(1.35rem,2.2vw,1.85rem)/1.22 var(--font-accent); max-width: 47ch; margin-top: var(--text-gap); }

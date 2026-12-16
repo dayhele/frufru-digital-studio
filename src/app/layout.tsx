@@ -79,6 +79,7 @@ function PageGradient() {
     const element = layer.current
     if (!element || reduced) return
 
+    const staticGradient = window.matchMedia('(max-width: 47rem), (hover: none) and (pointer: coarse)')
     let pointer: { x: number; y: number } | null = null
     let frame = 0
     const paint = () => {
@@ -102,10 +103,10 @@ function PageGradient() {
       element.style.setProperty('--glow-y', `${y}px`)
     }
     const schedule = () => {
-      if (pointer && !frame) frame = requestAnimationFrame(paint)
+      if (!staticGradient.matches && pointer && !frame) frame = requestAnimationFrame(paint)
     }
     const follow = ({ pointerType, clientX, clientY }: PointerEvent) => {
-      if (pointerType !== 'mouse') return
+      if (staticGradient.matches || pointerType !== 'mouse') return
       pointer = { x: clientX, y: clientY }
       schedule()
     }
