@@ -234,37 +234,13 @@ html:has(.studio[data-theme=dark]) { background-color: #000; scrollbar-color: va
   list-style: none;
 }
 .service-faq summary::-webkit-details-marker { display: none; }
-.service-faq details[open] summary svg { rotate: 180deg; }
+.service-faq details[open]:not([data-faq-closing]) summary svg { rotate: 180deg; }
 #faq-servicos summary:focus-visible { outline: 2px solid var(--chocolate); outline-offset: -4px; }
-.service-faq-answer { display: grid; grid-template-rows: 1fr; }
-.service-faq-clip { min-height: 0; overflow: hidden; }
+.service-faq-answer { overflow: hidden; }
 .service-faq-copy { padding: 0 var(--card-space) var(--card-space); line-height: 1.55; }
 .service-faq-answer p { max-width: 68ch; }
 @media(prefers-reduced-motion:no-preference) {
   .service-faq summary svg { transition: rotate .28s ease-out; }
-  .service-faq details[open] .service-faq-answer { animation: faq-expand .32s cubic-bezier(.22,.65,.3,1); }
-  @keyframes faq-expand {
-    from { grid-template-rows: 0fr; opacity: 0; }
-    to { grid-template-rows: 1fr; opacity: 1; }
-  }
-  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
-    .service-faq details::details-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      overflow: hidden;
-      opacity: 0;
-      transition:
-        grid-template-rows .32s cubic-bezier(.22,.65,.3,1),
-        opacity .24s ease-out,
-        content-visibility .32s allow-discrete;
-    }
-    .service-faq details[open]::details-content {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-    .service-faq .service-faq-answer { min-height: 0; overflow: hidden; }
-    .service-faq details[open] .service-faq-answer { animation: none; }
-  }
 }
 .service-timelines { max-width: 42rem; margin-block: var(--text-gap); }
 .service-timelines div { display: flex; justify-content: space-between; gap: var(--text-gap); padding-block: .45rem; border-top: 1px solid color-mix(in srgb,var(--chocolate) 22%,transparent); }

@@ -1,6 +1,38 @@
 import { ChevronDown, FileText, Layers, Package, PanelsTopLeft } from 'lucide-react'
+import type { MouseEvent } from 'react'
 import { ServiceFolders } from './ServiceFolders'
 import { useStudio } from './StudioPreferences'
+
+function animateFaqToggle(event: MouseEvent<HTMLElement>) {
+  const details = event.currentTarget.parentElement
+  const answer = event.currentTarget.nextElementSibling
+  if (!(details instanceof HTMLDetailsElement) || !(answer instanceof HTMLElement)
+    || typeof answer.animate !== 'function' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  event.preventDefault()
+  const opening = !details.open || details.hasAttribute('data-faq-closing')
+  const height = details.open ? answer.offsetHeight : 0
+  const opacity = details.open ? getComputedStyle(answer).opacity : 0
+  const running = answer.getAnimations().find(animation => animation.id === 'faq-toggle')
+  if (running) {
+    running.onfinish = null
+    running.cancel()
+  }
+
+  details.open = true
+  details.toggleAttribute('data-faq-closing', !opening)
+  const endHeight = opening ? answer.offsetHeight : 0
+  const animation = answer.animate(
+    [{ height: `${height}px`, opacity }, { height: `${endHeight}px`, opacity: opening ? 1 : 0 }],
+    { duration: 320, easing: 'cubic-bezier(.22,.65,.3,1)', fill: 'both' },
+  )
+  animation.id = 'faq-toggle'
+  animation.onfinish = () => {
+    details.open = opening
+    details.removeAttribute('data-faq-closing')
+    animation.cancel()
+  }
+}
 
 const timelines = [
   { pt: 'Branding ou identidade visual', en: 'Branding or visual identity', estimate: '4–6' },
@@ -156,11 +188,9 @@ export function StudioServices() {
           <div className="service-faq-list">
             {faqs.map(({ question, answer }) => (
               <details key={question} data-scroll-reveal="">
-                <summary>{question}<ChevronDown size={19} aria-hidden="true"/></summary>
+                <summary onClick={animateFaqToggle}>{question}<ChevronDown size={19} aria-hidden="true"/></summary>
                 <div className="service-faq-answer">
-                  <div className="service-faq-clip">
-                    <div className="service-faq-copy">{answer}</div>
-                  </div>
+                  <div className="service-faq-copy">{answer}</div>
                 </div>
               </details>
             ))}
