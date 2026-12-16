@@ -164,7 +164,7 @@ export function LeadForm({ kind }: { kind: LeadKind }) {
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div className="min-w-0">
                   <label htmlFor={`${id}-project-type`} className={labelClasses}>{en ? 'Project type' : 'Tipo de projeto'}</label>
-                  <select id={`${id}-project-type`} name="projectType" defaultValue="" required className={inputClasses}>
+                  <select id={`${id}-project-type`} name="projectType" defaultValue="" required className={`${inputClasses} project-type-select`}>
                     <option value="" disabled>{en ? 'Choose an option' : 'Selecione uma opção'}</option>
                     {projectTypes.map(type => (
                       <option key={type.value} value={type.value}>{en ? type.en : type.pt}</option>
@@ -205,7 +205,7 @@ export function LeadForm({ kind }: { kind: LeadKind }) {
             </>
           )}
           <label className="mt-5 flex items-start gap-3 text-sm leading-relaxed">
-            <input name="consent" type="checkbox" required className="mt-1 size-5 shrink-0 accent-ink" />
+            <input name="consent" type="checkbox" required className="form-consent mt-1 size-5 shrink-0 accent-ink" />
             <span>{project ? (en ? "I agree to the use of these details to respond to my project enquiry." : "Autorizo o uso destes dados para responder ao meu pedido de projeto.") : (en ? "I’d like to receive updates and resource packs by email. I can request to be removed from the list at any time." : "Quero receber novidades e packs por e-mail. Posso solicitar a saída da lista a qualquer momento.")}</span>
           </label>
           {!leadsConfigured ? <p className="mt-4 text-sm font-semibold">{project
