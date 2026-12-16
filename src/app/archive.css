@@ -550,6 +550,7 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
   .service-panel-art { justify-self: center; max-width: 100%; aspect-ratio: 2.65; }
   .service-carousel-buttons { order: -1; margin-inline-start: 0; }
   .service-carousel-buttons .service-playback { display: grid; }
+  .about-studio { padding-block-start: 1.5rem; }
   .about-intro { grid-template-columns: minmax(0,1fr); grid-template-areas: 'story' 'board'; }
   .about-board { width: min(100%,30rem); justify-self: center; }
   .about-steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
