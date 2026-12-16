@@ -92,6 +92,9 @@ function PortfolioNavigation() {
             {sections.map(([id, pt, english]) => <Link key={id} to={'/#' + id}
               aria-current={active === id ? 'location' : undefined}
               onClick={() => setOpen(null)}><span>{en ? english : pt}</span></Link>)}
+            {compact && <Link to="/explorar" onClick={() => setOpen(null)}>
+              <span>{en ? 'Explore' : 'Explorar'}</span>
+            </Link>}
           </div>
         </div>
         <ExploreMenu expanded={open === 'explore'} item={item} buttonRef={exploreButton}
