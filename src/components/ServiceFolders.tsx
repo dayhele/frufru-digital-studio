@@ -131,24 +131,6 @@ export function ServiceFolders() {
     timer.current?.getAnimations()[0]?.updatePlaybackRate(8 / duration)
   }, [active, hovered, mobile, reducedMotion])
 
-  useEffect(() => {
-    const strip = tabStrip.current
-    const tab = strip?.querySelector<HTMLButtonElement>('[aria-selected="true"]')
-    if (!strip || !tab) return
-
-    const keepTabVisible = (behavior: ScrollBehavior) => {
-      if (strip.scrollWidth <= strip.clientWidth) return
-      const leftEdge = tab.offsetLeft - 4
-      const rightEdge = tab.offsetLeft + tab.offsetWidth + 4
-      const left = Math.min(leftEdge, Math.max(strip.scrollLeft, rightEdge - strip.clientWidth))
-      if (left !== strip.scrollLeft) strip.scrollTo({ left, behavior })
-    }
-    keepTabVisible(reducedMotion ? 'instant' : 'smooth')
-    const revealOnResize = () => keepTabVisible('instant')
-    window.addEventListener('resize', revealOnResize)
-    return () => window.removeEventListener('resize', revealOnResize)
-  }, [active, reducedMotion])
-
   function changeTab(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const destinations: Record<string, number> = {
       ArrowLeft: wrapTab(index - 1),
