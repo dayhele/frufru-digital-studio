@@ -116,6 +116,15 @@
 @keyframes preview-enter { from { opacity: 0; transform: translateY(65%); } }
 .explore-chevron { transition: transform .25s; }
 .explore-toggle[aria-expanded='true'] .explore-chevron { transform: rotate(180deg); }
+@media(width > 65rem) {
+  .header-center { --header-menu-height: 3.375rem; }
+  .header-center :is(.nav-pill,.explore-toggle) {
+    block-size: var(--header-menu-height);
+    padding-block: 0;
+  }
+  .header-center .nav-pill { align-items: stretch; }
+  .header-center .nav-pill a { display: flex; align-items: center; padding-block: 0; }
+}
 .explore-panel { position: absolute; top: calc(100% + .65rem); inset-inline: 0; display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(-.4rem); transition: grid-template-rows .28s, opacity .25s, transform .28s; }
 .explore-panel[data-open='true'] { grid-template-rows: 1fr; opacity: 1; transform: none; }
 .explore-panel > div { overflow: hidden; padding-right: 4px; }
