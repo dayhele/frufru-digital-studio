@@ -46,6 +46,9 @@
   --glass-base: var(--paper);
   --glass-reflection: var(--blush);
   --glass-edge: var(--paper);
+  --glass-tint: 24%;
+  --glass-shine: 19%;
+  --glass-rim: 80%;
   position: fixed;
   pointer-events: none;
 }
@@ -56,15 +59,18 @@
   position: absolute;
   z-index: -1;
   inset: .5rem -.75rem;
-  border: 1px solid color-mix(in srgb,var(--glass-edge) 80%,transparent);
+  border: 1px solid color-mix(in srgb,var(--glass-edge) 62%,transparent);
+  border-top-color: color-mix(in srgb,var(--paper) var(--glass-rim),transparent);
   border-radius: 1.65rem;
   background:
-    linear-gradient(135deg,color-mix(in srgb,var(--glass-reflection) 25%,transparent),transparent 48%,color-mix(in srgb,var(--sky) 23%,transparent)),
+    linear-gradient(to bottom,color-mix(in srgb,var(--paper) var(--glass-shine),transparent),transparent 42%),
+    radial-gradient(ellipse 51% 135% at 8% 0%,color-mix(in srgb,var(--glass-reflection) 21%,transparent),transparent),
+    radial-gradient(ellipse 49% 125% at 96% 100%,color-mix(in srgb,var(--sky) 17%,transparent),transparent),
     var(--glass-base);
   box-shadow:
-    inset 0 1px 1px color-mix(in srgb,var(--paper) 60%,transparent),
-    inset 0 -1px 2px color-mix(in srgb,var(--chocolate) 18%,transparent),
-    0 7px 24px color-mix(in srgb,var(--chocolate) 18%,transparent);
+    inset 0 1px color-mix(in srgb,var(--paper) var(--glass-shine),transparent),
+    inset 0 -1px 2px color-mix(in srgb,var(--chocolate) 14%,transparent),
+    0 6px 20px color-mix(in srgb,var(--chocolate) 15%,transparent);
   opacity: 0;
   transition: opacity .24s ease;
 }
@@ -72,14 +78,16 @@
 .portfolio-header[data-scrolled='true'] .studio-bar::before { opacity: 1; }
 .studio[data-theme='dark'] .portfolio-header {
   --glass-base: var(--page-surface);
-  --glass-reflection: var(--sky);
-  --glass-edge: color-mix(in srgb,var(--sky) 42%,transparent);
+  --glass-edge: color-mix(in srgb,var(--sky) 56%,transparent);
+  --glass-tint: 33%;
+  --glass-shine: 9%;
+  --glass-rim: 37%;
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .portfolio-header .studio-bar::before {
-    background-color: color-mix(in srgb,var(--glass-base) 38%,transparent);
-    -webkit-backdrop-filter: blur(22px) saturate(135%);
-    backdrop-filter: blur(22px) saturate(135%);
+    background-color: color-mix(in srgb,var(--glass-base) var(--glass-tint),transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(145%);
+    backdrop-filter: blur(14px) saturate(145%);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
