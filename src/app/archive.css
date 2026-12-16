@@ -571,8 +571,13 @@ main:has(> #inicio) + .site-footer { border-top: 0; }
   .file-blueprint { justify-self: center; }
 
 
-  .site-footer nav { width: 100%; }
-  .studio:has(.portfolio-header) .site-footer { padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)); }
+  .site-footer > div { display: grid; justify-items: center; gap: .75rem; text-align: center; }
+  .site-footer nav {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+    width: min(100%,24rem); gap: .15rem .75rem;
+  }
+  .site-footer nav a { display: grid; place-items: center; min-height: 2.75rem; }
+  .studio:has(.portfolio-header) .site-footer { padding-bottom: calc(4.75rem + max(1rem,env(safe-area-inset-bottom) + .65rem)); }
   #projetos .archive-pagination { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
   #projetos .archive-pagination .file-action { justify-content: center; }
   #projetos .archive-pagination [role='status'] { grid-area: 2 / 1 / 3 / -1; justify-self: center; text-align: center; }
